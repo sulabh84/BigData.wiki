@@ -1,4 +1,5 @@
 ```
+
 Author:
 ---------
 Frank kane
@@ -59,5 +60,25 @@ PIG:
 Spark:
   Run 100X faster than Hadoop MapReduce on memory and 10X on disk
   DAG (Directed Acyclic graph) optimizes workflows
+  Build around one main concept: the Resilient Distributed Dataset (RDD)
+  Component of Spark:
+   - Spark CORE - Spark Stream
+                - Spark SQL
+                - MLLib
+                - GraphX
+  SparkContext:
+    - is responsible for making RDD's resilent and distributed
+  Transforming RDD:
+    - map, flatmap, filter, distinct, sample, union, intersection, subtract, cartesian
+  Actions for RDD:
+    - collect, count, countByValue, take, top, reduce, more...
+  Lazy evaluation:
+    - nothing happen until Actions called
   
+  Spark SQL:
+    - Extends RDD to a "DataFrame" object
+    - spark 2.0, a DataFrame is really a DataSet of Row objects
+    - spark 2.0, we have SparkSession rather SparkContext
+      - SparkSession contain SparkContext
+
 ```
