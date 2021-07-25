@@ -147,6 +147,7 @@ HBASE:
 
 Cassandra:
   - No Master node
+  - It uses Gossip protocol
   - A distributed database with no single point of failure
   - Data model is similar to BigTable / Hbase
   - its non-relational, but has a limited CQL query languague as its interface  
@@ -156,12 +157,32 @@ Cassandra:
     - Cassandra favours availability over consistency
       - it is "eventually consistent"
       - But you can specify your consistency requirement as part of your requests. So really its "tunable consistency"
-  - MySQL - Availability / Consistency
-  - HBase/MongoDB - Consistency / Partition-Tolerance
-  - Cassandra - Availability / Partition-Tolerance
+    - MySQL - Availability / Consistency
+    - HBase/MongoDB - Consistency / Partition-Tolerance
+    - Cassandra - Availability / Partition-Tolerance
+  - It has CQL (Cassandra query Language)
+  - All tables must be in a keyspace - keyspaces are like databases
+  - Cassandra and Spark
+    - DataStax offers a Spark-Cassandra Connector
+    - Allows you to read/write Cassandra Tables as DataFrames
+    - is smart about about passing queries on those DataFrames down to the appropriate level
+    - Use Cases:
+      - Use Spark for analytics on data stored in cassandra
+      - Use Spark to transform data and store it into Cassandra for transactional use
+
+MongoDB:
+  - No Schema enforced
+  - Replication Sets
+    - Single-Master
+    - Maintains backup copies of your database instance
+  
 ```
 ### HBase Arichitecture
 ![HBase Arichitecture](https://user-images.githubusercontent.com/31788288/126894932-18cdb92e-b0d1-4a95-a7c5-f0176d07aff2.png)
 
 ### CAP Theorem
 ![CAP Theorem](https://user-images.githubusercontent.com/31788288/126902327-1ba54885-6f0d-4c0e-bc69-838d2cfea168.png)
+
+### Cassandra Arichitecture
+![Cassandra Arichitecture](https://user-images.githubusercontent.com/31788288/126902489-677f82af-7f54-4289-bc3c-e4a7008869d7.png)
+
