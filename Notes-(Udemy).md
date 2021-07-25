@@ -142,7 +142,26 @@ HBASE:
     - you can have very large number of columns in a column family
     - Each CELL can have may versions with given timestamps
     - Sparse data is A-OK - missing column in a row consume no storage
-    
+  - Pig can be integrated with HBase
+    - can work at scale - HBase is transactional on rows
+
+Cassandra:
+  - No Master node
+  - A distributed database with no single point of failure
+  - Data model is similar to BigTable / Hbase
+  - its non-relational, but has a limited CQL query languague as its interface  
+  - Cassandra's Design Choices:
+    - The CAP Theorem says you can only have 2 out of 3: consistency, availability, partition-tolerance
+      - And partition-tolerance is a requirement with "big data", so you really only get to choose between consistency and availability
+    - Cassandra favours availability over consistency
+      - it is "eventually consistent"
+      - But you can specify your consistency requirement as part of your requests. So really its "tunable consistency"
+  - MySQL - Availability / Consistency
+  - HBase/MongoDB - Consistency / Partition-Tolerance
+  - Cassandra - Availability / Partition-Tolerance
 ```
 ### HBase Arichitecture
 ![HBase Arichitecture](https://user-images.githubusercontent.com/31788288/126894932-18cdb92e-b0d1-4a95-a7c5-f0176d07aff2.png)
+
+### CAP Theorem
+![CAP Theorem](https://user-images.githubusercontent.com/31788288/126902327-1ba54885-6f0d-4c0e-bc69-838d2cfea168.png)
