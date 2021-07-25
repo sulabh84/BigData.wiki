@@ -81,4 +81,68 @@ Spark:
     - spark 2.0, we have SparkSession rather SparkContext
       - SparkSession contain SparkContext
 
+Hive:
+  Translates SQL queries to MapReduce or Tez jobs on your cluster
+  - Hive - MapReduce - Hadoop Yarn
+         - Tez       - Hadoop Yarn
+  - uses sql syntax
+  - scalable - uses "big data" on a cluster
+  - Easy OLAP queries
+  - Highly optimized
+  Why not to use:
+    - High latency - not appropriate for OLTP
+    - store data de-normalized
+    - SQL is limited in what it can do
+      - Pig, Spark allows more complex stuff
+    - NO Trasactions
+    - NO record-level updates, inserts, deletes
+  HiveQL:
+    - Pretty much MySQL
+    - Allows to specify how structured data is stored and partitioned
+  How Hive works:
+    - Schema on Read
+      - imposing schema on read not like RDBMS which impose schema on write
+      - Hive maintains a "metastore" which store the structure of unstructured data
+    - where is the data?
+      - LOAD DATA - MOVES data from file system to hive
+      - LOAD DATA LOCAL - COPIES data from filelocal system to hive
+      - Managed vs External Tables
+        - managed means hive only used no other system
+        - External means data is shared with other sytems
+    - It include Thrift service
+    - Partitioning
+      - you can store your data in partitioned subdirectories
+
+Sqoop: 
+  - import and export data from MySQL to Hadoop or vice versa
+  - Sqoop can handle BIG data
+    - actually kick off MapReduce jobs to handle importing and exporting of your data
+  - sqoop import --connet jdbc:mysql://localhost/movielens --driver com.mysql.jdbc.Driver --table movies
+  - incremental imports
+
+NoSQL:
+  - Random access to Planet-Size data
+  - Denormalization
+  - Caching layers
+  - Master/Slave setup
+  - Sharding
+  - Materialized views
+  - Removing Stored Procedures
+
+HBASE:
+  - Non-relational, scalable database built on HDFS
+  - Based on Google's BigTable
+  - Does not have CLI to query but have CRUD Apis
+  - Below is the Architecture
+  - HBase Data model:
+    - Fast access to any given ROW
+    - A ROW is referenced by a unique key
+    - Each ROW has some small number of column families
+    - A column family may contain arbitrary columns
+    - you can have very large number of columns in a column family
+    - Each CELL can have may versions with given timestamps
+    - Sparse data is A-OK - missing column in a row consume no storage
+    
 ```
+### HBase Arichitecture
+![HBase Arichitecture](https://user-images.githubusercontent.com/31788288/126894932-18cdb92e-b0d1-4a95-a7c5-f0176d07aff2.png)
