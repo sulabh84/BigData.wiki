@@ -175,7 +175,11 @@ MongoDB:
   - Replication Sets
     - Single-Master
     - Maintains backup copies of your database instance
-  
+  - can create indices
+  - Problems:
+    - Need odd number of servers
+    - Replicas only address durability, not your ability to scale
+    - 
 ```
 ### HBase Arichitecture
 ![HBase Arichitecture](https://user-images.githubusercontent.com/31788288/126894932-18cdb92e-b0d1-4a95-a7c5-f0176d07aff2.png)
@@ -186,3 +190,5 @@ MongoDB:
 ### Cassandra Arichitecture
 ![Cassandra Arichitecture](https://user-images.githubusercontent.com/31788288/126902489-677f82af-7f54-4289-bc3c-e4a7008869d7.png)
 
+### MongoDB Sharding
+<img width="1551" alt="image" src="https://user-images.githubusercontent.com/31788288/127750295-6eaa4c94-6bd4-493b-a717-0aadc46ede21.png">
