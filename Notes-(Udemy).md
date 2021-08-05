@@ -179,7 +179,47 @@ MongoDB:
   - Problems:
     - Need odd number of servers
     - Replicas only address durability, not your ability to scale
+  - Sharding :
+    - big data
+    - auto sharding sometimes doesnt work
+    - shard key should have high cardinality
+    - Build-in aggregation capabilities, MapReduce, GridFS
+    - SQL connector available - MongoDB is not designed for joins and normalized data really
+
+Database Consideration:
+  - Integration Considerations
+  - Scaling Requirements
+  - Look for Transaction rate
+  - Support Considerations
+  - Budget considerations
+  - CAP Considerations
+  - Simplicity
+  - example:
+    - phone directory app
+      - scale : limited
+      - consistency : Eventual is fine
+      - Availabelity requirement: not mission critical
+      - MySql already insatalled
+
+Query Engines:
+  - Apache Drill
+    - SQL for NoSQL
+    - SQL query engine for variety of non-relational database and data files
+      - Hive, MongoDB, HBase
+      - Even flat Json on HDFS, S3, Azure, google cloud, local file system
+    - Based on Google's Dremel
+    - It has ODBC and JDBC driver so other tools can connect just like relational db
+    - internally data represented as JSON and so has no fixed schema
+    - you can join across different database technology
+  - HUE
+  - Apache Phoenix
+    - SQL for HBase that supports transactions
+    - expose JDBC connector for HBase
+    - Integrates with MapReduce, Spark, Hive, Pig and Flume
     - 
+  - Presto
+  - Apache Zeppelin
+
 ```
 ### HBase Arichitecture
 ![HBase Arichitecture](https://user-images.githubusercontent.com/31788288/126894932-18cdb92e-b0d1-4a95-a7c5-f0176d07aff2.png)
@@ -192,3 +232,7 @@ MongoDB:
 
 ### MongoDB Sharding
 <img width="1551" alt="image" src="https://user-images.githubusercontent.com/31788288/127750295-6eaa4c94-6bd4-493b-a717-0aadc46ede21.png">
+
+### Apache Phoenix Architecture
+<img width="1399" alt="image" src="https://user-images.githubusercontent.com/31788288/128362443-e372c2e6-27fa-4e88-ad71-13dbc2b1ac24.png">
+
