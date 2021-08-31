@@ -218,9 +218,19 @@ Query Engines:
     - Integrates with MapReduce, Spark, Hive, Pig and Flume
     - 
   - Presto
+    - used by Facebook to query large amount of data
+    - it can connect to Cassandra, Hive, MongoDB, MySQL, Local Files
   - Apache Zeppelin
 
+Hadoop YARN:
+  - yet another resource negotiator
+  - HDFS (Storage Layer) -> YARN (Compute Layer) -> MapReduce/Spark/Tez (YARN Application)
+  - 
+
 ```
+### How MapReduce works
+<img width="1496" alt="image" src="https://user-images.githubusercontent.com/31788288/131560845-2d40f258-ab4e-4be5-8d73-446983ff0030.png">
+
 ### HBase Arichitecture
 ![HBase Arichitecture](https://user-images.githubusercontent.com/31788288/126894932-18cdb92e-b0d1-4a95-a7c5-f0176d07aff2.png)
 
