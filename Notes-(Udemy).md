@@ -477,7 +477,16 @@ Apache Slider:
   - Manages mixed configurations
   - Start / Stop application on your cluster
   - Incubating
-    
+
+Real Problem:
+  - provide top 10 sellers last one hour
+  Purchase server -> Flume -> Spark Streaming -> Cassandra -> Web App Server
+
+  - Movie recommendations
+    - User wants to watch movie they havent watch
+    - own behavior are best predictors
+    - availability and partition tolerance are important, consistency not so much
+
 
 ```
 ### How MapReduce works
@@ -504,4 +513,6 @@ Apache Slider:
 ### Flink Architecture
 <img width="1490" alt="image" src="https://user-images.githubusercontent.com/31788288/137471723-5bba2c24-7681-4649-8273-76c20af7c18e.png">
 
+### Movie recommendations solution Architecture
+<img width="1214" alt="image" src="https://user-images.githubusercontent.com/31788288/137480806-8e703e37-bf9c-4edd-90b3-af058a272f4a.png">
 
