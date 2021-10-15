@@ -413,6 +413,72 @@ Flink:
   - Flink can process data based on event times, not when data was received
     - This plus real-time streaming and exactly-once semantics is important for financial applications
 
+
+Impala:
+  - Cloudera alternative to Hive
+  - Massively Parallel SQL Engine on Hadoop
+  - Impala often faster than Hive, but Hive offers more versatility
+
+Accumulo:
+  - Another BigTable clone (like HBase)
+  - better security, cell based access control
+  - server side programming
+  - consider it for NOSql needs if you have complex security requiremens
+
+Redis:  
+  - a distributed in-memory data store (like memcache)
+  - its more than a cache
+  - good support for storing data structures
+  - can persist data on disk
+  - can be used as a data store and not just a cache
+  - Popular caching layre for web apps
+
+Ignite:
+  - in-memory data fabric
+  - alternative to redis
+  - closer to a database
+    - ACID guarantees
+    - SQL Support
+    - all done in memory
+
+Elasticsearch:
+  - distributed document search and analytics engine
+  - can handle think like real-time search-as-you-type
+  - when paired with kibana, great for interactive exploration
+
+Kinesis (AWS ecosystem):
+  - Amazon Kinesis is basically the AWS version of kafka
+  - Amazon has whole ecosystem of its own:
+    - Elastic MapReduce (EMR)
+    - S3   -- like HDFS
+    - Elasticsearch service / ClouldSearch
+    - DynamoDB  -- like cassandra
+    - Amazon RDS  -- relational DB
+    - ElastiCache 
+    - AI / Machine Learning Service
+  - EMR easy way to spin up a Hadoop cluster on demand
+
+Apache NiFi:
+  - Directed graphs of data routing
+    - can connect to kafka, HDFS, Hive
+  - web UI for designing complex system
+  - Often seen in the context of IoT sensors and managing their data
+
+
+Apache Falcon:
+  - "data governance engine" that sits on the top of Oozie
+  - like nifi, allows construction of data processing graphs
+  - its really meant to organize the flow of your data within Hadoop
+
+Apache Slider:
+  - Deployment tool for apps on a YARN cluster
+  - Allows monitoring of your apps
+  - Allows growing or shrinking your deployemnt as its running
+  - Manages mixed configurations
+  - Start / Stop application on your cluster
+  - Incubating
+    
+
 ```
 ### How MapReduce works
 <img width="1496" alt="image" src="https://user-images.githubusercontent.com/31788288/131560845-2d40f258-ab4e-4be5-8d73-446983ff0030.png">
