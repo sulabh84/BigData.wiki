@@ -303,7 +303,11 @@ HUE (Hadoop User Experience)
     - Hue used for query / files UI and notebook
     - Cloudera manager used for mgmt
   - Hue is Cloudera's Ambari - sort of.
-  
+  - Oozie editor
+    - Also spark, pig, hive, HBase, HDFS, Sqoop
+  - Buildin notebooks
+  - it is open source
+    - maintained by cloudera
 
 ```
 ### How MapReduce works
