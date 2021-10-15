@@ -225,7 +225,85 @@ Query Engines:
 Hadoop YARN:
   - yet another resource negotiator
   - HDFS (Storage Layer) -> YARN (Compute Layer) -> MapReduce/Spark/Tez (YARN Application)
-  - 
+  - you can specify different scheduling options for applications
+    - so you can run more than one application at once on your cluster
+    - FIFO, capacity, and Fair Scheduler
+      - FIFO runs jobs in sequence
+      - Capacity may run jobs in parellel if there's enough spare capacity
+      - Fair may cut into larger running job if you just want to squeeze in a small one
+  - application can be written directly on yarn using frameworks like Apache Slider, Apache Twill
+
+TEZ:
+  - makes Hive, Pig, MapReduce jobs faster
+  - constructs DAG for more efficient processing of distributed jobs
+    - Relies on a more holistic view of your job, eliminates unnecessary steps and dependencies
+  - Optimizes physical data flow and resource usage
+  - you can use TEZ with Hive/Pig
+
+MESOS:
+  - Yes, Yet another resource negotiator
+  - came out of twitter - its a system that manages resource across your data center(s)
+  - not just for big data stuff - it can allocate resource for web servers, small scripts
+  - meant to solve more general problem than YARN - its a general container mgmt system
+  - Diff b/t yarn and mesos
+    - YARN is a monolithic scheduler 
+      - it a job YARN figure out where to run
+    - Mesos is a two-tiered system
+      - Mesos makes offer of resources to appication
+      - framework decide to accept or reject 
+      - you also decide your own scheduling algo
+    - YARN is optimized for long, analytical jobs like you see in Hadoop
+    - Mesos is build to handle that, as well as long/short lived processes
+
+Zookeeper:
+  - It basically keep track of information that must be synchronized across your cluster
+  - Works in Master/Worker concept like mongo db
+  - Failure modes
+    - Master/worker crashes or Network trouble
+  - Primitive operations in a distributed system
+    - Master election
+    - Crash detection
+    - Group mgmt
+    - Metadata - list of outstanding tasks, task assignments
+  - Zookeeper API
+    - little distributed file system
+       - file is replaced with znode
+    - create, delete, exists, setData, getData, getChildren
+  - Notifications
+    - A client can register for notifications on a znode 
+  - Persistent and ephemeral znodes
+  - Zookeeper quorums
+
+OOZIE: (Orchestrating your hadoop jobs)
+  - A system for running and scheduling Hadoop tasks
+  - Workflows:
+    - A multi-stage Hadoop job
+      - chain together MapReduce, Hive, pig, sqoop tasks
+    - workflow is Directive Acyclic graph of actions
+      - specified via xml
+      - run actions parallel that dont depened on each other
+
+Zeppelin
+  - A Notebook interface to your Big Data
+  - like iPhython notebook
+    - Lets you interactively run scripts/code 
+  - Apache Spark Integration
+    - Can run Spark Code interactively
+    - Can execute SQL Queries directly against SparkSQL
+    - Query results may be visualized in charts and graphs
+    - Makes Spark feel more like a data science tool
+  - Zeppelin has lot more interpreters like spark
+  - Exp Notebook : http://media.sundog-soft.com/hadoop/MovieLens.json
+
+HUE (Hadoop User Experience)
+  - Hortonworks
+    - Ambari used for mgmt and query / files UI
+    - Zeppline used for notebook
+  - Cloudera 
+    - Hue used for query / files UI and notebook
+    - Cloudera manager used for mgmt
+  - Hue is Cloudera's Ambari - sort of.
+  
 
 ```
 ### How MapReduce works
@@ -245,4 +323,8 @@ Hadoop YARN:
 
 ### Apache Phoenix Architecture
 <img width="1399" alt="image" src="https://user-images.githubusercontent.com/31788288/128362443-e372c2e6-27fa-4e88-ad71-13dbc2b1ac24.png">
+
+### Zookeeper Architecture
+<img width="1485" alt="image" src="https://user-images.githubusercontent.com/31788288/132057607-df7fe573-5525-4eda-a66b-6de5666599da.png">
+
 
