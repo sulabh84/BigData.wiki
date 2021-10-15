@@ -309,6 +309,110 @@ HUE (Hadoop User Experience)
   - it is open source
     - maintained by cloudera
 
+Administrative Technologies: (Not much used now)
+  - Ganglia
+    - Distributed Monitoring System
+    - supplanted by Ambari / Cloudera Manager / Grafana
+    - it is dead today
+  - Chukwa
+    - System for collecting and analyzing logs from your hadoop cluster
+    - Supplanted by Flume and kafka
+
+
+Streaming Data:
+  - publish/susbcribe messaging system
+  - Streaming publish big data in real time to your cluster from diffrent sources
+     - and it can be processed real time as it comes in
+  - Two Problems
+    - How to get data from many different sources flowing into your cluster
+      - Kafka
+      - Flume
+        - Originally made to handle log aggregation
+        - Flume Agent
+          -> souce -> Channel -> sink ->
+          source 
+            - where data is coming from
+            - can optionally have  channel selectors and Interceptors
+          Channel
+            - how data is trasformed
+          Sink
+            - where the data is going
+            - A sink can connect to only one channel
+              - channel is notified to delete the message once sink processes it
+    - Processing when it gets there
+  - 
+
+Spark Streaming:
+  - Processing continuous streams of data in near realtime
+  - Micro batching
+  - Data Stream -> Receiver -> RDDs -> Transform and output to other system
+  - DStreams (Discrettized Streams)
+    - works like RDD but it continues receive/process data where as RDD processed in batches
+  - Stateful data
+    - you can also maintain a long-lived state on a DStream
+    - exp: aggregating session data in web activity
+  - Windowing
+    - Windowed Transformations
+      - Allows to compute result across a longer time period than your batch interval
+      - Exp: Top sellers from past hour
+        - you might process data every one second (the batch interval)
+        - But maintain a window of one hour
+      - The window "slides" as time goes on, to represent batches within the window interval
+  - Batch Interval
+    - how often data is "captured" in DStream
+  - Slide Interval
+    - how often windowed transformation is "computed"
+  - Window Interval
+    - how far back in time the windowed tranformation goes
+  - Exp: batch interval is every second but slide/compute interval 30 minutes and it can capture past 1 hour(Window interval) data 
+  - Structured Streaming
+    - Higher level API for streaming structure data
+    - Uses DataSets
+     - like DataFrame, but with more explicit type information
+     - a DataFrame is really a DataSet[Row]
+    - Imagine a DataFrame that never ends
+      - New data just keep getting appended to it
+      - your continuous application keeps querying updated data as it comes in
+    - Advantages
+      - Streaming code looks a lot like non streaming code
+      - Structured data allows spark to represent data more efficiently
+      - SQL style quries with query optimization and performance
+      - MLLib is moving toward DataSets as its primary API
+    - exercise: spark streaming with Flume
+      - Logs -> Source(Spooldir) -> Channel(memory) -> Sink(Avro) -> Spark Streaming -> Console
+
+Apache Storm:
+  - Another framework for processing continuous stream of data on a cluster
+    - can run on the top of YARN
+  - Works on individual events, not micro-batches (like spark streaming does)
+    - if you need sub-second latency, Storm is for you
+  - Storm terminology
+    - A stream consists of tuples that flow through
+    - Spouts that are sources of stream data (Kafka, twitter etc)
+    - Bolts that process Stream data as it received
+      - Transform, aggregate, write to database / HDFS
+    - A topology is a graph of spouts and bolts that process your stream
+    - Storm Architecture:
+      - Nimbus (Single Node) -> Zookeeper's -> Supervisor's
+    - Developing Storm application
+      - mostly written in java
+      - Storm Core -> Low-level api
+      - Trident -> Higher-level api
+      - Storm runs application forever until stopped
+    - Core storm offers "tumbling window" in addition to "sliding window"
+      - tumbling window - no overlapping of events
+      - sliding window - overlapping of events
+
+Flink:
+  - Stream processing engine - most similar to Storm
+  - Can run on standalone cluster or YARN or Mesos
+  - Highly scalable (1000's of nodes)
+  - Fault-tolerent
+    - can survive failure while still guranteeing exactly once processing
+    - uses "State snapshots" to achieve this
+  - Flink can process data based on event times, not when data was received
+    - This plus real-time streaming and exactly-once semantics is important for financial applications
+
 ```
 ### How MapReduce works
 <img width="1496" alt="image" src="https://user-images.githubusercontent.com/31788288/131560845-2d40f258-ab4e-4be5-8d73-446983ff0030.png">
@@ -330,5 +434,8 @@ HUE (Hadoop User Experience)
 
 ### Zookeeper Architecture
 <img width="1485" alt="image" src="https://user-images.githubusercontent.com/31788288/132057607-df7fe573-5525-4eda-a66b-6de5666599da.png">
+
+### Flink Architecture
+<img width="1490" alt="image" src="https://user-images.githubusercontent.com/31788288/137471723-5bba2c24-7681-4649-8273-76c20af7c18e.png">
 
 
