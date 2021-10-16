@@ -10,6 +10,7 @@
 * many client libraries and integrations available
 * How Prometheus works:
 * * it collects metrics from monitored targets by scraping metrics HTTP endpoints
+* * scraping endpoints is much more efficient than other mechanisms like 3rd party agents
 * * 
 
 
