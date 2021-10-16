@@ -478,7 +478,7 @@ Apache Slider:
   - Start / Stop application on your cluster
   - Incubating
 
-Real Problem:
+Real Problem [Exercise]:
   - provide top 10 sellers last one hour
   Purchase server -> Flume -> Spark Streaming -> Cassandra -> Web App Server
 
@@ -486,6 +486,22 @@ Real Problem:
     - User wants to watch movie they havent watch
     - own behavior are best predictors
     - availability and partition tolerance are important, consistency not so much
+    - diagram of solution is down
+
+  - Need Graph of total number of sessions per day for a website
+    - you works for a big website
+    - Some manager wants a graph of total number of sessions per day
+    - Requirement:
+      - Only run daily bases on previous day's activity
+      - Sessions are defined as traffic from same IP address within a sliding one hour window
+        - Hint: Spark streaming etc can handle "stateful" data like this
+      - Lets assume your existing web logs do not have session data in them
+      - Data is only used for analytic purposes, internally
+    - How would you do it?
+      - Things to consider:
+        - A daily SQL query run automatically is all you really need
+        - But this query needs some table that contains session data
+          - And that will need to be built up thourghout the day
 
 
 ```
@@ -515,4 +531,10 @@ Real Problem:
 
 ### Movie recommendations solution Architecture
 <img width="1214" alt="image" src="https://user-images.githubusercontent.com/31788288/137480806-8e703e37-bf9c-4edd-90b3-af058a272f4a.png">
+
+### Need Graph of total number of sessions per day for a website
+<img width="981" alt="image" src="https://user-images.githubusercontent.com/31788288/137590599-297c7737-a279-4db8-b835-29da715638ad.png">
+
+### Books recommendation
+<img width="664" alt="image" src="https://user-images.githubusercontent.com/31788288/137590802-996b505f-3f12-462d-8727-f1b9313cffe8.png">
 
