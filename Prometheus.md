@@ -38,5 +38,10 @@
 * To scrape metrics, you need to add configuration to the prometheus config file
 ![scrape metrics ](https://user-images.githubusercontent.com/31788288/137600946-cbfeaa31-44f9-423e-87f8-636e650b1ec6.png)
 
+### Monitor Nodes
+* To monitor nodes, you need to install the node-exporter
+* The node exporter will expose machine metrics of Linux/*Nix machines like cpu,memory usage
+* can create alerts based on these ingested metrics
+![Monitor Nodes](https://user-images.githubusercontent.com/31788288/137601380-db14897c-bb8d-47e8-976d-0335608f53cc.png)
 
 
