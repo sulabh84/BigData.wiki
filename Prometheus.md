@@ -44,4 +44,6 @@
 * can create alerts based on these ingested metrics
 ![Monitor Nodes](https://user-images.githubusercontent.com/31788288/137601380-db14897c-bb8d-47e8-976d-0335608f53cc.png)
 
+### Prometheus Architecture
+![Prometheus Architecture](https://user-images.githubusercontent.com/31788288/137601533-f646a9d1-981e-485e-911d-138a5e844803.png)
 
