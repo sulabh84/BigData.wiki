@@ -3,6 +3,9 @@
 * Provides Metrics and alerting
 * Inspired by Google's Borgmon, which uses time-series data as a datasource, to then send alert based on this data
 * In prometheus, we talk about Dimensional Data: time series are identified by metric name and a set of key/value pair
+* Includes Flexible Query Language
+* visualization can be shown using built-in expression browser or with integrations like grafana
+* 
 * 
 * 
 * 
