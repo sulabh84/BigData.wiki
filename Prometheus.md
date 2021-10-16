@@ -11,6 +11,7 @@
 * How Prometheus works:
 * * it collects metrics from monitored targets by scraping metrics HTTP endpoints
 * * scraping endpoints is much more efficient than other mechanisms like 3rd party agents
-* * 
+* * A single Prometheus server is able to ingest up to one million samples per second as several million time series
+
 
 
