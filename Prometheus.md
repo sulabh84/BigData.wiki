@@ -6,8 +6,8 @@
 * Includes Flexible Query Language
 * visualization can be shown using built-in expression browser or with integrations like grafana
 * stores metrics in memory and local disk in an own custom, efficient format
-* 
-* 
+* written in go
+* many client libraries and integrations available
 * 
 
 
