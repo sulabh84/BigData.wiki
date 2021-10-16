@@ -5,7 +5,7 @@
 * In prometheus, we talk about Dimensional Data: time series are identified by metric name and a set of key/value pair
 * Includes Flexible Query Language
 * visualization can be shown using built-in expression browser or with integrations like grafana
-* 
+* stores metrics in memory and local disk in an own custom, efficient format
 * 
 * 
 * 
