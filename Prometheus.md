@@ -23,6 +23,9 @@
 * * it can be float64 value
 * * or a millisecond-precision timestamp
 ![Example](https://user-images.githubusercontent.com/31788288/137600156-e338abf5-07a8-4ccb-811b-a34eef490d64.png)
+* The notation of the time series is often using this notation:
+* * <metric-name>{<label-name>=<label-value>,...}
+* * node_boot_time{instance="localhost:9000",job="node_exporter"}
 
 
 
