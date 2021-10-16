@@ -14,6 +14,11 @@
 * it collects metrics from monitored targets by scraping metrics HTTP endpoints
 * scraping endpoints is much more efficient than other mechanisms like 3rd party agents
 * A single Prometheus server is able to ingest up to one million samples per second as several million time series
+
+### Concepts
+* All data is stored as time series
+* every time series is identified by "metric name" and a set of key/value pair, called labels
+![Example](https://user-images.githubusercontent.com/31788288/137600021-52333123-113d-4184-a969-fabe0a39e39b.png)
 * 
 
 
