@@ -32,6 +32,9 @@
 * configuration can be change and applied with restart of the prometheus server
 * reload can be done executing kill -SIGHUP <pid>
 * parameters can be passed at startup time and those cant be change
-* 
+* config file passed using flag --config.file
+* default configuration looks like below:
+![default configuration](https://user-images.githubusercontent.com/31788288/137600856-6c326e62-5d48-4466-a233-a75cdeb1f5a5.png) 
+
 
 
