@@ -8,6 +8,8 @@
 * stores metrics in memory and local disk in an own custom, efficient format
 * written in go
 * many client libraries and integrations available
-* 
+* How Prometheus works:
+* * it collects metrics from monitored targets by scraping metrics HTTP endpoints
+* * 
 
 
