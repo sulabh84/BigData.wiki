@@ -35,6 +35,8 @@
 * config file passed using flag --config.file
 * default configuration looks like below:
 ![default configuration](https://user-images.githubusercontent.com/31788288/137600856-6c326e62-5d48-4466-a233-a75cdeb1f5a5.png) 
+* To scrape metrics, you need to add configuration to the prometheus config file
+![scrape metrics ](https://user-images.githubusercontent.com/31788288/137600946-cbfeaa31-44f9-423e-87f8-636e650b1ec6.png)
 
 
 
