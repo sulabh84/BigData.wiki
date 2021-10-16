@@ -1,4 +1,4 @@
-### Background
+## Introduction
 * Open-source monitoring solution & time series database
 * Joined the cloud native Computing foundation (CNCF) in 2016
 * Provides Metrics and alerting
