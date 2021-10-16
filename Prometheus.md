@@ -27,6 +27,11 @@
 * * <metric-name>{<label-name>=<label-value>,...}
 * * node_boot_time{instance="localhost:9000",job="node_exporter"}
 
-
+### Prometheus Configurations
+* configuration stored in yaml file
+* configuration can be change and applied with restart of the prometheus server
+* reload can be done executing kill -SIGHUP <pid>
+* parameters can be passed at startup time and those cant be change
+* 
 
 
