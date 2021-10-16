@@ -19,7 +19,11 @@
 * All data is stored as time series
 * every time series is identified by "metric name" and a set of key/value pair, called labels
 ![Example](https://user-images.githubusercontent.com/31788288/137600021-52333123-113d-4184-a969-fabe0a39e39b.png)
-* 
+* Time series data also consists of the actual data called Samples
+* * it can be float64 value
+* * or a millisecond-precision timestamp
+![Example](https://user-images.githubusercontent.com/31788288/137600156-e338abf5-07a8-4ccb-811b-a34eef490d64.png)
+
 
 
 
