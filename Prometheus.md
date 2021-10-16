@@ -2,5 +2,9 @@
 * Joined the cloud native Computing foundation (CNCF) in 2016
 * Provides Metrics and alerting
 * Inspired by Google's Borgmon, which uses time-series data as a datasource, to then send alert based on this data
+* In prometheus, we talk about Dimensional Data: time series are identified by metric name and a set of key/value pair
+* 
+* 
+* 
 
 
