@@ -71,6 +71,11 @@
 Exp: batch jobs, servers are not reachable due to NAT, firewall
 * Pushgateway is used as an intermediary service which allows you to push metrics.
 * Pitfalls
-  - Most of the times this is a single instance so this result in a SPOF
+  - Most of the times this is a single instance so this result in a SPOF (Single point of failure)
   - Prometheus's automatic instance health monitoring is not possible
   - Pushgateways never forget the metrics unless they are deleted via the api
+  - Pushgateway function take a grouping key:
+    - push_to_gateway: replaces metrics with the same grouping key
+    - pushadd_to_gateway: only replaces metrics with the same name and grouping key
+    - delete_from_gateway: deletes metrics with the given job and grouping key
+
