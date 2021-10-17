@@ -113,4 +113,6 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
 <img width="824" alt="image" src="https://user-images.githubusercontent.com/31788288/137640196-db641c66-ab6c-4662-bc67-983192d760c2.png">
 
 ### Alerting
+<img width="1074" alt="image" src="https://user-images.githubusercontent.com/31788288/137640269-aa5aa6a8-136b-41af-976a-a8708642dbb1.png">
+* Alerting Rules
 
