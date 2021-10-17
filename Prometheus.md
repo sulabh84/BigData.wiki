@@ -95,5 +95,10 @@ Exp: batch jobs, servers are not reachable due to NAT, firewall
     - Example: -3.14
   - String: a simple string value, currently unused
     - Example: foobar
+* Operators
+  - Arithmetic binary operators like -,+,*,/,%,^
+  - Comparison binary operators like ==,!=.>=,<=,>,<
+  - Logical/set binary operators like and, or, unless
+  - Aggregation Operators like sum, min, max, avg, stddev, stdvar, count, count_values, bottomk, topk, quantile
 
 
