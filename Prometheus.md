@@ -101,4 +101,7 @@ Exp: batch jobs, servers are not reachable due to NAT, firewall
   - Logical/set binary operators like and, or, unless
   - Aggregation Operators like sum, min, max, avg, stddev, stdvar, count, count_values, bottomk, topk, quantile
 
+### Service Discovery
+Service Discovery is the automatic detection of devices and services offered by these devices on a computer network
+
 
