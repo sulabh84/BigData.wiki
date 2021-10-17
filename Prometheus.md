@@ -86,4 +86,14 @@ Exp: batch jobs, servers are not reachable due to NAT, firewall
   - Expressions over time-series vectors
 * PromQL is read only
 * Example: 100 - (avg by (instance) (irate(node_cpu_seconds_total{job='node_exporter',mode='idle'}[5m])) * 100)
+* Querying Metrics
+  - Instant Vector - a set of time series containing a single sample for each time series, all sharing the same timestamp
+    - Example: node_cpu_seconds_total
+  - Range Vector - a set of time series containing a range of data points over time for each time series
+    - Example: node_cpu_seconds_total[5m]
+  - Scalar: a simple numeric floating point value
+    - Example: -3.14
+  - String: a simple string value, currently unused
+    - Example: foobar
+
 
