@@ -62,5 +62,5 @@
   - Similar to a histogram, a summary samples observations (e.g. request durations or response sizes). A summary also provides a total count of observations and a sum of all observed values, it calculates configurable quantiles over a sliding time window.
   - Example: you need 2 counters for calculating the latency
      1) total request (_count)
-     2) the total latency of those requests (_sum)
+     2) the total latency of those requests (_sum)  
     Take the rate() and divide = average latency
