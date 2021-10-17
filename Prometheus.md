@@ -79,3 +79,11 @@ Exp: batch jobs, servers are not reachable due to NAT, firewall
     - pushadd_to_gateway: only replaces metrics with the same name and grouping key
     - delete_from_gateway: deletes metrics with the given job and grouping key
 
+### Querying
+* Prometheus provides a functional expressing language called PromQL
+  - Provides built in operators and functions
+  - Vector-based calculations like Excel
+  - Expressions over time-series vectors
+* PromQL is read only
+* Example: 100 - (avg by (instance) (irate(node_cpu_seconds_total{job='node_exporter',mode='idle'}[5m])) * 100)
+
