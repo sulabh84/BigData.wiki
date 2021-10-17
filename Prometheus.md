@@ -64,3 +64,6 @@
      1) total request (_count)
      2) the total latency of those requests (_sum)  
     Take the rate() and divide = average latency
+
+### Pushing metrics
+![Pushing metrics](https://user-images.githubusercontent.com/31788288/137626223-0f2fbea4-9916-42a1-aeaa-9fa543d74838.png)
