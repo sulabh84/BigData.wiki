@@ -124,5 +124,20 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
 <img width="755" alt="image" src="https://user-images.githubusercontent.com/31788288/137640590-dd53547f-eab7-4830-97e5-3c0fa540aa0b.png">
 * Setup Alertmanager in prometheus yml
 <img width="1286" alt="image" src="https://user-images.githubusercontent.com/31788288/137640660-cdadb74a-a153-42a5-b8db-048d7ec2c4da.png">
+* Concepts
+  - Grouping: Groups similar alerts into 1 notification
+  - Inhibition: Silence other alerts if one specified alert is already fired
+  - Silences: A simple way to mute certain notifications
+* High availability
+  - you can create a high available alertmanager cluster using mesh config
+  - Do not load balance this service
+    - use list of alertmanager nodes in prometheus config
+  - all alerts sent to all known alertmanager nodes
+  - no need to monitor the monitoring
+  - Guanrantees the notification is at least send once
+* Alert States
+  - Inactive: no rule is met
+  - Pending: Rule is met but can be suppressed due to validations
+  - Firing: Alert is sent to the configured channel(mail, slack..)
 
 
