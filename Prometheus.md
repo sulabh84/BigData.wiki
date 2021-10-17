@@ -114,5 +114,13 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
 
 ### Alerting
 <img width="1074" alt="image" src="https://user-images.githubusercontent.com/31788288/137640269-aa5aa6a8-136b-41af-976a-a8708642dbb1.png">
-* Alerting Rules
+<img width="1595" alt="image" src="https://user-images.githubusercontent.com/31788288/137640368-74dd5c8f-86ee-4cd5-a692-b55c404c8b5a.png">
+<img width="1450" alt="image" src="https://user-images.githubusercontent.com/31788288/137640441-4be9f294-27d0-43d5-96e3-8d450af8383f.png">
+* Alertmanager
+  - Alertmanager handles the alerts fired by the prometheus sever
+  - Handles deduplications, grouping and routing of alerts
+  - Routes alerts to receivers (Pagerduty, Opsgenie, email, Slack, ...)
+  - Alertmanager configuration (/etc/alertmanager/alertmanager.yml)
+<img width="755" alt="image" src="https://user-images.githubusercontent.com/31788288/137640590-dd53547f-eab7-4830-97e5-3c0fa540aa0b.png">
+
 
