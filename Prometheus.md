@@ -102,6 +102,15 @@ Exp: batch jobs, servers are not reachable due to NAT, firewall
   - Aggregation Operators like sum, min, max, avg, stddev, stdvar, count, count_values, bottomk, topk, quantile
 
 ### Service Discovery
-Service Discovery is the automatic detection of devices and services offered by these devices on a computer network
+* Service Discovery is the automatic detection of devices and services offered by these devices on a computer network
+* Service Discovery by DNS
+![Service Discovery by DNS](https://user-images.githubusercontent.com/31788288/137640018-b2cada6a-97b0-4cc9-9805-abd972328cbc.png)
+* Service Discovery by File
+![Service Discovery by File](https://user-images.githubusercontent.com/31788288/137640065-2f6cd09b-3f5b-4d95-81b8-e858e9340c43.png)
 
+### Prometheus Exporters
+Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more exporters
+<img width="824" alt="image" src="https://user-images.githubusercontent.com/31788288/137640196-db641c66-ab6c-4662-bc67-983192d760c2.png">
+
+### Alerting
 
