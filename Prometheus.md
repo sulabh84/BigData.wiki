@@ -122,5 +122,7 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
   - Routes alerts to receivers (Pagerduty, Opsgenie, email, Slack, ...)
   - Alertmanager configuration (/etc/alertmanager/alertmanager.yml)
 <img width="755" alt="image" src="https://user-images.githubusercontent.com/31788288/137640590-dd53547f-eab7-4830-97e5-3c0fa540aa0b.png">
+* Setup Alertmanager in prometheus yml
+<img width="1286" alt="image" src="https://user-images.githubusercontent.com/31788288/137640660-cdadb74a-a153-42a5-b8db-048d7ec2c4da.png">
 
 
