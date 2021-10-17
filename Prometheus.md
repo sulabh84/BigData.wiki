@@ -50,3 +50,17 @@
 ## Monitoring
 
 ### Client Libraries
+4 Types of metrics:
+1. Counter
+  - A Value that only goes up (e.g. visits to a website)
+2. Gauge
+  - Single numeric value that go up and down (e.g. CPU load, temperature)
+3. Histogram
+  - Sample Observations (e.g. request durations or response sizes) and these observations get counted into buckets. (Includes _count and _sum)
+  - Main purpose is calculating quantiles
+4. Summary
+  - Similar to a histogram, a summary samples observations (e.g. request durations or response sizes). A summary also provides a total count of observations and a sum of all observed values, it calculates configurable quantiles over a sliding time window.
+  - Example: you need 2 counters for calculating the latency
+     1) total request (_count)
+     2) the total latency of those requests (_sum)
+    Take the rate() and divide = average latency
