@@ -192,4 +192,5 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
     - you can decrease the targets or series you scrape
     - Or you can reduce the retention (how long you keep the data)
       - "--storage.tsdb.retention" this determines when delete old data. Defaults to 15 days
+![](https://user-images.githubusercontent.com/31788288/137765637-0e5d3c45-0e6a-4c75-9892-8f3f240e019b.png)
 
