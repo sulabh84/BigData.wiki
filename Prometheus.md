@@ -178,5 +178,10 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
     - Too many blocks could cause too much merging overhead, so blocks are compacted
       - 2 blocks are merged and form a newly created block
       - Compaction can also modify data: dropping deleted data or restructuring the chunks to increase the query performance
+  - The Index
+    - Having horizontal partitioning already makes most queryies quicker, but not those that need to go through all the data to get the result
+    - The index is inverted index to provide better query performance, also in cases where all data needs to be queried
+      - Each series is assigned a unique ID
+      - The index will contain an inverted index for the labels, for example for label env=production, it will have 1 and 3 as a IDs if those series contain the label env=production
 
 
