@@ -139,5 +139,10 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
   - Inactive: no rule is met
   - Pending: Rule is met but can be suppressed due to validations
   - Firing: Alert is sent to the configured channel(mail, slack..)
+* Alertmanager
+  - Runs on port 9093
+  - Notifying multiple destinations
+![](https://user-images.githubusercontent.com/31788288/137752720-f4c8cb42-709e-4410-84d9-bd8b646715c7.png)
+
 
 
