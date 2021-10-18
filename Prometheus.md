@@ -144,5 +144,35 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
   - Notifying multiple destinations
 ![](https://user-images.githubusercontent.com/31788288/137752720-f4c8cb42-709e-4410-84d9-bd8b646715c7.png)
 
-
+### Prometheus Storage
+* you can use the default local on-disk storage, or optionally the remote storage system
+* Remote storage uses snappy compressed protocol buffer encoding over http
+* adapter available for external storage like PostgreSQL, InfluxDB etc
+* Local Storage
+  - Prometheus >= 2.0 uses new storage engine which dramatically increase scalability
+  - Ingested samples are grouped in blocks of two hours
+  - Those 2h samples are stored in separate directories 
+  - writes are batched and written to disk in chunks, containing multiple data points
+  - every directory has an index file and a metadata file (meta.json)
+  - It stores the metric names and labels, and provides an index from the metric names and labels to the series in the chunk files
+  - The most recent data is kept in memory
+  - you dont want to loose in-memory data during a crash, so data also needs to be persisted on the disk. This is done using write-ahead-log (WAL)
+  - Write ahead log (WAL)
+    - Its quicker to append to a file than making random multiple read/writes
+    - If there is a server crash and the data from the memory is lost then the WAL will be replayed so no data lost
+    - When series gets deleted, a tombstone file gets created
+    - this is more efficient than immediately deleting the data from the chunck files, as the actual delete can happen at a later time.
+    - This initial 2-hour blocks are merged in the background to form longer blocks called compaction
+  - Block Characteristics:
+    - A block on the filesystem is a directory with chunks
+    - you can see each block as a fully independent database containing all time series for the window
+    - Every block of data, except the current block, is immutable
+    - These non-overlapping blocks are actually a horizontal partitioning of the ingested time series data
+  - Horizontal partitioning give a lot of benefits:
+    - When querying, the block not in the time range can be skipped
+    - When completing a block, data only needs to be added, and not modified
+    - Recent data is kept in the memory, so can be queried quicker
+    - Deleting old data is matter of deleting directory on the filesystem 
+  - Compaction
+    - When querying, blocks has to be merged
 
