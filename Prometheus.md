@@ -174,5 +174,9 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
     - Recent data is kept in the memory, so can be queried quicker
     - Deleting old data is matter of deleting directory on the filesystem 
   - Compaction
-    - When querying, blocks has to be merged
+    - When querying, blocks has to be merged together to be able to calculate the results
+    - Too many blocks could cause too much merging overhead, so blocks are compacted
+      - 2 blocks are merged and form a newly created block
+      - Compaction can also modify data: dropping deleted data or restructuring the chunks to increase the query performance
+
 
