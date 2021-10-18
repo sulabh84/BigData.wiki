@@ -187,5 +187,9 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
     - On average, it needs 1-2 bytes per sample
     - use following formula to calculate disk space needed:
       - needed_disk_space = retention_time_seconds * ingested_samples_per_second * bytes_per_sample
-
+  - How to reduce disk size?
+    - you can increase the scrape interval, which will get you less data
+    - you can decrease the targets or series you scrape
+    - Or you can reduce the retention (how long you keep the data)
+      - "--storage.tsdb.retention" this determines when delete old data. Defaults to 15 days
 
