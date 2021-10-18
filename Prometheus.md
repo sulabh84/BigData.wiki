@@ -183,5 +183,9 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
     - The index is inverted index to provide better query performance, also in cases where all data needs to be queried
       - Each series is assigned a unique ID
       - The index will contain an inverted index for the labels, for example for label env=production, it will have 1 and 3 as a IDs if those series contain the label env=production
+  - Disk size
+    - On average, it needs 1-2 bytes per sample
+    - use following formula to calculate disk space needed:
+      - needed_disk_space = retention_time_seconds * ingested_samples_per_second * bytes_per_sample
 
 
