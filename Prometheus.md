@@ -200,4 +200,5 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
 * this is only valid for server components, prometheus can scrape TLS and authentication enabled targets
   - see tls_config in the prometheus configuration to configure a CA certificate, user certificate and user key
   - you'd still need to setup reverse proxy for the targets itself
+* mutual TLS can also be used for client and server setup
 
