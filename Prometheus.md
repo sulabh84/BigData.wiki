@@ -194,3 +194,10 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
       - "--storage.tsdb.retention" this determines when delete old data. Defaults to 15 days
 ![](https://user-images.githubusercontent.com/31788288/137765637-0e5d3c45-0e6a-4c75-9892-8f3f240e019b.png)
 
+### Security
+* At the moment Prometheus does not support any authentication or encryption(TLS) on the server component
+* you can still enable authentication and TLS using reverse proxy
+* this is only valid for server components, prometheus can scrape TLS and authentication enabled targets
+  - see tls_config in the prometheus configuration to configure a CA certificate, user certificate and user key
+  - you'd still need to setup reverse proxy for the targets itself
+
