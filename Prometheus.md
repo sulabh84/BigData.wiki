@@ -208,3 +208,4 @@ Examples: MySql, Memchached, Consul, Node/System, MongoDB, Redis and many more e
 
 ### Grafana Provisioning:
 ![](https://user-images.githubusercontent.com/31788288/138570780-18a98f61-e047-4ac3-8953-f1db9cdb6fd9.png)
+![](https://user-images.githubusercontent.com/31788288/138570831-361c9a4d-c60e-404d-979f-28857e460fd9.png)
