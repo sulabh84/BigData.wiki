@@ -28,4 +28,7 @@
      - Now Rectangle has height and width and calculate area
      - Square has only side and calculate area 
 ### Interface Segregation Principle
+  - Clients should not be forced to depend upon interfaces that they do not use
+  - Interface pollution
+  - 
 ### Dependency Inversion Principle
