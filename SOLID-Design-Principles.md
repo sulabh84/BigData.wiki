@@ -11,7 +11,12 @@
   - addresses a specific concern
 
 ### Open Closed Principle
-  - 
+  - Software entities(Classes, Modules, Methods etc.) should be open for extension, but closed for modification
+  - Open for Extension - Extend existing behavior
+    - can drive from base class and override methods
+    - avoid modifying the base class
+  - Closed for Modification - Existing code remains unchanged
+    - 
 ### Liskov Substitution Principle
 ### Interface Segregation Principle
 ### Dependency Inversion Principle
