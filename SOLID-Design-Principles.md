@@ -21,6 +21,11 @@
     - Solution: Create a base abstract class called Subscriber and put common in Subscriber class so no need to test Subscriber class
 ### Liskov Substitution Principle
   - We should be able to substitute base class objects with child class objects and this should not alter behavior/characteristics of program
-  - 
+  - Example: Square extends Rectangle class, where Rectangle has height and width where as square has side where height and width set to side
+   - Issue: whenever we set height=20 and width=30, square give height=30 and width=30 which is wrong
+     - Because child class should substitute the parent class which here not happening
+   - Solution: Rectangle and Square should extend class Shape which has method calculate area
+     - Now Rectangle has height and width and calculate area
+     - Square has only side and calculate area 
 ### Interface Segregation Principle
 ### Dependency Inversion Principle
