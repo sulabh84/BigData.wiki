@@ -36,5 +36,6 @@
       - Classes have empty method implementation
       - method implementation throw UnSupportedOperationException
       - Method implementation return null or default/dummy values
+  - Write Highly Cohesive Interface
   - 
 ### Dependency Inversion Principle
