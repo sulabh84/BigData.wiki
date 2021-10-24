@@ -9,7 +9,8 @@
   - There should never be more than one reason for a class to change
   - focused, single functionality
   - addresses a specific concern
-
+  - Exp: UserController: it has conversion of user object, validation, store
+    - we can create UserValidation, UserPersistence classes and use in UserController
 ### Open Closed Principle
   - Software entities(Classes, Modules, Methods etc.) should be open for extension, but closed for modification
   - Open for Extension - Extend existing behavior
