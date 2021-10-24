@@ -30,5 +30,11 @@
 ### Interface Segregation Principle
   - Clients should not be forced to depend upon interfaces that they do not use
   - Interface pollution
+    - Large Interfaces
+    - Unrelated Methods
+    - Indication:
+      - Classes have empty method implementation
+      - method implementation throw UnSupportedOperationException
+      - Method implementation return null or default/dummy values
   - 
 ### Dependency Inversion Principle
