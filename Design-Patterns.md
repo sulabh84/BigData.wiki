@@ -19,7 +19,8 @@
       - it should provide a method to "assemble" or build the product/object
       - it must provide a way/method to get fully built object out. Optionally builder can keep reference to an product it has built so the same can be returned again in future.
     - A director cab be separate class or client can play the role of director
-    - 
+    - Example UML:
+    - ![exampleUMLBuilderPattern](https://user-images.githubusercontent.com/31788288/139557802-00026154-229d-4374-b88c-af0c05c91bda.png)
   - Simple Factory
   - Factory Method
   - Prototype
