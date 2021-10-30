@@ -6,4 +6,11 @@
   - Behavioral
     - deal with how classes and objects interact and communicate with each other
 ### Creational
-#### Builder
+  - Builder
+  - Simple Factory
+  - Factory Method
+  - Prototype
+  - Singleton
+  - Abstract Factory
+  - Object Pool
+
