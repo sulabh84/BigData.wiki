@@ -37,5 +37,12 @@
       - method implementation throw UnSupportedOperationException
       - Method implementation return null or default/dummy values
   - Write Highly Cohesive Interface
-  - 
+  - Example:
+    - Entity interface has method like add, remove, findById, findByName
+    - User Implements Entity interface and it is fine
+    - Order Implements Entity interface and findByName is not possible
+    - Solution:
+      - Break your interface
+      - implement findByName in User class only and remove it from Entity class
 ### Dependency Inversion Principle
+  - d
