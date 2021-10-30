@@ -14,6 +14,12 @@
     - We have complex process to construct an object involving multiple steps, then builder design pattern can help us
     - In builder we remove the logic related to object construction from "client" code and abstract it in separate classes
     - ![BuilderUML](https://user-images.githubusercontent.com/31788288/139557596-81f811c7-e039-4e06-891e-494f48a25aa4.png)
+    - We start by creating a builder
+      - Identify the "parts" of the product and provide methods to create those parts
+      - it should provide a method to "assemble" or build the product/object
+      - it must provide a way/method to get fully built object out. Optionally builder can keep reference to an product it has built so the same can be returned again in future.
+    - A director cab be separate class or client can play the role of director
+    - 
   - Simple Factory
   - Factory Method
   - Prototype
