@@ -45,4 +45,13 @@
       - Break your interface
       - implement findByName in User class only and remove it from Entity class
 ### Dependency Inversion Principle
-  - d
+  - First Part: High level Modules should not depend upon low level modules, Both should depend upon abstractions
+  - Second Part: Abstractions should not depend upon details, details should depends upon abstractions
+  - Example:
+    - writeReport method which take a report object, convert it using JsonFormatter, write on Disk using FileWriter
+    - Problem: writeReport method create objects of JsonFormatter and FileWriter which makes it dependent on it
+      - if tomorrow somebody says 
+        - we need to change formatter to HTML then we need to change code
+        - we need to change writer to DB writer then we need to change code
+    - Solution: write two interfaces Writer and Formatter
+      - Pass these to writeReport method
