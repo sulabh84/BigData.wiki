@@ -37,7 +37,19 @@
       - Complex for new comers like "method chaning"
       - Possibility of partially initialized object, like user set only few fields and call build method.
   - Simple Factory
-    - 
+    - Here we simply move the instantiation logic to a seperate class and most commonly to a static method of this class
+    - Some do not consider Simple Factory as design pattern, as it simply encapsulate object instantiation. 
+    - often confused with factory method pattern
+    - Typically we want to use this if we have more than one option when instantiating object and simple logic is used to choose correct 
+class.
+    - UML of Simple Factory Pattern
+![UML Simple Factory Pattern](https://user-images.githubusercontent.com/31788288/139600206-4c66565f-6c70-4c23-abe3-b58d8dae25d8.png)
+    - Implementation
+      - we start by creating separate class for our simple factory
+        - Add a method which returns desired object instance
+          - This method is typically static and will accept some argument to decide which class to instantiate 
+          - additional arguments can be provided for object instantiation
+    - Example: PostFactory which decide which Post interface object to return like NewsPost, BlogPost, ProductPost
   - Factory Method
   - Prototype
   - Singleton
