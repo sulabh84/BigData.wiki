@@ -68,6 +68,8 @@ class.
       - We start by creating a class of our creator
         - Creator itself can be concrete if it can provide a default object or it can be abstract
         - Implementation will override the method and return an object
+    - Example UML:
+![](https://user-images.githubusercontent.com/31788288/139601057-f7fbfe84-ec7c-4ede-91f5-3b29cf382a9e.png)
   - Prototype
   - Singleton
   - Abstract Factory
