@@ -50,6 +50,15 @@ class.
           - This method is typically static and will accept some argument to decide which class to instantiate 
           - additional arguments can be provided for object instantiation
     - Example: PostFactory which decide which Post interface object to return like NewsPost, BlogPost, ProductPost
+    - Design Consideration:
+      - this can use builder pattern to instantiate objects
+      - In case you want to specialize your simple factory in sub classes, you need factory method design pattern instead.
+    - Real world example:
+      - java.text.NumberFormat class has getInstance method, which is an example of simple factory
+    - Difference b/t Simple Factory and Factory Method
+![Diff Simple Factory and Factory Method](https://user-images.githubusercontent.com/31788288/139600642-721d03fd-d691-4e87-adda-4ad351357e7f.png)
+    - Pitfalls:
+      - criteria used by simple factory to decide which object to instantiate can get more convoluted/complex over time. if you find yourself in such situation then use factory method design pattern.
   - Factory Method
     - 
   - Prototype
