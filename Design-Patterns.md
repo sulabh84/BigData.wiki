@@ -60,7 +60,10 @@ class.
     - Pitfalls:
       - criteria used by simple factory to decide which object to instantiate can get more convoluted/complex over time. if you find yourself in such situation then use factory method design pattern.
   - Factory Method
-    - 
+    - we want to move the object creation logic from our code to a separate class.
+    - we use this pattern when we do not know in advance which class we may need to instantiate before hand and also to allow new classes to be added to system and handle their creation without effecting client code.
+    - we let subclasses decide which object to instantiate by overriding the factory method
+    - ![UML of Factory Method](https://user-images.githubusercontent.com/31788288/139600972-d467f13d-a22a-4edd-9075-59337dda8364.png)
   - Prototype
   - Singleton
   - Abstract Factory
