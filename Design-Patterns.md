@@ -51,6 +51,7 @@ class.
           - additional arguments can be provided for object instantiation
     - Example: PostFactory which decide which Post interface object to return like NewsPost, BlogPost, ProductPost
   - Factory Method
+    - 
   - Prototype
   - Singleton
   - Abstract Factory
