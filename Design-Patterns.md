@@ -21,6 +21,7 @@
     - A director cab be separate class or client can play the role of director
     - Example UML:
     - ![exampleUMLBuilderPattern](https://user-images.githubusercontent.com/31788288/139557802-00026154-229d-4374-b88c-af0c05c91bda.png)
+      - User class will have public getters and private setters and public static builderclass.
   - Simple Factory
   - Factory Method
   - Prototype
