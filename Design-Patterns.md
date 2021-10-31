@@ -33,7 +33,11 @@
       - java.util.Calendar.Builder is builder class example.
     - Difference Between Builder and Prototype Design Pattern
 ![Diff between Builder and Prototype](https://user-images.githubusercontent.com/31788288/139599765-d1b4b788-b268-4cb5-b3cb-2b37482ccc2c.png)
+    - Pitfalls:
+      - Complex for new comers like "method chaning"
+      - Possibility of partially initialized object, like user set only few fields and call build method.
   - Simple Factory
+    - 
   - Factory Method
   - Prototype
   - Singleton
