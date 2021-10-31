@@ -22,6 +22,17 @@
     - Example UML:
     - ![exampleUMLBuilderPattern](https://user-images.githubusercontent.com/31788288/139557802-00026154-229d-4374-b88c-af0c05c91bda.png)
       - UserDTO class will have public getters and private setters and public static builderclass.
+    - Implementation considerations:
+      - you can easily create an immutable class by implementing builder as an inner static class. you will find this type of implementation used quite frequently even if immutability is not main concern. 
+    - Design considerations
+      - the director role is rarely implemented as separate class, typically consumer of the object instance or the client handles that role.
+      - Abstract builder is also not required if "product" is not a part of any inheritance hierarchy. you can directly create concrete builder.
+      - if you are running into a "too many constructor arguments" problem then it's a good indication that builder patter may help.
+    - Real world examples:
+      - java.lang.StringBuilder class as well as various buffer classes in java.nio package like ByteBuffer, CharBuffer, are often given as example of builder pattern.
+      - java.util.Calendar.Builder is builder class example.
+    - Difference Between Builder and Prototype Design Pattern
+![Diff between Builder and Prototype](https://user-images.githubusercontent.com/31788288/139599765-d1b4b788-b268-4cb5-b3cb-2b37482ccc2c.png)
   - Simple Factory
   - Factory Method
   - Prototype
