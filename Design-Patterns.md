@@ -75,7 +75,11 @@ class.
       - you can also use the simple factory way of accepting additional arguments to choose between different object types. Subclasses can then override factory method to selectively create different object for some criteria.
     - Design Considerations
       - Creator hierarchy in factory method pattern reflects the product hierarchy. We typically end up with a concrete creator per object type.
-      - 
+      - Template method design pattern often makes use of factory methods.
+      - Another creational design pattern called "abstract factory" makes use of factory method pattern
+    - Examples:
+      - java.util.Collection (or java.util.AbstractCollection) has an abstract method called iterator(). This method is an example of factory method.
+        - Remember, the most defining characteristic of factory method pattern is "subclasses providing the actual instance"
   - Prototype
   - Singleton
   - Abstract Factory
