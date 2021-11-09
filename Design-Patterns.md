@@ -86,6 +86,15 @@ class.
       - Sometimes this pattern forces you to subclass just to create appropriate instance.
       - 
   - Prototype
+    - We have a complex object that is costly to create. To create instances of such class, we use an existing instance as our prototype
+    - Prototype will allows us to make copies of existing object & save us from having to recreate objects from scratch.
+![](https://user-images.githubusercontent.com/31788288/140995804-9f0247be-42d2-45ff-b128-0104396e82c9.png)
+    - Implement a Prototype
+      - We start by creating a class which will be a prototype
+        - The class must implement cloneable interface
+        - Class should override clone method and return copy of itself
+        - The method should declare CloneNotSupportedException in throws clause to give subclasses chance to decide on whether to support cloning
+        - 
   - Singleton
   - Abstract Factory
   - Object Pool
