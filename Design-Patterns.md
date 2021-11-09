@@ -80,6 +80,11 @@ class.
     - Examples:
       - java.util.Collection (or java.util.AbstractCollection) has an abstract method called iterator(). This method is an example of factory method.
         - Remember, the most defining characteristic of factory method pattern is "subclasses providing the actual instance"
+    - Pitfalls
+      - More complex to implement. More classes involved and need unit testing
+      - you have to start with factory method design pattern from the beginning. its not easy to refactor existing code into factory method pattern.
+      - Sometimes this pattern forces you to subclass just to create appropriate instance.
+      - 
   - Prototype
   - Singleton
   - Abstract Factory
