@@ -94,7 +94,9 @@ class.
         - The class must implement cloneable interface
         - Class should override clone method and return copy of itself
         - The method should declare CloneNotSupportedException in throws clause to give subclasses chance to decide on whether to support cloning
-        - 
+        - clone method implementation should consider the deep & shallow copy and choose whichever is applicable
+![](https://user-images.githubusercontent.com/31788288/140996328-54110226-d4f0-4028-90c5-87b3093de49f.png)
+     - 
   - Singleton
   - Abstract Factory
   - Object Pool
