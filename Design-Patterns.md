@@ -70,6 +70,12 @@ class.
         - Implementation will override the method and return an object
     - Example UML:
 ![](https://user-images.githubusercontent.com/31788288/139601057-f7fbfe84-ec7c-4ede-91f5-3b29cf382a9e.png)
+    - Implementation Considerations
+      - The creator can be concrete class & provide a default implementation for the factory method. In such cases you will create some "default" object in base creator.
+      - you can also use the simple factory way of accepting additional arguments to choose between different object types. Subclasses can then override factory method to selectively create different object for some criteria.
+    - Design Considerations
+      - Creator hierarchy in factory method pattern reflects the product hierarchy. We typically end up with a concrete creator per object type.
+      - 
   - Prototype
   - Singleton
   - Abstract Factory
