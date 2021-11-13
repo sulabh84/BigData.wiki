@@ -114,7 +114,12 @@ class.
       - Usability depends upon the number of properties in state that are immutable or can be shallow copied. An object where state is compromised of large number of mutable objects is complicated to clone.
       - In java the default clone operation will only perform the shallow copy so if you need a deep copy you have to implement it.
       - Subclasses may not be able to support clone and so the code becomes complicated as you have to code for situations where an implementation may not support clone
-  - Singleton
   - Abstract Factory
+    - Abstract factory is used when we have two or more objects which work together forming a kit or a set and there can be multiple sets or kits that can be created by the client code
+    - So we separate client code from concrete objects forming such a set and also from the code which creates these sets.
+![](https://user-images.githubusercontent.com/31788288/141658035-9fe51c4b-33ad-412c-9c36-2c9ba9fc77ca.png)
+![](https://user-images.githubusercontent.com/31788288/141658155-4e9f362b-f6bf-4d71-9611-04b6cc44e410.png)
+    - 
+  - Singleton  
   - Object Pool
 
