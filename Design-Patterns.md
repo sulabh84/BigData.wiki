@@ -119,6 +119,13 @@ class.
     - So we separate client code from concrete objects forming such a set and also from the code which creates these sets.
 ![](https://user-images.githubusercontent.com/31788288/141658035-9fe51c4b-33ad-412c-9c36-2c9ba9fc77ca.png)
 ![](https://user-images.githubusercontent.com/31788288/141658155-4e9f362b-f6bf-4d71-9611-04b6cc44e410.png)
+    - Implement Abstract Factory
+      - We start by studying the product "sets"
+        - Create abstract factory as an abstract class or an interface
+        - Abstract factory defines abstract methods for creating products
+        - Provide concrete implementation of factory for each set of products
+      - Abstract factory makes use of factory method pattern. you can think of abstract factory as an object with multiple factory methods
+![](https://user-images.githubusercontent.com/31788288/141658335-2111db3f-c815-4438-b3b6-b498bfe21f1a.png)
     - 
   - Singleton  
   - Object Pool
