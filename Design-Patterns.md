@@ -101,6 +101,19 @@ class.
        - Make sure to reset the mutable state of object before returning the prototype. its a good idea to implement this in method to allow subclasses to initialize themselves.
        - clone() method is protected in Object class and must be overridden to be public to be callable from outside the class.
        - cloneable is a "marker" interface, an indication that the class supports cloning
+    - Design Considerations
+      - Prototypes are useful when you have large objects where majority of state is unchanged between instances and you can easily identify that state
+      - A prototype registry is a class where in you can register various prototypes which other code can access to clone out instances. This solves the issue of getting access to initial instance.
+      - Prototypes are useful when working with Composite and Decorator Patterns
+    - Examples of Prototype
+      - Object.clone() is an example of prototype
+      - This method is provided by java and can clone an existing object, thus allowing any object to act as a prototype. Classes still need to be Cloneable but the method does the job of cloning object
+    - Compare with Singleton 
+![](https://user-images.githubusercontent.com/31788288/141657648-15abb567-f4b6-4eb4-9b08-99cb195fd979.png)
+    - Pitfalls
+      - Usability depends upon the number of properties in state that are immutable or can be shallow copied. An object where state is compromised of large number of mutable objects is complicated to clone.
+      - In java the default clone operation will only perform the shallow copy so if you need a deep copy you have to implement it.
+      - Subclasses may not be able to support clone and so the code becomes complicated as you have to code for situations where an implementation may not support clone
   - Singleton
   - Abstract Factory
   - Object Pool
