@@ -14,6 +14,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
  ### Expressions
    - val x = 1+2
    - Instructions vs Expressions
+     - Instructions are executed(think java), expressions are evaluated(Scala)
      - If is an expression ex: println(if(true) 5 else 3) will return 5
      - discourage to write loops in scala
      - Everything in scala is an expression!
