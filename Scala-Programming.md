@@ -23,6 +23,20 @@ https://github.com/rockthejvm/udemy-scala-beginners
        - println(aWeirdValue), this will print "()" which is Unit
      - Code Blocks
        - code written within curly braces like val aCodeBlock = {}
-       - 
+ ### Functions:
+   - def aFunction(a: String, b: Int): String = a + " " + b
+   - we can also write a block -->  
+       - def aFunction(a: String, b: Int): String = { a + " " + b }
+   - parameter less functions can be called with out round brackets 
+   - return type is not important, Compiler will figure out by its own
+      - but for recursive function we need to define return type since compiler can not find out 
+   - when you need loops, use recursion.
+![Recursion](https://user-images.githubusercontent.com/31788288/146328938-9c98305f-1999-46b9-bf8b-82175bb12a38.png)
+   - function with side effect
+     - def aFunctionWithSideEffects(aString: String): Unit = println(aString)
+   - you can define auxiliary function inside a function
+![AuxiliaryFunction](https://user-images.githubusercontent.com/31788288/146329728-1a65ab96-3893-495b-bef7-596252f30d79.png)
+   - Exercise:
+![Exercise](https://user-images.githubusercontent.com/31788288/146330419-90a0b021-f20f-4abf-aa42-28846edd6996.png)
 
 
