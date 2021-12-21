@@ -32,8 +32,8 @@ Java:
 
 9-mar-2019
 ----------------------
-Second weekend :
-Written -)
+Second weekend :  
+Written -)  
 1) Find four integer whose sum is equal to given number from a list of integers. Complexity should not go beyond (N^2)
 2) find minimum missing number from a list of integers where list is not sorted
 Exp: 5,11,452,62,0,1,275,3,70,2
