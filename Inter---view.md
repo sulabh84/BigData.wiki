@@ -19,16 +19,16 @@ Output:
 20/00	21/10	22/20
 ```
 design:
-Logger  
-HttpUrl  
+1) Logger  
+2) HttpUrl  
 
 Java:  
-Implement thread pool executor   
-CacheThreadPoolExecuter  
-How to make your object Immutable   
-Hashmap comparable for tree  
-String.Intern to convert from heap to string pool  
-Concat hashmap   
+1) Implement thread pool executor   
+2) CacheThreadPoolExecuter  
+3) How to make your object Immutable   
+4) Hashmap comparable for tree  
+5) String.Intern to convert from heap to string pool  
+6) Concat hashmap   
 
 9-mar-2019
 ----------------------
