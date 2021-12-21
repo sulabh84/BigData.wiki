@@ -5,16 +5,16 @@ Written:
 2) Rotate 90 degree n*n matrix 
 
 design:
-Logger
-HttpUrl
+Logger  
+HttpUrl  
 
-Java:
-Implement thread pool executor 
-CacheThreadPoolExecuter
-How to make your object Immutable 
-Hashmap comparable for tree
-String.Intern to convert from heap to string pool
-Concat hashmap
+Java:  
+Implement thread pool executor   
+CacheThreadPoolExecuter  
+How to make your object Immutable   
+Hashmap comparable for tree  
+String.Intern to convert from heap to string pool  
+Concat hashmap   
 
 9-mar-2019
 ----------------------
