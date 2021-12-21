@@ -124,6 +124,7 @@ Where there are m operation can be applied to flip 0 to 1
 Walmart 23 dec 2020
 Algo and DS:
 ----------------------
+```
 Q1: covert binary tree to right side tree. Like in order sort
                   11
                   /  \
@@ -149,3 +150,4 @@ Q2: sort list of integers In O(n)
        We know limited number in list 
        Duplicates should be available 
 Input: 0112012110
+```
