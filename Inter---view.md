@@ -1,1 +1,87 @@
-3
+23-Feb-2019. -- Walmart 
+--------------------------
+Written:
+1) Merge two sorted list in sorted order keep the same number once
+2) Rotate 90 degree n*n matrix 
+
+design:
+Logger
+HttpUrl
+
+Java:
+Implement thread pool executor 
+CacheThreadPoolExecuter
+How to make your object Immutable 
+Hashmap comparable for tree
+String.Intern to convert from heap to string pool
+Concat hashmap
+
+9-mar-2019
+----------------------
+Second weekend :
+Written -)
+1) Find four integer whose sum is equal to given number from a list of integers. Complexity should not go beyond (N^2)
+2) find minimum missing number from a list of integers where list is not sorted
+Exp: 5,11,452,62,0,1,275,3,70,2
+Ans: 4
+
+F2F first:
+1) check if tree is BST
+2) max palindrome string In a string 
+3) Springboot advantage over spring
+4) singleton design pattern
+5) Bean scope in spring?
+what is prototype?
+
+F2F second:
+1) find emp name, dept, emp I'd for two highest salary for each department 
+emp table: emp name,  dept I'd,  salary
+Dept table: dept I'd,  dept name
+2) tree of wine glasses as btree 
+Function 1: pore a glass of wine from top it will spill and fill other glasses under tree
+Question : find if Nth level of wine glasses are full or not
+
+
+13-mar:
+--------------------------
+First round :
+1) two list with meeting start time and end time..  
+First list with start time is sorted
+Find out how many meeting rooms needed??
+2) list with stock price for each day
+Find out max profit buying day and selling day
+3) singly linked list where to find last Nth element from last
+
+Second round:
+Design patterns 
+Java 8
+
+Third round:
+1) Rest Api design
+Get,  put,  post,  patch,  delete 
+2) query db write to csv files of millions of records
+3) about project architecture 
+Deployment architecture
+4) how you do pagination in HTTP url
+  OFFSET -> page number
+  LIMIT ->  num of records each page
+5) authentication and authorization - single signon
+
+Fourth round: manager
+1) Twitter design 
+  Where to save images
+  Followers
+  Retweet
+  Like
+  Dislike
+  Own tweets
+  Followers tweet
+  How to show celebrities dashboard which loads faster
+   
+2) Current project architecture
+3) what technology stack you worked on
+    Elastic search- difference between elastic search and mongo db
+   How indexing works in elastic search
+
+
+
