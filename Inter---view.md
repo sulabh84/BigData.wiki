@@ -85,3 +85,38 @@ Fourth round: manager
 
 
 
+Walmart - 30 May
+--------------------------------
+First round Design round
+------------------------------------------
+1) Cache:
+  Product price updated less frequently
+  Each microservice has its own cache
+  What will happen if product price is changed
+  If we use distributed cache what is benefit
+
+2) Reading files and drive the reports
+   Threads are already reading - that part is done
+   Design the solution to show the analysis 
+   What will happen if error comes up
+
+Second round Algo and DS round
+-----------------------------------------------------
+1) Max meeting can be attainded by a person where each meeting start time and end time is given
+  And these meetings are not sorted
+2) BST to Doubly linked list In order traversal
+3) Kth largest element
+4) Intersection point in two singly linked list
+5) Mid point of singly linked list
+
+Third round
+----------------------
+1) Find out max length of sub string with 1s with an array of 0s and 1s
+Where there are m operation can be applied to flip 0 to 1
+
+2) Singleton object in two apps in one tomcat instance
+ Related to class loaders
+
+3) write your own threadpool executor implementation
+
+
