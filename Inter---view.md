@@ -120,3 +120,32 @@ Where there are m operation can be applied to flip 0 to 1
 3) write your own threadpool executor implementation
 
 
+
+Walmart 23 dec 2020
+Algo and DS:
+----------------------
+Q1: covert binary tree to right side tree. Like in order sort
+                  11
+                  /  \
+              23     51
+             /  \      /  \
+           13 26 46 90
+Output:
+      11
+        \
+         23
+            \
+             13
+                \
+                 26
+                    \   
+                    51
+                       \
+                        46
+                           \
+                           90
+
+Q2: sort list of integers In O(n)
+       We know limited number in list 
+       Duplicates should be available 
+Input: 0112012110
