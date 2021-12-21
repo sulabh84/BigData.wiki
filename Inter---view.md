@@ -3,7 +3,17 @@
 Written:
 1) Merge two sorted list in sorted order keep the same number once
 2) Rotate 90 degree n*n matrix 
+```
+Input:
+1	2	3
+4	5	6
+7	8	9
 
+Output:
+7	4	1
+8	2	5
+9	6	3
+```
 design:
 Logger  
 HttpUrl  
