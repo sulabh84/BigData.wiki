@@ -179,3 +179,17 @@ Result: 33345 , lenght=5
 meter | 1 | 2 | 3 | 4 | 5 |  6 |  7 |  8 |
 price | 1 | 5 | 8 | 9 |10 | 17 | 17 | 20 |
 ```
+find out the best combination of meter to cut the thread to get max profit:
+```
+Exp: Sell 8 meter
+Comb: 1*8= 8 Rs
+      2*4= 5*4 = 20 Rs
+      2+3*2 = 5+8*2 = 21 Rs
+      4*2= 9*2 = 18 Rs
+      5+3 = 10+8 = 18 Rs
+      6+2= 17+5 = 19 Rs
+      7+1= 17+1 = 18 Rs
+      8 = 20 = 20 Rs
+Ans: 2+3*2= 21 Rs
+```
+     
