@@ -144,7 +144,7 @@ Q1: covert binary tree to right side tree. Like in order sort
                   /  \
               23     51
              /  \      /  \
-           13 26 46 90
+           13    26  46    90
 Output:
       11
         \
