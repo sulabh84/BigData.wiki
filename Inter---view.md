@@ -165,3 +165,17 @@ Q2: sort list of integers In O(n)
        Duplicates should be available 
 Input: 0112012110
 ```
+
+22-dec-2021
+-------------------------------------------------------
+DS round:
+------------------
+1) find max seq in increasing order
+Exp:  33345213
+Result: 33345 , lenght=5
+
+2) We have thread to sell based on meter and below is the price based on meter
+```
+meter | 1 | 2 | 3 | 4 | 5 |  6 |  7 |  8 |
+price | 1 | 5 | 8 | 9 |10 | 17 | 17 | 20 |
+```
