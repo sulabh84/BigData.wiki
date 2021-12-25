@@ -54,7 +54,11 @@ Heikin Ashi chart
   - ttt
 
 3D charting
-  - has
+  - intra day - 5/15/60 minutes
+  - positional - 1hr/daily/weekly
+  - long term - daily/weekly/monthly
+
+
 
 
 
