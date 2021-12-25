@@ -53,6 +53,10 @@ Candel stick patterns
 Heikin Ashi chart
   - ttt
 
+3D charting
+  - has
+
+
 
 
 Moneychimp.com - for compound interest 
