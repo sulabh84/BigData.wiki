@@ -51,7 +51,7 @@ Candel stick patterns
   - Marubozu 
   
 Heikin Ashi chart
-  - 
+  - ttt
 
 
 
