@@ -49,8 +49,9 @@ Candel stick patterns
   - doji candlesticks 
     - gravestar/dragonfly
   - Marubozu 
+  
+Heikin Ashi chart
   - 
-
 
 
 
