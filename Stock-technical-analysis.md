@@ -25,8 +25,15 @@ Trading:
 3) Long term - weekly chart
 
 Chart analysis:
------------------
-www.tradingview.com
+  - www.tradingview.com
+
+Short selling:
+  - Make money on down trend
+  
+Trend lines:
+  - connect the lows and see if trend is up
+  - connect the highs and see if trend is down
+  - 
 
 
 
