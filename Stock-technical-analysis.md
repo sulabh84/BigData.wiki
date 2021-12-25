@@ -34,12 +34,13 @@ Trend lines:
   - connect the lows and see if trend is up
   - connect the highs and see if trend is down
   - use always log scale (logarithmic chart) while reading chart
-  - 
+  
 
 Support level 
-  - when price sustain for a period
+  - lower price for a period of time
 Resistance level
-  - when price breaks the sustain level
+  - highest price for a period of time
+
 
 
 
