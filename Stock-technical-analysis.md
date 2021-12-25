@@ -36,6 +36,13 @@ Trend lines:
   - use always log scale (logarithmic chart) while reading chart
   - 
 
+Support level 
+  - when price sustain for a period
+Resistance level
+  - when price breaks the sustain level
+
+
+
 
 
 Moneychimp.com - for compound interest 
