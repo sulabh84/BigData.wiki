@@ -11,7 +11,7 @@ Assumptions:
 Types of charts:
 1) line chart
 2) Bar chart
-3) candle bar chart
+3) candle stick chart
 
 Trend concept
   - up/down/side ways
