@@ -19,6 +19,15 @@ Trend concept
 Stages
   - downtrend/accumulate/uptrend/distribution/downtrend/accumulate/
 
+Trading:
+1) intraday- 15 min chart
+2) positional trading - daily chart
+3) Long term - weekly chart
+
+Chart analysis:
+-----------------
+www.tradingview.com
+
 
 
 Moneychimp.com - for compound interest 
