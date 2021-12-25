@@ -33,6 +33,7 @@ Short selling:
 Trend lines:
   - connect the lows and see if trend is up
   - connect the highs and see if trend is down
+  - use always log scale (logarithmic chart) while reading chart
   - 
 
 
