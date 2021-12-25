@@ -9,3 +9,6 @@ Trend concept
 Stages
   - downtrend/accumulate/uptrend/distribution/downtrend/accumulate/
 
+
+
+Moneychimp.com - for compound interest 
