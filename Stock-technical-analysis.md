@@ -45,6 +45,8 @@ Resistance level
 Candel stick patterns
   - hanging man pattern - up trend hanging man candle is red then going in down trend
   - hammer pattern - down trend hanging man candle is green then going in up trend
+  - shooting star pattern
+  - doji candlesticks
   - 
 
 
