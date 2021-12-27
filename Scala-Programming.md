@@ -39,7 +39,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
    - Exercise:
 ![Exercise](https://user-images.githubusercontent.com/31788288/146330419-90a0b021-f20f-4abf-aa42-28846edd6996.png)
 ![ExerciseAns](https://user-images.githubusercontent.com/31788288/147491265-a2d07b01-a8c4-415f-a043-f8f88b477f49.png)
-   - Recursion without stack overflow
-![RecursionWithoutStackOverflow](https://user-images.githubusercontent.com/31788288/147493357-be3c2cb0-12f4-4ed6-af7e-081f04000452.png)
+   - Tail Recursion: Recursion without stack overflow
+![TailRecursion](https://user-images.githubusercontent.com/31788288/147493546-dd2ec07b-d25f-4ee7-9619-3fd3f5849bdd.png)
 
 
