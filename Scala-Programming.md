@@ -43,7 +43,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
      - if not sure then we can add @tailrec so that compiler will raise error if function is not tail recursion
      - when you need loops use tail recursion
 ![TailRecursion](https://user-images.githubusercontent.com/31788288/147493695-5d932ac1-edb6-4602-8827-0154b97bee65.png)
-   - Exercise:
-![Exercise1](https://user-images.githubusercontent.com/31788288/147493870-1239b6d2-0a07-46e7-af18-27c2e00c09af.png)
+   - Tail Recursion Exercise:
+![TailRecursionExercise](https://user-images.githubusercontent.com/31788288/147493870-1239b6d2-0a07-46e7-af18-27c2e00c09af.png)
 
 
