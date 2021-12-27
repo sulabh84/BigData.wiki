@@ -38,5 +38,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![AuxiliaryFunction](https://user-images.githubusercontent.com/31788288/146329728-1a65ab96-3893-495b-bef7-596252f30d79.png)
    - Exercise:
 ![Exercise](https://user-images.githubusercontent.com/31788288/146330419-90a0b021-f20f-4abf-aa42-28846edd6996.png)
+![ExerciseAns](https://user-images.githubusercontent.com/31788288/147491265-a2d07b01-a8c4-415f-a043-f8f88b477f49.png)
 
 
