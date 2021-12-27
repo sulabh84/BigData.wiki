@@ -40,6 +40,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Exercise](https://user-images.githubusercontent.com/31788288/146330419-90a0b021-f20f-4abf-aa42-28846edd6996.png)
 ![ExerciseAns](https://user-images.githubusercontent.com/31788288/147491265-a2d07b01-a8c4-415f-a043-f8f88b477f49.png)
    - Tail Recursion: Recursion without stack overflow
-![TailRecursion](https://user-images.githubusercontent.com/31788288/147493546-dd2ec07b-d25f-4ee7-9619-3fd3f5849bdd.png)
+     - if not sure then we can add @tailrec so that compiler will raise error if function is not tail recursion
+![TailRecursion](https://user-images.githubusercontent.com/31788288/147493695-5d932ac1-edb6-4602-8827-0154b97bee65.png)
 
 
