@@ -41,6 +41,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![ExerciseAns](https://user-images.githubusercontent.com/31788288/147491265-a2d07b01-a8c4-415f-a043-f8f88b477f49.png)
    - Tail Recursion: Recursion without stack overflow
      - if not sure then we can add @tailrec so that compiler will raise error if function is not tail recursion
+     - when you need loops use tail recursion
 ![TailRecursion](https://user-images.githubusercontent.com/31788288/147493695-5d932ac1-edb6-4602-8827-0154b97bee65.png)
 
 
