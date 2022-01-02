@@ -51,5 +51,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Call by name and Call by value
 ![callbynameValue](https://user-images.githubusercontent.com/31788288/147870584-d35727e9-e4bd-4fde-b724-025265c4d1e0.png)
 ![callbynameValue1](https://user-images.githubusercontent.com/31788288/147870668-e1fa9a24-bcf5-4a41-8162-e1d41b0499d3.png)
+![callbynameValue2](https://user-images.githubusercontent.com/31788288/147870734-a8b4fd52-019a-4684-a3e2-25d6dff14a81.png)
 
 
