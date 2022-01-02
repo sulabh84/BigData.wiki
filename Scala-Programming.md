@@ -61,6 +61,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![SmartOperationsOnStrings](https://user-images.githubusercontent.com/31788288/147871069-35d0e8f9-3d4b-4c27-a32e-49485ed246bf.png)
 ![SmartOperationsOnStrings1](https://user-images.githubusercontent.com/31788288/147871119-9a0a0fb4-0802-41e8-827a-c1a766fd1b7c.png)
 ![SmartOperationsOnStrings2](https://user-images.githubusercontent.com/31788288/147871157-a30b2ae0-04b0-4b30-a61c-fd5c849a91a5.png)
+![SmartOperationsOnStrings3](https://user-images.githubusercontent.com/31788288/147871199-c71b89e0-0bfa-4955-94a3-aee8652ec770.png)
+
 
 
 
