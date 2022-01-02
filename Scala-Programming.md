@@ -59,4 +59,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 ### Smart Operations on Strings
 ![SmartOperationsOnStrings](https://user-images.githubusercontent.com/31788288/147871069-35d0e8f9-3d4b-4c27-a32e-49485ed246bf.png)
+![SmartOperationsOnStrings1](https://user-images.githubusercontent.com/31788288/147871119-9a0a0fb4-0802-41e8-827a-c1a766fd1b7c.png)
+
 
