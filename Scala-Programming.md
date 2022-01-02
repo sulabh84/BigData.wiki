@@ -55,3 +55,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 ### Default and Named Arguments
 ![DefaulandNamedArguments](https://user-images.githubusercontent.com/31788288/147870905-13005be9-4b10-4b81-8bc3-2ce4bbc3dd93.png)
+
+
+### Smart Operations on Strings
+![SmartOperationsOnStrings](https://user-images.githubusercontent.com/31788288/147871069-35d0e8f9-3d4b-4c27-a32e-49485ed246bf.png)
+
