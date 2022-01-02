@@ -67,5 +67,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 ## Object oriented programming in Scala
 ![OO1](https://user-images.githubusercontent.com/31788288/147871512-e74420ec-3f55-4391-a471-01ea6237fc92.png)
+![OO2](https://user-images.githubusercontent.com/31788288/147871574-f8d2c266-6496-4d82-9451-0f611ac24462.png)
 
 
