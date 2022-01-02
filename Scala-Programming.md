@@ -45,4 +45,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![TailRecursion](https://user-images.githubusercontent.com/31788288/147493695-5d932ac1-edb6-4602-8827-0154b97bee65.png)
    - Tail Recursion Exercise:
 ![TailRecursionExercise](https://user-images.githubusercontent.com/31788288/147493870-1239b6d2-0a07-46e7-af18-27c2e00c09af.png)
-![TailRecursionExerciseSol](https://user-images.githubusercontent.com/31788288/147870382-c95f2c81-2087-4386-b4c9-47b95fc0d940.png)
+![TailRecursionExerciseSol](https://user-images.githubusercontent.com/31788288/147870382-c95f2c81-2087-4386-b4c9-47b95fc0d940.png
+![TailRecursionExerciseSol2](https://user-images.githubusercontent.com/31788288/147870457-de1e0493-706b-486b-939b-91c0dcec36c7.png)
+
+
