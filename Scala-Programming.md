@@ -65,6 +65,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![SmartOperationsOnStrings4](https://user-images.githubusercontent.com/31788288/147871248-658156ec-29f1-4735-a2d4-8d4c30bae57f.png)
 
 
-
+## Object oriented programming in Scala
+![OO1](https://user-images.githubusercontent.com/31788288/147871512-e74420ec-3f55-4391-a471-01ea6237fc92.png)
 
 
