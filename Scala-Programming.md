@@ -53,4 +53,5 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![callbynameValue1](https://user-images.githubusercontent.com/31788288/147870668-e1fa9a24-bcf5-4a41-8162-e1d41b0499d3.png)
 ![callbynameValue2](https://user-images.githubusercontent.com/31788288/147870734-a8b4fd52-019a-4684-a3e2-25d6dff14a81.png)
 
-
+### Default and Named Arguments
+![DefaulandNamedArguments](https://user-images.githubusercontent.com/31788288/147870905-13005be9-4b10-4b81-8bc3-2ce4bbc3dd93.png)
