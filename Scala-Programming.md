@@ -49,6 +49,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![TailRecursionExerciseSol2](https://user-images.githubusercontent.com/31788288/147870457-de1e0493-706b-486b-939b-91c0dcec36c7.png)
 
 ### Call by name and Call by value
-![callbynameValue](https://user-images.githubusercontent.com/31788288/147870534-66e74aeb-9ace-482d-99ec-0d617a6ee969.png)
+![callbynameValue](https://user-images.githubusercontent.com/31788288/147870584-d35727e9-e4bd-4fde-b724-025265c4d1e0.png)
 
 
