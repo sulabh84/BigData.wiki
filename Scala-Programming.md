@@ -88,5 +88,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
  - apply method - object() will call object.apply() by default by compiler
 ![ApplyMethod](https://user-images.githubusercontent.com/31788288/148645467-d43e5907-9ed6-445f-8f40-fcb1b27e83cf.png)
 ![ApplyMethod1](https://user-images.githubusercontent.com/31788288/148645510-c5b9653e-83a2-4e16-9132-5f47b3d69ac9.png)
- - 
+ - Exercise 
+![Exercise](https://user-images.githubusercontent.com/31788288/148645689-13eb9a45-710f-4a1b-92cb-4aa9f9c6b77a.png)
+
+
 
