@@ -81,5 +81,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![OperatorNotation1](https://user-images.githubusercontent.com/31788288/148644173-ee98eacd-7dfd-46a9-b9cb-57323386c5a6.png)
  - prefix annotation
    - (-1 = 1.unary_-)
+     - unary_ prefix works only with - + ~ !
+   - 
 
 
