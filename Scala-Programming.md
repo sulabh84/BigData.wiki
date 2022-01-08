@@ -74,4 +74,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![ExcerciseAns](https://user-images.githubusercontent.com/31788288/148643586-97879359-0fb7-4914-bd38-de354f6aa032.png)
 
 
+### Method notations
+ - Operator notation (Infix notation) : method can be used as operator if it has single argument
+![OperatorNotation](https://user-images.githubusercontent.com/31788288/148643959-e4bbb928-528b-431e-a535-e65d99b162a6.png)
+
+
 
