@@ -86,6 +86,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
    - only available with method with no arguments
      - println(mary.isAlive) == println(mary isAlive)
  - apply method - object() will call object.apply() by default by compiler
+   - it can be parameterized
 ![ApplyMethod](https://user-images.githubusercontent.com/31788288/148645467-d43e5907-9ed6-445f-8f40-fcb1b27e83cf.png)
 ![ApplyMethod1](https://user-images.githubusercontent.com/31788288/148645510-c5b9653e-83a2-4e16-9132-5f47b3d69ac9.png)
  - Exercise 
