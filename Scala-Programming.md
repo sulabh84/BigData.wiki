@@ -82,6 +82,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
  - prefix annotation
    - (-1 = 1.unary_-)
      - unary_ prefix works only with - + ~ !
-   - 
+ - posfix annotation
+   - only available with method with no arguments
+     - println(mary.isAlive) == println(mary isAlive)
+ - 
 
 
