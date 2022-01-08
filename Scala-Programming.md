@@ -79,5 +79,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![OperatorNotation](https://user-images.githubusercontent.com/31788288/148644121-41371375-70db-4b83-b1eb-f857dd3af9c5.png)
  - All operators are methods
 ![OperatorNotation1](https://user-images.githubusercontent.com/31788288/148644173-ee98eacd-7dfd-46a9-b9cb-57323386c5a6.png)
+ - prefix annotation
+   - (-1 = 1.unary_-)
 
 
