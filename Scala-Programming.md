@@ -93,3 +93,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Exercise](https://user-images.githubusercontent.com/31788288/148645689-13eb9a45-710f-4a1b-92cb-4aa9f9c6b77a.png)
 ![takeaway](https://user-images.githubusercontent.com/31788288/148645967-2a24f2cb-a33b-4882-8470-095dfc707e35.png)
 
+### Objects
+  - scala does not have class level functionality means static in terms of java
+  - object has class level functionality
+![object](https://user-images.githubusercontent.com/31788288/148683397-c155407c-c4dd-4598-9907-f3725bf1cccb.png)
