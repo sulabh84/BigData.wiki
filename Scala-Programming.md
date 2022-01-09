@@ -131,6 +131,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Type hierarchy in Scala
 ![typeHeararchyInScala](https://user-images.githubusercontent.com/31788288/148685077-b729087a-267e-4cdc-9ef2-d543cb1c5242.png)
 
+#### Exercise
+![Exercise](https://user-images.githubusercontent.com/31788288/148685167-93b62e9b-30b5-4680-8f1e-43e8c4d2b094.png)
+
 
 
 
