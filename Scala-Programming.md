@@ -139,5 +139,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Takeaway](https://user-images.githubusercontent.com/31788288/148685694-a4a9ba0c-65b1-4c74-a064-d313f061428a.png)
 
 ### Generics
-
+  - class can be type parameterized
+  - object can not be type parameterized
+  - 
 
