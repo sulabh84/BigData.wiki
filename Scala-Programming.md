@@ -96,4 +96,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Objects
   - scala does not have class level functionality means static in terms of java
   - object has class level functionality
-![object](https://user-images.githubusercontent.com/31788288/148683397-c155407c-c4dd-4598-9907-f3725bf1cccb.png)
+  - scala object is a singleton object
+![object](https://user-images.githubusercontent.com/31788288/148683463-f1c74fef-8183-41ed-a763-2940bb7d92eb.png)
+  - Companions - object and class usually written together with same name
+![Companions](https://user-images.githubusercontent.com/31788288/148683552-93fcf440-9fc6-4ec6-ae80-e676aea717f8.png)
+
