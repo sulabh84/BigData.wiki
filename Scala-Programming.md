@@ -105,6 +105,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Inheritance
   - access modifiers - private, protected, default (public)
   - constructors
-![takeaways](https://user-images.githubusercontent.com/31788288/148683992-b2dbf7ef-a1bb-4429-9efb-f6f1ba1e1dc0.png)
+![constructors](https://user-images.githubusercontent.com/31788288/148683992-b2dbf7ef-a1bb-4429-9efb-f6f1ba1e1dc0.png)
   - overriding
-![takeaways](https://user-images.githubusercontent.com/31788288/148683781-28f0b0cf-e27b-4222-9f18-d49b6a384067.png)
+![overriding](https://user-images.githubusercontent.com/31788288/148684066-48022432-3b09-45eb-9d96-58993594b681.png)
