@@ -154,5 +154,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![lowerBoundedType](https://user-images.githubusercontent.com/31788288/148695446-107d237b-4107-404c-b41b-d577bfd12fdd.png)
   - Advanced problem
 ![AdvancedProblem](https://user-images.githubusercontent.com/31788288/148695614-ab2ac32e-6f3a-4019-aa40-c5e3f42cff34.png)
+![takeaway1](https://user-images.githubusercontent.com/31788288/148696212-449ae464-515d-4a78-89e9-6aca0abc90e4.png)
+![takeaway2](https://user-images.githubusercontent.com/31788288/148696243-b46bc006-b303-4d88-bcbc-0fc051deadd8.png)
+
 
 
