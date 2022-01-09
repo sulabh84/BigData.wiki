@@ -162,6 +162,10 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![AnonymousClasses](https://user-images.githubusercontent.com/31788288/148696442-b4bf14be-5400-4f91-bc42-697dec431c14.png)
   - anonymous class works for both abstract and non-abstract classes
 ![AnonymousClasses1](https://user-images.githubusercontent.com/31788288/148696578-bc175299-3fb9-4fef-9e8b-ffbe1aa093d6.png)
+![takeaway](https://user-images.githubusercontent.com/31788288/148696636-5f9e202a-9cb7-4dd9-b448-de31f8375308.png)
+
+
+
 
 
 
