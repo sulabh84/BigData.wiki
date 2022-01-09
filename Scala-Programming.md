@@ -157,5 +157,10 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![takeaway1](https://user-images.githubusercontent.com/31788288/148696212-449ae464-515d-4a78-89e9-6aca0abc90e4.png)
 ![takeaway2](https://user-images.githubusercontent.com/31788288/148696243-b46bc006-b303-4d88-bcbc-0fc051deadd8.png)
 
+### Anonymous classes
+  - class with inline implementation
+![AnonymousClasses](https://user-images.githubusercontent.com/31788288/148696442-b4bf14be-5400-4f91-bc42-697dec431c14.png)
+
+
 
 
