@@ -116,6 +116,19 @@ https://github.com/rockthejvm/udemy-scala-beginners
     - seal the class: extend classes in this file, prevent extension in other files
 ![sealed](https://user-images.githubusercontent.com/31788288/148684369-d1f5eef2-94f2-4f14-aabf-40ec3b7c3c22.png)
 
+### Abstract 
+  - traits can have implementation and non-implementation both
+  - can not be instantiated  
+![Abstract](https://user-images.githubusercontent.com/31788288/148684610-5492cdf3-bc23-4b86-a04f-19f1c9be645b.png)
+
+### traits (Interface)
+  - traits can be extended along with Abstract class
+  - traits can have implementation and non-implementation both
+![traits](https://user-images.githubusercontent.com/31788288/148684718-f43a7a8b-b28f-4864-a0c0-d074d2efc068.png)
+  - difference between Abstract and traits
+![absVstraits](https://user-images.githubusercontent.com/31788288/148684899-217f5a79-3a01-4e2f-be2d-8829c1966056.png)
+
+
 
 
 
