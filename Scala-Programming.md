@@ -108,3 +108,14 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![constructors](https://user-images.githubusercontent.com/31788288/148683992-b2dbf7ef-a1bb-4429-9efb-f6f1ba1e1dc0.png)
   - overriding
 ![overriding](https://user-images.githubusercontent.com/31788288/148684066-48022432-3b09-45eb-9d96-58993594b681.png)
+  - type substitution (polymorphism)
+  - super
+  - preventing overrides 
+    - use final on members
+    - use final on class
+    - seal the class: extend classes in this file, prevent extension in other files
+![sealed](https://user-images.githubusercontent.com/31788288/148684369-d1f5eef2-94f2-4f14-aabf-40ec3b7c3c22.png)
+
+
+
+
