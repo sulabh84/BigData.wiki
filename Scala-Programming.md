@@ -100,4 +100,6 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![object](https://user-images.githubusercontent.com/31788288/148683463-f1c74fef-8183-41ed-a763-2940bb7d92eb.png)
   - Companions - object and class usually written together with same name
 ![Companions](https://user-images.githubusercontent.com/31788288/148683552-93fcf440-9fc6-4ec6-ae80-e676aea717f8.png)
+![takeaways](https://user-images.githubusercontent.com/31788288/148683781-28f0b0cf-e27b-4222-9f18-d49b6a384067.png)
+
 
