@@ -128,6 +128,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
   - difference between Abstract and traits
 ![absVstraits](https://user-images.githubusercontent.com/31788288/148684899-217f5a79-3a01-4e2f-be2d-8829c1966056.png)
 
+### Type hierarchy in Scala
+![typeHeararchyInScala](https://user-images.githubusercontent.com/31788288/148685077-b729087a-267e-4cdc-9ef2-d543cb1c5242.png)
 
 
 
