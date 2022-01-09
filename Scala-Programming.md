@@ -133,6 +133,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 #### Exercise
 ![Exercise](https://user-images.githubusercontent.com/31788288/148685167-93b62e9b-30b5-4680-8f1e-43e8c4d2b094.png)
+![ExerciseAns](https://user-images.githubusercontent.com/31788288/148685374-494262ba-ef27-4039-9406-ad7ecc88fb71.png)
 
 
 
