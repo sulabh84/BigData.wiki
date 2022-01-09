@@ -141,5 +141,17 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Generics
   - class can be type parameterized
   - object can not be type parameterized
-  - 
+![Generics](https://user-images.githubusercontent.com/31788288/148694894-7bb9791b-50b8-4be0-9ed1-91916c2a3d78.png)
+  - variance problem
+    - Covariance : parent can have child
+    - InVariance : only same type can be used
+    - Contravariance : child can have parent
+![variance](https://user-images.githubusercontent.com/31788288/148695198-0a9d51ea-acb3-4006-856f-75b340ceef34.png)
+  - bounded types
+    - upper bounded type : can extend subtype of parent
+![upperBoundedType](https://user-images.githubusercontent.com/31788288/148695274-0a22833a-01e8-4c91-a6d4-1b7949a0690b.png)
+    - lower bounded type : can extend super type of parent
+![lowerBoundedType](https://user-images.githubusercontent.com/31788288/148695446-107d237b-4107-404c-b41b-d577bfd12fdd.png)
+
+
 
