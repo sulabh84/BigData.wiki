@@ -185,6 +185,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Packaging and imports
   - Package Object: are one package object per package and its value/methods can be used in other classes in same package
 ![packageObject](https://user-images.githubusercontent.com/31788288/149677094-04567f71-9795-460c-9c4e-fc3724c8cdb0.png)
+  - import more than one class from other package: `import playground.{PrinceCharming, Cinderella}`
+  - import all classes of a package: `import playground._`
+
 
 
 
