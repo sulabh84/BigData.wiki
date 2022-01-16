@@ -178,6 +178,12 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### Exceptions
 ![Exceptions](https://user-images.githubusercontent.com/31788288/149676008-dee5359a-c873-4abd-9183-2d124d0b6aae.png)
 ![ExceptionsExercise](https://user-images.githubusercontent.com/31788288/149676225-660f12bc-a3f3-4d81-9e0f-9314cb115617.png)
+![ExceptionsExerciseSol](https://user-images.githubusercontent.com/31788288/149676300-12aa87c2-62ef-492e-91e6-7bffdfe190bf.png)
+![ExceptionsExerciseSol1](https://user-images.githubusercontent.com/31788288/149676448-45a896f5-1414-45a3-a46e-603a73a232f5.png)
+![ExceptionsTakeaway](https://user-images.githubusercontent.com/31788288/149676600-2639e9d5-5de7-4d48-9752-caa2c10a950d.png)
+
+
+
 
 
 
