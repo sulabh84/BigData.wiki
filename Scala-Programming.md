@@ -196,6 +196,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
   - Use function as first class elements
 ![function](https://user-images.githubusercontent.com/31788288/149677527-f48d3714-19c2-4af4-93cd-a05f189de2fa.png)
   - Function types: scala support maximum 22 parameter as function type
+![functionType](https://user-images.githubusercontent.com/31788288/149677617-3d1e4830-e9ce-4835-a395-41e74c3283ac.png)
 
 
 
