@@ -175,6 +175,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Enums](https://user-images.githubusercontent.com/31788288/149675646-c77a7b49-6599-45b3-b4b0-d2579e93aea9.png)
 ![Enums1](https://user-images.githubusercontent.com/31788288/149675808-efc847b6-ff89-4f1d-92f6-78169d29c6be.png)
 
+### Exceptions
+![Exceptions](https://user-images.githubusercontent.com/31788288/149676008-dee5359a-c873-4abd-9183-2d124d0b6aae.png)
+
 
 
 
