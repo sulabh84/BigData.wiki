@@ -193,6 +193,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![takeaway](https://user-images.githubusercontent.com/31788288/149677377-69281ce9-d22e-444a-b48e-30ac477cf3b3.png)
 
 ## Functional Programming
+  - all scala functions are objects
   - Use function as first class elements
 ![function](https://user-images.githubusercontent.com/31788288/149677527-f48d3714-19c2-4af4-93cd-a05f189de2fa.png)
   - Function types: scala support maximum 22 parameter as function type
