@@ -198,7 +198,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![function](https://user-images.githubusercontent.com/31788288/149677527-f48d3714-19c2-4af4-93cd-a05f189de2fa.png)
   - Function types: scala support maximum 22 parameter as function type
 ![functionType](https://user-images.githubusercontent.com/31788288/149677617-3d1e4830-e9ce-4835-a395-41e74c3283ac.png)
-
+![Exercise](https://user-images.githubusercontent.com/31788288/149677736-fb084cfa-f817-4812-b1d9-762fd338f546.png)
 
 
 
