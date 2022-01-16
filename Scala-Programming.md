@@ -182,6 +182,10 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![ExceptionsExerciseSol1](https://user-images.githubusercontent.com/31788288/149676448-45a896f5-1414-45a3-a46e-603a73a232f5.png)
 ![ExceptionsTakeaway](https://user-images.githubusercontent.com/31788288/149676600-2639e9d5-5de7-4d48-9752-caa2c10a950d.png)
 
+### Packaging and imports
+  - Package Object: are one package object per package and its value/methods can be used in other classes in same package
+![packageObject](https://user-images.githubusercontent.com/31788288/149677094-04567f71-9795-460c-9c4e-fc3724c8cdb0.png)
+
 
 
 
