@@ -169,6 +169,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
   - case classes implements equals, hasCode, toString bydefault, copy methods
 ![CaseClasses](https://user-images.githubusercontent.com/31788288/149675221-7a89bd44-0290-42be-9783-e1a5f7382c34.png)
 ![CaseClasses1](https://user-images.githubusercontent.com/31788288/149675313-a6c42b23-c2c5-4a99-801b-468631f6eebe.png)
+![CaseClasses2](https://user-images.githubusercontent.com/31788288/149675401-9e394c49-e518-4ba4-b8f1-bdd82de57c72.png)
+
 
 
 
