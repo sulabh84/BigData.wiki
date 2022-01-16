@@ -165,7 +165,10 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![takeaway](https://user-images.githubusercontent.com/31788288/148696636-5f9e202a-9cb7-4dd9-b448-de31f8375308.png)
 ![exercise](https://user-images.githubusercontent.com/31788288/148696787-4c16fdb4-4a76-40f8-b6a3-49f06c9e1149.png)
 
-
+### Case Classes
+  - case classes implements equals, hasCode, toString bydefault, copy methods
+![CaseClasses](https://user-images.githubusercontent.com/31788288/149675221-7a89bd44-0290-42be-9783-e1a5f7382c34.png)
+![CaseClasses1](https://user-images.githubusercontent.com/31788288/149675313-a6c42b23-c2c5-4a99-801b-468631f6eebe.png)
 
 
 
