@@ -193,7 +193,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![takeaway](https://user-images.githubusercontent.com/31788288/149677377-69281ce9-d22e-444a-b48e-30ac477cf3b3.png)
 
 ## Functional Programming
-  - aaa
+  - Use function as first class elements
+  - 
 
 
 
