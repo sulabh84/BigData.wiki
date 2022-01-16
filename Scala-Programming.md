@@ -171,6 +171,10 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![CaseClasses1](https://user-images.githubusercontent.com/31788288/149675313-a6c42b23-c2c5-4a99-801b-468631f6eebe.png)
 ![CaseClasses2](https://user-images.githubusercontent.com/31788288/149675401-9e394c49-e518-4ba4-b8f1-bdd82de57c72.png)
 
+### Enums
+![Enums](https://user-images.githubusercontent.com/31788288/149675646-c77a7b49-6599-45b3-b4b0-d2579e93aea9.png)
+![Enums1](https://user-images.githubusercontent.com/31788288/149675808-efc847b6-ff89-4f1d-92f6-78169d29c6be.png)
+
 
 
 
