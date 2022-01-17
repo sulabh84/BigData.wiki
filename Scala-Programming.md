@@ -217,6 +217,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![HOF1](https://user-images.githubusercontent.com/31788288/149709700-8df8df58-9cd6-41ff-95d3-89394e0ca89f.png)
 ![HOF2](https://user-images.githubusercontent.com/31788288/149711243-24f9fbb1-becf-4019-8667-9c4bf5b473c0.png)
 
+#### Curried function
+![CurriedFunction](https://user-images.githubusercontent.com/31788288/149712444-75ab3e94-da6f-4479-80c9-c116fd4972fc.png)
 
 
 
