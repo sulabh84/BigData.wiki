@@ -213,7 +213,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![takeAways](https://user-images.githubusercontent.com/31788288/149708992-9f9d6ef0-86ad-4386-9ce6-c264c2843481.png)
 
 
-
+### Higher order functions
+![HOF1](https://user-images.githubusercontent.com/31788288/149709565-4e8b7768-f59b-45d3-bb43-ef5bf4daf40e.png)
 
 
 
