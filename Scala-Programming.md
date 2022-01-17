@@ -222,6 +222,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![CurriedFunction1](https://user-images.githubusercontent.com/31788288/149712884-91cf5d92-276d-4db5-a162-3eb581ae8e54.png)
 ![Takeaway](https://user-images.githubusercontent.com/31788288/149713205-3a1ddd91-bb3a-4ccb-b8c0-f434c06aab1a.png)
 
+#### Exercise 
+![Exercise](https://user-images.githubusercontent.com/31788288/149714288-0ad91f82-5897-4293-bbae-899eb30d3e99.png)
+
 
 
 
