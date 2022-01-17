@@ -214,7 +214,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 
 ### Higher order functions
-![HOF1](https://user-images.githubusercontent.com/31788288/149709565-4e8b7768-f59b-45d3-bb43-ef5bf4daf40e.png)
+![HOF1](https://user-images.githubusercontent.com/31788288/149709700-8df8df58-9cd6-41ff-95d3-89394e0ca89f.png)
+
 
 
 
