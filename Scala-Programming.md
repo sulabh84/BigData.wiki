@@ -205,8 +205,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![takeAways](https://user-images.githubusercontent.com/31788288/149706750-bfa34415-52f3-4119-b532-59f9d63695d8.png)
 
 ### Anonymous Functions
-<img align="left" width="400" height="100" src="https://user-images.githubusercontent.com/31788288/149706984-bd107f59-821f-48a9-893f-1eed9cc53bad.png">
-<img align="right" width="400" height="50" src="https://user-images.githubusercontent.com/31788288/149707597-9fe1530f-c5b4-4582-ab0b-d20199838a88.png">  
+![AnonymousFunctions](https://user-images.githubusercontent.com/31788288/149706984-bd107f59-821f-48a9-893f-1eed9cc53bad.png)
+![AnonymousFunctions1](https://user-images.githubusercontent.com/31788288/149707866-639b7f61-285c-4aab-9bec-54f03c325d3d.png)
+![AnonymousFunctions2](https://user-images.githubusercontent.com/31788288/149708074-3a932944-ef6b-473f-8aac-395fd8f2bbcc.png)
 
 
 
