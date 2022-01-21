@@ -240,6 +240,10 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![MutableCollections](https://user-images.githubusercontent.com/31788288/150601286-c7a79dbe-bca8-46ef-8746-da4f0d691d0b.png)
 ![Collections](https://user-images.githubusercontent.com/31788288/150601407-637f952d-0b94-4170-a4fa-c161aae37d02.png)
 
+### Sequences: List, Array, Vector
+![Sequences](https://user-images.githubusercontent.com/31788288/150601859-6a18d1a5-203c-427e-a3fa-efbb56b08506.png)
+![Sequences1](https://user-images.githubusercontent.com/31788288/150602162-31e4897e-cc89-4b84-9c14-624419429a64.png)
+
 
 
 
