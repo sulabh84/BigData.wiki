@@ -244,6 +244,22 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Sequences](https://user-images.githubusercontent.com/31788288/150601859-6a18d1a5-203c-427e-a3fa-efbb56b08506.png)
 ![Sequences1](https://user-images.githubusercontent.com/31788288/150602162-31e4897e-cc89-4b84-9c14-624419429a64.png)
 
+#### List
+![List](https://user-images.githubusercontent.com/31788288/150602581-846e29ab-7c4f-400c-90f7-aed6af210a0d.png)
+![List1](https://user-images.githubusercontent.com/31788288/150602837-68cd24ba-6966-4f2b-87ec-fd8dccff7ef5.png)
+![List2](https://user-images.githubusercontent.com/31788288/150602916-7d1a2bea-15c7-4aca-a475-a6812d9c010f.png)
+![List3](https://user-images.githubusercontent.com/31788288/150603095-11c876d8-286b-4aa1-8105-2d3fdd82d0aa.png)
+
+#### Array
+![Array](https://user-images.githubusercontent.com/31788288/150603247-2630b603-c7a1-4911-83ec-88ba58917897.png)
+![Array1](https://user-images.githubusercontent.com/31788288/150603442-6779ac99-4b11-4210-90df-c300886144f5.png)
+![Array2](https://user-images.githubusercontent.com/31788288/150603660-a6a0fb0c-0732-4728-b753-748bd2e217d0.png)
+![Array3](https://user-images.githubusercontent.com/31788288/150603822-4a3377bc-26b4-4896-bf95-0e77d9a0c533.png)
+
+#### Vector
+
+
+
 
 
 
