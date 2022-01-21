@@ -232,6 +232,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![forComprehensions](https://user-images.githubusercontent.com/31788288/150531787-a53bb49e-8f22-44e2-85e4-770cbbe1bcc1.png)
 ![forComprehensions1](https://user-images.githubusercontent.com/31788288/150532039-fa708de4-97c5-4dcb-bdbb-e5be52e5068b.png)
 
+### Collections
+![Collections](https://user-images.githubusercontent.com/31788288/150534420-81b6bf1a-2590-4253-b8fc-869b50b7197d.png)
+#### immutable Collections
 
 
 
