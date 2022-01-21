@@ -225,7 +225,9 @@ https://github.com/rockthejvm/udemy-scala-beginners
 #### Exercise 
 ![Exercise](https://user-images.githubusercontent.com/31788288/149714288-0ad91f82-5897-4293-bbae-899eb30d3e99.png)
 
-
+### map, flatmap, for
+![listmap](https://user-images.githubusercontent.com/31788288/150530249-3122efe7-f4b0-4b36-aa24-1a9a5ec9c09b.png)
+![listmap1](https://user-images.githubusercontent.com/31788288/150530704-45af7942-4994-4d86-b8bd-ec10861ecc23.png)
 
 
 
