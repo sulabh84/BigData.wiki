@@ -275,6 +275,13 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Exercises5](https://user-images.githubusercontent.com/31788288/150654917-6f934a78-8791-4a55-b8c3-0585340c6400.png)
 ![Exercises6](https://user-images.githubusercontent.com/31788288/150655123-529bf9fb-b365-4fe2-b33c-245e295a3f58.png)
 
+### Options
+  - prevention for NullPointerException
+![Options](https://user-images.githubusercontent.com/31788288/150655447-30b96478-f4ec-4e2f-bdb8-3300e2d5656c.png)
+![Options1](https://user-images.githubusercontent.com/31788288/150655552-430eb9f8-592c-4836-b45d-63fd2760ffb4.png)
+![Options2](https://user-images.githubusercontent.com/31788288/150655605-e2cd17ae-0a94-4a47-9cbc-06d5e8cc8c46.png)
+
+
 
 
 
