@@ -289,6 +289,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 ### handling failures
 ![handlingFailures](https://user-images.githubusercontent.com/31788288/150656299-3ed9dd09-b086-4877-9749-82f52e337d6a.png)
+![handlingFailures1](https://user-images.githubusercontent.com/31788288/150656416-0f43c701-1f34-4a80-8609-0edfa1f8b087.png)
 
 
 
