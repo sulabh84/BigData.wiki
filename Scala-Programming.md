@@ -258,6 +258,8 @@ https://github.com/rockthejvm/udemy-scala-beginners
 
 #### Vector
 ![Vector](https://user-images.githubusercontent.com/31788288/150604145-cfb00034-4ad3-4219-9698-ae70d0d88039.png)
+![VectorVsList](https://user-images.githubusercontent.com/31788288/150652137-32504de1-33a9-459c-a144-f43a8fb73bdd.png)
+![VectorVsList1](https://user-images.githubusercontent.com/31788288/150652175-89a25441-f5b1-4a2a-abd7-440e510dd948.png)
 
 
 
