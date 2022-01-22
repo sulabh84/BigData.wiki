@@ -261,6 +261,12 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![VectorVsList](https://user-images.githubusercontent.com/31788288/150652137-32504de1-33a9-459c-a144-f43a8fb73bdd.png)
 ![VectorVsList1](https://user-images.githubusercontent.com/31788288/150652175-89a25441-f5b1-4a2a-abd7-440e510dd948.png)
 
+### Tuples and Maps
+![Tuples](https://user-images.githubusercontent.com/31788288/150652305-e21e8f6e-4ec0-493d-b9dd-b39934670057.png)
+![Maps](https://user-images.githubusercontent.com/31788288/150652491-fdff8976-2e69-43ea-9879-2cdbb5dcecc1.png)
+![Maps1](https://user-images.githubusercontent.com/31788288/150652573-aff787b9-a8ec-4957-9677-ca3b1f0c584e.png)
+![Maps2](https://user-images.githubusercontent.com/31788288/150652719-500ccde4-c49b-4fbc-a798-949968fb9f0c.png)
+
 
 
 
