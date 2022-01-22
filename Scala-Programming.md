@@ -268,6 +268,13 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![Maps2](https://user-images.githubusercontent.com/31788288/150652719-500ccde4-c49b-4fbc-a798-949968fb9f0c.png)
 ![Takeaways](https://user-images.githubusercontent.com/31788288/150652813-4917ba23-a883-4269-9e44-0f1f2dc92529.png)
 ![Exercises](https://user-images.githubusercontent.com/31788288/150652915-8883419b-5e9b-4705-8ade-11a85837abef.png)
+![Exercises1](https://user-images.githubusercontent.com/31788288/150654237-7991c1ab-2c9a-4794-af5f-3aabadd23147.png)
+![Exercises2](https://user-images.githubusercontent.com/31788288/150654511-ea5975b3-b316-437f-850b-9f2a84730218.png)
+![Exercises3](https://user-images.githubusercontent.com/31788288/150654606-51541df0-7717-40a6-920a-2edafd90aed0.png)
+![Exercises4](https://user-images.githubusercontent.com/31788288/150654749-97595fc6-a531-40ba-9ee3-2ea824718d20.png)
+
+
+
 
 
 
