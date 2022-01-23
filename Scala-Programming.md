@@ -290,6 +290,28 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ### handling failures
 ![handlingFailures](https://user-images.githubusercontent.com/31788288/150656299-3ed9dd09-b086-4877-9749-82f52e337d6a.png)
 ![handlingFailures1](https://user-images.githubusercontent.com/31788288/150656416-0f43c701-1f34-4a80-8609-0edfa1f8b087.png)
+![handlingFailures2](https://user-images.githubusercontent.com/31788288/150693609-1d95519a-bced-4ae5-9824-4d887ebfdf90.png)
+![handlingFailures3](https://user-images.githubusercontent.com/31788288/150693732-3531c757-8618-4454-8f1a-0243567390b7.png)
+![exercise](https://user-images.githubusercontent.com/31788288/150693920-0fd3ce96-3cc8-4637-a5e0-4299254c9222.png)
+![exercise1](https://user-images.githubusercontent.com/31788288/150694170-40265a2f-7c86-4dfe-a852-02eb91a6327f.png)
+![exercise2](https://user-images.githubusercontent.com/31788288/150694249-4b3afacc-af0f-4dda-a6ea-34f396a7a12e.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
