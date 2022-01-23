@@ -297,7 +297,7 @@ https://github.com/rockthejvm/udemy-scala-beginners
 ![exercise2](https://user-images.githubusercontent.com/31788288/150694249-4b3afacc-af0f-4dda-a6ea-34f396a7a12e.png)
 ![takeaway](https://user-images.githubusercontent.com/31788288/150694374-41747e6a-3205-4786-a30d-9e0e494d7d6b.png)
 
-## Pattern Maching
+## Pattern Matching
 
 
 
