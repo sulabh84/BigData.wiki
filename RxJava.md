@@ -18,7 +18,10 @@
 ![observableInterval](https://user-images.githubusercontent.com/31788288/150850438-f8203634-e167-459c-a909-70a2d8bd752b.png)
     - this is a cold observable and if needed you can convert it using ConnectableObservable
 ![observableInterval1](https://user-images.githubusercontent.com/31788288/150851585-6114f2cb-5cfe-45d4-8ee1-8b2c3bfba50b.png)
-
+  - Observable.future()
+![observableFuture](https://user-images.githubusercontent.com/31788288/150851829-b5b3c4d1-64cc-443e-ba14-ce6303686a36.png)
+  - Observable.empty()
+![observableEmpty]("https://user-images.githubusercontent.com/31788288/150852126-3a938eb6-7693-4916-8b2c-892eea6a0380.png)
 
 ### The Observer Interface
 ![observerInterface](https://user-images.githubusercontent.com/31788288/150840495-a0e4e445-253b-4c9b-8fbc-cab6bb63c415.png)
