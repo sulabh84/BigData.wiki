@@ -20,8 +20,19 @@
 ![observableInterval1](https://user-images.githubusercontent.com/31788288/150851585-6114f2cb-5cfe-45d4-8ee1-8b2c3bfba50b.png)
   - Observable.future()
 ![observableFuture](https://user-images.githubusercontent.com/31788288/150851829-b5b3c4d1-64cc-443e-ba14-ce6303686a36.png)
-  - Observable.empty()
-![observableEmpty]("https://user-images.githubusercontent.com/31788288/150852126-3a938eb6-7693-4916-8b2c-892eea6a0380.png)
+  - Observable.empty() : this emit nothing but call onComplete()
+![observableEmpty](https://user-images.githubusercontent.com/31788288/150852126-3a938eb6-7693-4916-8b2c-892eea6a0380.png)
+  - Observable.never()
+    - never calls onComplete(), forever leaving observers waiting for emissions but never actually giving any
+    - This Observable is primarily used for testing and not that often in production
+![observableNever](https://user-images.githubusercontent.com/31788288/150853998-476a50ce-56e1-4ae2-a56d-bbc12b59206a.png)
+  - Observable.error() : 
+    - calls onError()
+    - mostly used for testing
+![observableError](https://user-images.githubusercontent.com/31788288/150854515-a35935a5-d339-451f-8dbd-fde70384c74b.png)
+  - Observable.defer()
+
+
 
 ### The Observer Interface
 ![observerInterface](https://user-images.githubusercontent.com/31788288/150840495-a0e4e445-253b-4c9b-8fbc-cab6bb63c415.png)
