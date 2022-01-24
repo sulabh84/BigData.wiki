@@ -10,6 +10,15 @@
 ![observableJust](https://user-images.githubusercontent.com/31788288/150839949-161963b7-7697-4342-8a5f-54f82b4a1055.png)
   - Observable.fromIterable()
 ![observableIterable](https://user-images.githubusercontent.com/31788288/150840102-0e93e52c-aa8e-46bc-a64c-8a03ceb2a0be.png)
+  - Observable.range()
+![observableRange](https://user-images.githubusercontent.com/31788288/150849772-884c331d-0ffa-4cd6-be97-7ef503aa4039.png)
+  - Observable.rangeLong()
+  - Observable.interval() : time based observable
+    - because it operates on a timer, it needs to run on a separate thread and will run on the computation <b>Scheduler</b> by default
+![observableInterval](https://user-images.githubusercontent.com/31788288/150850438-f8203634-e167-459c-a909-70a2d8bd752b.png)
+    - this is a cold observable and if needed you can convert it using ConnectableObservable
+![observableInterval1](https://user-images.githubusercontent.com/31788288/150851585-6114f2cb-5cfe-45d4-8ee1-8b2c3bfba50b.png)
+
 
 ### The Observer Interface
 ![observerInterface](https://user-images.githubusercontent.com/31788288/150840495-a0e4e445-253b-4c9b-8fbc-cab6bb63c415.png)
