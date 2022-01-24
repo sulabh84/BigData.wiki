@@ -10,3 +10,16 @@
 ![observableJust](https://user-images.githubusercontent.com/31788288/150839949-161963b7-7697-4342-8a5f-54f82b4a1055.png)
   - Observable.fromIterable()
 ![observableIterable](https://user-images.githubusercontent.com/31788288/150840102-0e93e52c-aa8e-46bc-a64c-8a03ceb2a0be.png)
+
+### The Observer Interface
+![observerInterface](https://user-images.githubusercontent.com/31788288/150840495-a0e4e445-253b-4c9b-8fbc-cab6bb63c415.png)
+  - When you call the subscribe() method on an Observable, an Observer is used to consume these three events by implementing its methods. Instead of specifying lambda arguments like we were doing earlier, we can implement an Observer and pass an instance of it to the subscribe() method. 
+  - lambda expression
+![observerInterfaceLambda](https://user-images.githubusercontent.com/31788288/150841815-6f2986e5-4e1f-4c40-9f1a-dce97ba2b355.png)
+![observerInterfaceLambda1](https://user-images.githubusercontent.com/31788288/150842120-a93173d2-5fec-4332-869e-144f0bfff60f.png)
+
+### Cold versus hot Observables
+
+
+
+
