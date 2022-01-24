@@ -20,8 +20,13 @@
 
 ### Cold versus hot Observables
 #### Cold Observables
-  - Cold Observables are much like a music CD that can be replayed to each listener, so each person can hear all the tracks at any time. In the same manner, cold Observables will replay the emissions to each Observer, ensuring that all Observers get all the data. Most data- driven Observables are cold, and this includes the Observable.just() and Observable.fromIterable() factories.
+  - Cold Observables are much like a music CD that can be replayed to each listener, so each person can hear all the tracks at any time. 
+  - In the same manner, cold Observables will replay the emissions to each Observer, ensuring that all Observers get all the data. 
+  - Most data- driven Observables are cold, and this includes the Observable.just() and Observable.fromIterable() factories.
+  - Observable sources that emit finite datasets are usually cold.
 ![coldObservable](https://user-images.githubusercontent.com/31788288/150843438-b6294b9a-88c0-48c6-a319-c786c19c7612.png)
+![coldObservableExample](https://user-images.githubusercontent.com/31788288/150844307-4a78a400-ab6b-47bf-acb2-5c0910bc4704.png)
+
 
 
 
