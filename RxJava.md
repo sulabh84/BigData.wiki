@@ -27,7 +27,11 @@
 ![coldObservable](https://user-images.githubusercontent.com/31788288/150843438-b6294b9a-88c0-48c6-a319-c786c19c7612.png)
 ![coldObservableExample](https://user-images.githubusercontent.com/31788288/150844307-4a78a400-ab6b-47bf-acb2-5c0910bc4704.png)
 
-
+#### Hot Observables
+  - You just learned about the cold Observable, which works much like a music CD. 
+  - A hot Observable is more like a radio station. It broadcasts the same emissions to all Observers at the same time. 
+  - If an Observer subscribes to a hot Observable, receives some emissions, and then another Observer comes in afterwards, that second Observer will have missed those emissions. 
+  - Just like a radio station, if you tune in too late, you will have missed that song.
 
 
 
