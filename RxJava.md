@@ -37,6 +37,10 @@
 ![observableDefer](https://user-images.githubusercontent.com/31788288/150930558-4d1e7eb2-d876-4a70-a374-6d4e5cdc5ed3.png)
 ![observableDefer1](https://user-images.githubusercontent.com/31788288/150930826-3698503c-12d2-459f-8f14-96193a747959.png)
   - Observable.fromCallable()
+    - use it when we want to perform calculation or action while emitting the data
+    - if that procedure throws an error, we want it to be emitted up the Observable chain through onError() rather than throw the error at that location in traditional Java fashion
+![observableCallable](https://user-images.githubusercontent.com/31788288/150933703-b96e142f-a79c-4417-8726-152126521f49.png)
+![observableCallable1]()
 
 
 ### The Observer Interface
