@@ -43,6 +43,9 @@
 ![observableCallable](https://user-images.githubusercontent.com/31788288/150933703-b96e142f-a79c-4417-8726-152126521f49.png)
     - Solution:
 ![observableCallable1](https://user-images.githubusercontent.com/31788288/150937014-03eaab37-1d6f-4ef8-8ede-b4fd6acae512.png)
+  - Single
+![Single](https://user-images.githubusercontent.com/31788288/150940852-9fb77316-4a40-4a3b-afd5-e3f81dcc6928.png)
+  - Maybe
 
 
 
