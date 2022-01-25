@@ -144,7 +144,14 @@
 #### skipUntil()
   - it will keep skipping until the other Observable emits something
 #### distinct()
- 
+  - will emit each unique emission, but it will suppress any duplicates that follow
+  - Equality is based on hashCode()/equals() implementation of the emitted objects
+  - if you have a wide, diverse spectrum of unique values, distinct() can use a bit of memory
+  - Example 1:
+![distinct](https://user-images.githubusercontent.com/31788288/151038803-0a6069ec-94c4-45f7-8a48-60d0bed2ab96.png)
+  - Example 2:
+![distinct1](https://user-images.githubusercontent.com/31788288/151041698-c0d375c6-b89f-4ece-a2fb-0c73db266044.png)
+
 ### Suppressing operators 
 ### Transforming operators 
 ### Reducing operators 
