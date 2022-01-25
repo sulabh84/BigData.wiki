@@ -207,8 +207,21 @@
 #### repeatUntil()
   - accepts a Boolean Supplier lambda argument and will continue repeating until it yields true
 #### scan()
-  - 
+  - is a rolling aggregator
+  - For every emission, you add it to an accumulation. Then, it will emit each incremental accumulation
+  - Note that scan() is very similar to reduce()
+  - Example 1:
+![scan1](https://user-images.githubusercontent.com/31788288/151048460-c876c9d6-e5e3-412a-9d93-7e960deb8b0d.png)
+  - Example 2: accumulator with initial value
+![scan2](https://user-images.githubusercontent.com/31788288/151049022-46a440c7-a7db-4b3e-945e-35ca47f22f5c.png)
+
 ### Reducing operators 
+  - take a series of emissions and consolidate them into a single emission
+  - nearly all of these operators only work on a finite Observable that calls onComplete() because typically, we can consolidate only finite datasets
+#### count()
+![count](https://user-images.githubusercontent.com/31788288/151049357-a9c224b4-ccd7-4dfd-9eb6-84e687e76cfb.png)
+#### reduce()
+
 ### Error-recovery operators 
 ### Action operators
 
