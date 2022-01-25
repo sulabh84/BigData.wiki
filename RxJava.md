@@ -56,6 +56,11 @@
     - Completable.complete(): immediately call onComplete() without doing anything
     - Completable.fromRunnable(): execute the specified action before calling onComplete()
 ![Completable](https://user-images.githubusercontent.com/31788288/150973965-a56fc0d3-fb40-4ecc-8d57-6db4c4430702.png)
+  - Disposing
+    - the finite Observables that call onComplete() will typically dispose of themselves safely when they are done
+    - But if you are working with infinite or long-running Observables, you likely will run into situations where you want to explicitly stop the emissions and dispose of everything associated with that subscription
+![Disposing](https://user-images.githubusercontent.com/31788288/150982273-cbdd220e-3c51-46d6-bcdd-8bdb4d89409c.png)
+![Disposing1](https://user-images.githubusercontent.com/31788288/150982465-84df9259-827d-4018-bbe5-41e452d451f4.png)
 
 
 ### The Observer Interface
