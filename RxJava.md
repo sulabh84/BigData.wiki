@@ -168,7 +168,29 @@
 #### lastElement()
 
 ### Transforming operators 
-  - 
+#### map()
+#### flatMap()
+#### concatMap()
+#### cast()
+  - operator to cast each emission to a different type
+  - Exp: `Observable<Object> items = Observable.just("Alpha", "Beta", "Gamma").cast(Object.class);`
+#### startWith()
+  - allows you to insert a T emission that precedes all the other emissions
+![startWith](https://user-images.githubusercontent.com/31788288/151044531-46fdd096-e0ca-45c9-baa3-6643df31eaa2.png)
+#### startWithArray()
+  - want to start with more than one emission
+![startWithArray](https://user-images.githubusercontent.com/31788288/151044781-12ae1a83-5f87-4206-bb60-037c786b32a1.png)
+#### defaultIfEmpty()
+  - we want to resort to a single emission if a given Observable comes out empty
+![defaultIfEmpty](https://user-images.githubusercontent.com/31788288/151045196-3ec69ae7-4ba1-4034-a61a-2b3a8242ac92.png)
+#### switchIfEmpty()
+  - specifies a different Observable to emit values from if the source Observable is empty
+![switchIfEmpty](https://user-images.githubusercontent.com/31788288/151045541-76621f95-1601-4cdd-aeac-dc3a1a895f52.png)
+#### sorted()
+  - If you have a finite Observable<T> emitting items that implement Comparable<T>, you can use sorted() to sort the emissions
+  - Internally, it will collect all the emissions and then re-emit them in their sorted order
+![sorted](https://user-images.githubusercontent.com/31788288/151046089-36f57e81-4682-4d32-bbee-665c1e026f99.png)
+
 ### Reducing operators 
 ### Error-recovery operators 
 ### Action operators
