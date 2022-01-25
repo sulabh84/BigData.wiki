@@ -112,7 +112,39 @@
 ## Basic Operators
   - operators themselves are Observers to the Observable they are called on
 ### Suppressing operators
-
+#### filter()
+#### take()
+  - first overloaded method
+    - One will take a specified number of emissions and then call onComplete() after it captures all of them
+    - It will also dispose of the entire subscription so that no more emissions will occur
+    - Note that if you receive fewer emissions than you specify in your take() function, it will simply emit what it does get and then call the onComplete() function
+    - For instance, take(3) will emit the first three emissions and then call the onComplete() event
+![take](https://user-images.githubusercontent.com/31788288/151034023-2976b1e1-2773-49c1-b5e4-25b93568e079.png)
+  - second overloaded methods
+    - The other overload will take emissions within a specific time duration and then call onComplete()
+![take1](https://user-images.githubusercontent.com/31788288/151036876-4d93ee8d-245e-48a3-93ea-d378ca64593f.png)
+#### takeLast()
+  - will take the last specified number of emissions (or time duration) before the onComplete() function is called
+  - it will internally queue emissions until its onComplete() function is called, and then it can logically identify and emit the last emissions
+#### takeWhile() 
+  - takes emissions while a condition derived from each emission is true
+![takeWhile](https://user-images.githubusercontent.com/31788288/151037995-04dbfc06-efe0-4430-a58a-cd0e0bd9d114.png)
+#### takeUntil()
+  - It will keep taking emissions until that other Observable pushes an emission
+#### skip()
+  - It will ignore the specified number of emissions and then emit the ones that follow
+![skip](https://user-images.githubusercontent.com/31788288/151037507-e37f9086-c6ce-4c4a-8ee5-98d41edb52cb.png)
+  - there is also an overload accepting a time duration
+#### skipLast()
+  - will skip the last specified number of items (or time duration) before the onComplete() event is called
+  - Just keep in mind that the skipLast() operator will queue and delay emissions until it confirms the last emissions in that scope
+#### skipWhile()
+  - It will keep skipping emissions while they qualify with a condition
+![skipWhile](https://user-images.githubusercontent.com/31788288/151038227-5e5e754e-8447-46c7-b3ab-edaaecbe5f4f.png)
+#### skipUntil()
+  - it will keep skipping until the other Observable emits something
+#### distinct()
+ 
 ### Suppressing operators 
 ### Transforming operators 
 ### Reducing operators 
