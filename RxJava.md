@@ -163,8 +163,12 @@
   - After that item is found and emitted, onComplete() will be called and the subscription will be disposed of
 ![elementAt](https://user-images.githubusercontent.com/31788288/151042873-2a5dd2a7-53fd-4012-aaf0-76ffb6cac591.png)
 #### elementAtOrError()
-### Suppressing operators 
+#### singleElement()
+#### firstElement()
+#### lastElement()
+
 ### Transforming operators 
+  - 
 ### Reducing operators 
 ### Error-recovery operators 
 ### Action operators
