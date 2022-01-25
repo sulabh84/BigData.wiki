@@ -60,7 +60,25 @@
     - the finite Observables that call onComplete() will typically dispose of themselves safely when they are done
     - But if you are working with infinite or long-running Observables, you likely will run into situations where you want to explicitly stop the emissions and dispose of everything associated with that subscription
 ![Disposing](https://user-images.githubusercontent.com/31788288/150982273-cbdd220e-3c51-46d6-bcdd-8bdb4d89409c.png)
+    - Example:
 ![Disposing1](https://user-images.githubusercontent.com/31788288/150982465-84df9259-827d-4018-bbe5-41e452d451f4.png)
+    - Handling a Disposable within an Observer
+      - You may have noticed that Disposable is passed in the implementation of an Observer through the onSubscribe() method
+      - it allows the Observer to have the ability to dispose of the subscription at any time
+![Disposing2](https://user-images.githubusercontent.com/31788288/150983855-d6cfd4d0-53ba-468c-ac9f-ae4aaa1d1fce.png)
+      - Note that passing an Observer to the subscribe() method will be void and not return a Disposable since it is assumed that the Observer will handle it
+      - We can still handle disposable by using <b>ResourceObserver</b>
+![Disposing3](https://user-images.githubusercontent.com/31788288/150984603-b40e685f-af24-43a2-bb45-f5415a588cc2.png)
+    - Handling Disposal with Observable.create()
+      - If your Observable.create() is returning a long-running or infinite Observable, you should ideally check the isDisposed() method of ObservableEmitter regularly, to see whether you should keep sending emissions. 
+      - This prevents unnecessary work from being done if the subscription is no longer active.
+![Disposing4](https://user-images.githubusercontent.com/31788288/150988743-ffe6ef0a-9b04-4099-b3ec-8a0711bbd52d.png)
+
+  - CompositeDisposable
+    - If you have several subscriptions that need to be managed and disposed of, it can be helpful to use CompositeDisposable
+    - It implements Disposable, but it internally holds a collection of disposables, which you can add to and then dispose all at once
+![Disposing4](https://user-images.githubusercontent.com/31788288/150986919-0b86d632-10bc-4626-97d4-ab0077fe15ec.png)
+
 
 
 ### The Observer Interface
