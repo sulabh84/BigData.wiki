@@ -110,7 +110,14 @@
   - Multiple Observers normally result in multiple stream instances upstream, but using publish() to return ConnectableObservable consolidates all the upstream operations before publish() into a single stream.
 
 ## Basic Operators
+  - operators themselves are Observers to the Observable they are called on
+### Suppressing operators
 
+### Suppressing operators 
+### Transforming operators 
+### Reducing operators 
+### Error-recovery operators 
+### Action operators
 
 
 
