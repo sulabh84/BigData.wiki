@@ -44,10 +44,14 @@
     - Solution:
 ![observableCallable1](https://user-images.githubusercontent.com/31788288/150937014-03eaab37-1d6f-4ef8-8ede-b4fd6acae512.png)
   - Single
+    - Observable.just().first() will return Single obvervable
 ![Single](https://user-images.githubusercontent.com/31788288/150940852-9fb77316-4a40-4a3b-afd5-e3f81dcc6928.png)
   - Maybe
-
-
+    - A given Maybe<T> will only emit 0 or 1 emissions. 
+    - Maybe.just() can be used to create a Maybe emitting the single item
+    - Maybe.empty() will create a Maybe that yields no emission
+    - Observable.just().firstElement() will return Maybe observable
+![Maybe]()
 
 ### The Observer Interface
 ![observerInterface](https://user-images.githubusercontent.com/31788288/150840495-a0e4e445-253b-4c9b-8fbc-cab6bb63c415.png)
