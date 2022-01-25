@@ -51,7 +51,8 @@
     - Maybe.just() can be used to create a Maybe emitting the single item
     - Maybe.empty() will create a Maybe that yields no emission
     - Observable.just().firstElement() will return Maybe observable
-![Maybe]()
+![Maybe](https://user-images.githubusercontent.com/31788288/150973027-48e80be2-f3af-456a-8b42-af1885a84446.png)
+
 
 ### The Observer Interface
 ![observerInterface](https://user-images.githubusercontent.com/31788288/150840495-a0e4e445-253b-4c9b-8fbc-cab6bb63c415.png)
