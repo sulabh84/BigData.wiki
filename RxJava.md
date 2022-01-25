@@ -39,7 +39,9 @@
   - Observable.fromCallable()
     - use it when we want to perform calculation or action while emitting the data
     - if that procedure throws an error, we want it to be emitted up the Observable chain through onError() rather than throw the error at that location in traditional Java fashion
+    - Problem:
 ![observableCallable](https://user-images.githubusercontent.com/31788288/150933703-b96e142f-a79c-4417-8726-152126521f49.png)
+    - Solution:
 ![observableCallable1](https://user-images.githubusercontent.com/31788288/150937014-03eaab37-1d6f-4ef8-8ede-b4fd6acae512.png)
 
 
