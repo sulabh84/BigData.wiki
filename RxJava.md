@@ -3,60 +3,60 @@
 ### The Observable
   - the Observable is a push-based, composable iterator. For a given Observable<T>, it pushes items (called emissions) of type T through a series of operators until it finally arrives at a final Observer, which consumes the items. 
   - Three methods: onNext, onComplete, onError
-  - Observable.create()
+#### Observable.create()
 ![observableCreate](https://user-images.githubusercontent.com/31788288/150820417-b4c49e40-672a-4bfe-8a2b-43cbc8188ae7.png)
 ![observableCreate1](https://user-images.githubusercontent.com/31788288/150820805-274fbdea-bb75-4210-a326-52aa2c399889.png)
-  - Observable.just()
+#### Observable.just()
 ![observableJust](https://user-images.githubusercontent.com/31788288/150839949-161963b7-7697-4342-8a5f-54f82b4a1055.png)
-  - Observable.fromIterable()
+#### Observable.fromIterable()
 ![observableIterable](https://user-images.githubusercontent.com/31788288/150840102-0e93e52c-aa8e-46bc-a64c-8a03ceb2a0be.png)
-  - Observable.range()
+#### Observable.range()
 ![observableRange](https://user-images.githubusercontent.com/31788288/150849772-884c331d-0ffa-4cd6-be97-7ef503aa4039.png)
-  - Observable.rangeLong()
-  - Observable.interval() : time based observable
+#### Observable.rangeLong()
+#### Observable.interval() : time based observable
     - because it operates on a timer, it needs to run on a separate thread and will run on the computation <b>Scheduler</b> by default
 ![observableInterval](https://user-images.githubusercontent.com/31788288/150850438-f8203634-e167-459c-a909-70a2d8bd752b.png)
     - this is a cold observable and if needed you can convert it using ConnectableObservable
 ![observableInterval1](https://user-images.githubusercontent.com/31788288/150851585-6114f2cb-5cfe-45d4-8ee1-8b2c3bfba50b.png)
-  - Observable.future()
+#### Observable.future()
 ![observableFuture](https://user-images.githubusercontent.com/31788288/150851829-b5b3c4d1-64cc-443e-ba14-ce6303686a36.png)
-  - Observable.empty() : this emit nothing but call onComplete()
+#### Observable.empty() : this emit nothing but call onComplete()
 ![observableEmpty](https://user-images.githubusercontent.com/31788288/150852126-3a938eb6-7693-4916-8b2c-892eea6a0380.png)
-  - Observable.never()
+#### Observable.never()
     - never calls onComplete(), forever leaving observers waiting for emissions but never actually giving any
     - This Observable is primarily used for testing and not that often in production
 ![observableNever](https://user-images.githubusercontent.com/31788288/150853998-476a50ce-56e1-4ae2-a56d-bbc12b59206a.png)
-  - Observable.error() : 
+#### Observable.error() : 
     - calls onError()
     - mostly used for testing
 ![observableError](https://user-images.githubusercontent.com/31788288/150854515-a35935a5-d339-451f-8dbd-fde70384c74b.png)
-  - Observable.defer()
+#### Observable.defer()
     - it creates separate state for each observer
     - When using certain Observable factories, you may run into some nuances if your source is stateful and you want to create a separate state for each Observer
     - Your source Observable may not capture something that has changed about its parameters and send emissions that are obsolete
 ![observableDefer](https://user-images.githubusercontent.com/31788288/150930558-4d1e7eb2-d876-4a70-a374-6d4e5cdc5ed3.png)
 ![observableDefer1](https://user-images.githubusercontent.com/31788288/150930826-3698503c-12d2-459f-8f14-96193a747959.png)
-  - Observable.fromCallable()
+#### Observable.fromCallable()
     - use it when we want to perform calculation or action while emitting the data
     - if that procedure throws an error, we want it to be emitted up the Observable chain through onError() rather than throw the error at that location in traditional Java fashion
     - Problem:
 ![observableCallable](https://user-images.githubusercontent.com/31788288/150933703-b96e142f-a79c-4417-8726-152126521f49.png)
     - Solution:
 ![observableCallable1](https://user-images.githubusercontent.com/31788288/150937014-03eaab37-1d6f-4ef8-8ede-b4fd6acae512.png)
-  - Single
+#### Single
     - Observable.just().first() will return Single obvervable
 ![Single](https://user-images.githubusercontent.com/31788288/150940852-9fb77316-4a40-4a3b-afd5-e3f81dcc6928.png)
-  - Maybe
+#### Maybe
     - A given Maybe<T> will only emit 0 or 1 emissions. 
     - Maybe.just() can be used to create a Maybe emitting the single item
     - Maybe.empty() will create a Maybe that yields no emission
     - Observable.just().firstElement() will return Maybe observable
 ![Maybe](https://user-images.githubusercontent.com/31788288/150973027-48e80be2-f3af-456a-8b42-af1885a84446.png)
-  - Completable
+#### Completable
     - Completable.complete(): immediately call onComplete() without doing anything
     - Completable.fromRunnable(): execute the specified action before calling onComplete()
 ![Completable](https://user-images.githubusercontent.com/31788288/150973965-a56fc0d3-fb40-4ecc-8d57-6db4c4430702.png)
-  - Disposing
+#### Disposing
     - the finite Observables that call onComplete() will typically dispose of themselves safely when they are done
     - But if you are working with infinite or long-running Observables, you likely will run into situations where you want to explicitly stop the emissions and dispose of everything associated with that subscription
 ![Disposing](https://user-images.githubusercontent.com/31788288/150982273-cbdd220e-3c51-46d6-bcdd-8bdb4d89409c.png)
@@ -74,7 +74,7 @@
       - This prevents unnecessary work from being done if the subscription is no longer active.
 ![Disposing4](https://user-images.githubusercontent.com/31788288/150988743-ffe6ef0a-9b04-4099-b3ec-8a0711bbd52d.png)
 
-  - CompositeDisposable
+#### CompositeDisposable
     - If you have several subscriptions that need to be managed and disposed of, it can be helpful to use CompositeDisposable
     - It implements Disposable, but it internally holds a collection of disposables, which you can add to and then dispose all at once
 ![Disposing4](https://user-images.githubusercontent.com/31788288/150986919-0b86d632-10bc-4626-97d4-ab0077fe15ec.png)
