@@ -31,7 +31,12 @@
     - mostly used for testing
 ![observableError](https://user-images.githubusercontent.com/31788288/150854515-a35935a5-d339-451f-8dbd-fde70384c74b.png)
   - Observable.defer()
-
+    - it creates separate state for each observer
+    - When using certain Observable factories, you may run into some nuances if your source is stateful and you want to create a separate state for each Observer
+    - Your source Observable may not capture something that has changed about its parameters and send emissions that are obsolete
+![observableDefer](https://user-images.githubusercontent.com/31788288/150930558-4d1e7eb2-d876-4a70-a374-6d4e5cdc5ed3.png)
+![observableDefer1](https://user-images.githubusercontent.com/31788288/150930826-3698503c-12d2-459f-8f14-96193a747959.png)
+  - Observable.fromCallable()
 
 
 ### The Observer Interface
