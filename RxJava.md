@@ -109,6 +109,8 @@
   - Using ConnectableObservable to force each emission to go to all Observers simultaneously is known as <b>multicasting</b>
   - Multiple Observers normally result in multiple stream instances upstream, but using publish() to return ConnectableObservable consolidates all the upstream operations before publish() into a single stream.
 
+## Basic Operators
+
 
 
 
