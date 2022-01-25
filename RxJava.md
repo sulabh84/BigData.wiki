@@ -189,8 +189,25 @@
 #### sorted()
   - If you have a finite Observable<T> emitting items that implement Comparable<T>, you can use sorted() to sort the emissions
   - Internally, it will collect all the emissions and then re-emit them in their sorted order
+  - Example 1:
 ![sorted](https://user-images.githubusercontent.com/31788288/151046089-36f57e81-4682-4d32-bbee-665c1e026f99.png)
-
+  - Example 2:
+![sorted1](https://user-images.githubusercontent.com/31788288/151046665-5191a00e-c500-4c19-ad5f-2180d9023bc1.png)
+#### delay()
+  - We can postpone emissions
+  - It will hold any received emissions and delay each one for the specified time period
+![delay](https://user-images.githubusercontent.com/31788288/151046991-2d9c40b1-0d48-4e3a-b66e-1333faecc0f2.png)
+  - For more advanced cases, you can pass another Observable as your delay() argument, and this will delay emissions until that other Observable emits something
+#### delaySubscription()
+  - will delay subscribing to the Observable preceding it rather than delaying each individual emission
+#### repeat()
+  - will repeat subscription upstream after onComplete() a specified number of times
+  - If you do not specify a number, it will repeat infinitely
+![repeat](https://user-images.githubusercontent.com/31788288/151047683-256e180e-47a5-4f56-a85f-47c838df83ba.png)
+#### repeatUntil()
+  - accepts a Boolean Supplier lambda argument and will continue repeating until it yields true
+#### scan()
+  - 
 ### Reducing operators 
 ### Error-recovery operators 
 ### Action operators
