@@ -151,7 +151,18 @@
 ![distinct](https://user-images.githubusercontent.com/31788288/151038803-0a6069ec-94c4-45f7-8a48-60d0bed2ab96.png)
   - Example 2:
 ![distinct1](https://user-images.githubusercontent.com/31788288/151041698-c0d375c6-b89f-4ece-a2fb-0c73db266044.png)
-
+#### distinctUntilChanged()
+  - will ignore duplicate consecutive emissions
+  - It is a helpful way to ignore repetitions until they change.
+  - Example 1:
+![distinctUntilChanged](https://user-images.githubusercontent.com/31788288/151042299-ca1c95cf-33eb-4ab5-9860-ef17356a73a3.png)
+  - Example 2:
+![distinctUntilChanged1](https://user-images.githubusercontent.com/31788288/151042639-4fd23950-06b9-41ad-808c-7e73e3b34570.png)
+#### elementAt()
+  - You can get a specific emission by its index specified by a Long, starting at 0
+  - After that item is found and emitted, onComplete() will be called and the subscription will be disposed of
+![elementAt](https://user-images.githubusercontent.com/31788288/151042873-2a5dd2a7-53fd-4012-aaf0-76ffb6cac591.png)
+#### elementAtOrError()
 ### Suppressing operators 
 ### Transforming operators 
 ### Reducing operators 
