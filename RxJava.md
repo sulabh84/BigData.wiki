@@ -52,6 +52,10 @@
     - Maybe.empty() will create a Maybe that yields no emission
     - Observable.just().firstElement() will return Maybe observable
 ![Maybe](https://user-images.githubusercontent.com/31788288/150973027-48e80be2-f3af-456a-8b42-af1885a84446.png)
+  - Completable
+    - Completable.complete(): immediately call onComplete() without doing anything
+    - Completable.fromRunnable(): execute the specified action before calling onComplete()
+![Completable](https://user-images.githubusercontent.com/31788288/150973965-a56fc0d3-fb40-4ecc-8d57-6db4c4430702.png)
 
 
 ### The Observer Interface
