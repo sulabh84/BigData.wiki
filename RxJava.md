@@ -221,7 +221,8 @@
 #### count()
 ![count](https://user-images.githubusercontent.com/31788288/151049357-a9c224b4-ccd7-4dfd-9eb6-84e687e76cfb.png)
 #### reduce()
-
+  - The reduce() operator is syntactically identical to scan(), but it only emits the final accumulation when the source calls onComplete()
+  - 
 ### Error-recovery operators 
 ### Action operators
 
