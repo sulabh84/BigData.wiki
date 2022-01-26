@@ -491,3 +491,39 @@ The output of the preceding code snippet is as follows:
 
 ```
 
+## Combining Observables
+
+### Merging 
+  - two or more Observable<T> instances and merging them into one Observable<T>
+  - This merged Observable<T> will subscribe to all of its merged sources simultaneously
+  - making it effective for merging both finite and infinite Observables
+#### merge()
+  - will take two or more Observable<T> sources emitting the same type T and then consolidate them into a single Observable<T>
+```
+ import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable<String> source1 =
+                      Observable.just("Alpha", "Beta", "Gamma", "Delta", "Epsilon");
+                    Observable<String> source2 =
+                      Observable.just("Zeta", "Eta", "Theta");
+                    Observable.merge(source1, source2)
+                          .subscribe(i -> System.out.println("RECEIVED: " + i));
+             } }
+The output of the preceding program is as follows:
+RECEIVED: Alpha
+RECEIVED: Beta
+RECEIVED: Gamma
+RECEIVED: Delta
+RECEIVED: Epsilon
+RECEIVED: Zeta
+RECEIVED: Eta
+RECEIVED: Theta
+```
+#### mergeWith()
+### Concatenating 
+
+### Ambiguous 
+### Zipping 
+### Combine latest 
+### Grouping
