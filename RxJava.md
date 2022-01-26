@@ -499,6 +499,7 @@ The output of the preceding code snippet is as follows:
   - making it effective for merging both finite and infinite Observables
 #### merge()
   - will take two or more Observable<T> sources emitting the same type T and then consolidate them into a single Observable<T>
+  - order of emission is not guaranteed 
 ```
  import io.reactivex.Observable;
             public class Launcher {
@@ -521,6 +522,43 @@ RECEIVED: Eta
 RECEIVED: Theta
 ```
 #### mergeWith()
+  - order of emission is not guaranteed 
+```
+              source1.mergeWith(source2)
+              .subscribe(i -> System.out.println("RECEIVED: " + i));
+```
+#### mergeArray()
+  - If you have more than four Observable<T> sources
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable<String> source1 =
+                      Observable.just("Alpha", "Beta");
+                    Observable<String> source2 =
+                      Observable.just("Gamma", "Delta");
+                    Observable<String> source3 =
+                      Observable.just("Epsilon", "Zeta");
+                    Observable<String> source4 =
+                      Observable.just("Eta", "Theta");
+                    Observable<String> source5 =
+                      Observable.just("Iota", "Kappa");
+                    Observable.mergeArray(source1, source2, source3, source4, source5)
+                           .subscribe(i -> System.out.println("RECEIVED: " + i));
+            } }
+
+ The output of the preceding code is as follows:
+            RECEIVED: Alpha
+            RECEIVED: Beta
+            RECEIVED: Gamma
+            RECEIVED: Delta
+            RECEIVED: Epsilon
+            RECEIVED: Zeta
+            RECEIVED: Eta
+            RECEIVED: Theta
+            RECEIVED: Iota
+            RECEIVED: Kappa
+```
 ### Concatenating 
 
 ### Ambiguous 
