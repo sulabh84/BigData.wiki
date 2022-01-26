@@ -222,7 +222,18 @@
 ![count](https://user-images.githubusercontent.com/31788288/151049357-a9c224b4-ccd7-4dfd-9eb6-84e687e76cfb.png)
 #### reduce()
   - The reduce() operator is syntactically identical to scan(), but it only emits the final accumulation when the source calls onComplete()
-  - 
+  - Example 1:
+![reduce](https://user-images.githubusercontent.com/31788288/151174570-dba6246c-bcc1-4340-9d5f-defcc1108900.png)
+  - Example 2:
+![reduce1](https://user-images.githubusercontent.com/31788288/151174791-5b7a9ad1-0198-42fd-91b6-b058626c90aa.png)
+#### all()
+  - verifies that each emission qualifies with a specified condition and return a Single<Boolean>
+  - If you call all() on an empty Observable, it will emit true due to the principle of vacuous truth
+![all](https://user-images.githubusercontent.com/31788288/151175283-bcc48c28-f0ff-4fd7-8500-41826f754661.png)
+#### any()
+  - check whether at least one emission meets a specific criterion and return a Single<Boolean>
+![any](https://user-images.githubusercontent.com/31788288/151175796-6165c928-6c1e-4361-a6ea-3f9f9f3ea2fe.png)
+
 ### Error-recovery operators 
 ### Action operators
 
