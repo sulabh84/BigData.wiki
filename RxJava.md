@@ -452,6 +452,7 @@ The output of the preceding code snippet is as follows:
   - It provides access to the Disposable in case you want to call dispose() in that action
 #### doOnDispose()
   - perform a specific action when disposal is executed at that point in the Observable chain
+  - can fire multiple times for redundant disposal requests or not at all if it is not disposed of in some form or another
 ```
             import io.reactivex.Observable;
             public class Launcher {
@@ -471,5 +472,22 @@ The output of the preceding code snippet is as follows:
             RECEIVED: Epsilon
             Disposing!
 ```
+#### doFinally()
+  - fire after either onComplete() or onError() is called or disposed of by the downstream
+#### doOnSuccess()
+  - Maybe and Single types do not have an onNext() event but rather an onSuccess() operator to pass a single emission
+```
+import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just(5, 3, 7, 10, 2, 14)
+                      .reduce((total, next) -> total + next)
+                      .doOnSuccess(i -> System.out.println("Emitting: " + i))
+                      .subscribe(i -> System.out.println("Received: " + i));
+            } }
+The output of the preceding code snippet is as follows:
+            Emitting: 41
+            Received: 41
 
+```
 
