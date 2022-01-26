@@ -237,6 +237,12 @@
 #### contains()
   - The contains() operator will check whether a specific element (based on the hashCode()/equals() implementation) ever emits from an Observable
 ![contains](https://user-images.githubusercontent.com/31788288/151176439-c7a8b53e-3235-45eb-9620-b2f2e0468cb1.png)
+### Collection operators
+  - Collection operators will accumulate all emissions into a collection such as a list or map and then emit that entire collection as a single emission
+#### toList()
+  - .toList() by default uses ArrayList
+  - .toList(CopyOnWriteArrayList::new) will produce CopyOnWriteArrayList
+![toList](https://user-images.githubusercontent.com/31788288/151176941-f8f49dde-2f66-4bbc-982f-1b585115c31f.png)
 
 ### Error-recovery operators 
 ### Action operators
