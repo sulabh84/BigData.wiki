@@ -268,6 +268,81 @@
   - but we can attempt re-subscribing or switch to an alternate source Observable
   - Example 1:
 ![ErrorRecovery](https://user-images.githubusercontent.com/31788288/151192968-ab83d85c-7568-414e-b105-6ebaa4768d3e.png)
+#### onErrorReturnItem()
+  - When you want to resort to a default value when an exception occurs
+```
+import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just(5, 2, 4, 0, 3, 2, 8)
+                      .map(i -> 10 / i)
+                      .onErrorReturnItem(-1)
+                      .subscribe(i -> System.out.println("RECEIVED: " + i),
+                       e -> System.out.println("RECEIVED ERROR: " + e)
+                      ); }
+}
+The output of the preceding code snippet is as follows:
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+            RECEIVED: -1
+```
+#### onErrorReturn()
+  - The placement of onErrorReturn() matters. 
+  - If we put it before the map() operator, the error would not be caught because it happened after onErrorReturn()
+  - To intercept the emitted error, it must be downstream from where the error occurred.
+```
+import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just(5, 2, 4, 0, 3, 2, 8)
+                      .map(i -> 10 / i)
+                      .onErrorReturn(e -> - 1)
+                      .subscribe(i -> System.out.println("RECEIVED: " + i),
+                      e -> System.out.println("RECEIVED ERROR: " + e)
+                     ); }
+}
+```
+#### onErrorResumeNext()
+  - accepts another Observable as a parameter to emit potentially multiple values, not a single value, in the event of an exception
+```
+
+            import io.reactivex.Observable;
+            public class Launcher {
+            public static void main(String[] args) {
+              Observable.just(5, 2, 4, 0, 3, 2, 8)
+                .map(i -> 10 / i)
+                .onErrorResumeNext(Observable.just(-1).repeat(3))
+                .subscribe(i -> System.out.println("RECEIVED: " + i),
+                e -> System.out.println("RECEIVED ERROR: " + e)
+              ); }
+
+
+The output of the preceding code snippet is as follows:
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+            RECEIVED: -1
+            RECEIVED: -1
+            RECEIVED: -1
+```
+```
+        import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just(5, 2, 4, 0, 3, 2, 8)
+                      .map(i -> 10 / i)
+                      .onErrorResumeNext(Observable.empty())
+                      .subscribe(i -> System.out.println("RECEIVED: " + i),
+                      e -> System.out.println("RECEIVED ERROR: " + e)
+         ); }
+The output of the preceding code snippet is as follows:
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+```
+#### retry()
+  -  It will re-subscribe to the preceding Observable and, hopefully, not have the error again
 
 ### Action operators
 
