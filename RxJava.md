@@ -342,10 +342,134 @@ The output of the preceding code snippet is as follows:
             RECEIVED: 2
 ```
 #### retry()
-  -  It will re-subscribe to the preceding Observable and, hopefully, not have the error again
+  - It will re-subscribe to the preceding Observable and, hopefully, not have the error again
+  - If you call retry() with no arguments, it will resubscribe an infinite number of times for each error
+```
+ import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just(5, 2, 4, 0, 3, 2, 8)
+                      .map(i -> 10 / i)
+                      .retry(2)
+                      .subscribe(i -> System.out.println("RECEIVED: " + i),
+                      e -> System.out.println("RECEIVED ERROR: " + e)
+            ); }
+The output of the preceding code snippet is as follows:
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+            RECEIVED ERROR: java.lang.ArithmeticException: / by zero
 
-### Action operators
+```
+#### retryUntil()
+#### retryWhen()
+  - supports advanced composition for tasks such as delaying retries
 
-
+### Action operators (doOn operators)
+  - helpful operators that can assist in debugging as well as getting visibility into an Observable chain 
+#### doOnNext()
+  - allows you to peek at each emission coming out of an operator and going into the next
+  - This operator does not affect the operation or transform the emissions in any way
+```
+import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just("Alpha", "Beta", "Gamma", "Delta",
+            "Epsilon")
+                     .doOnNext(s -> System.out.println("Processing: " + s))
+                     .map(String::length)
+                     .subscribe(i -> System.out.println("Received: " + i));
+           } }
+The output of the preceding code snippet is as follows:
+            Processing: Alpha
+            Received: 5
+            Processing: Beta
+            Received: 4
+            Processing: Gamma
+            Received: 5
+            Processing: Delta
+            Received: 5
+            Processing: Epsilon
+            Received: 7
+```
+#### doAfterNext()
+  - performs the action after the emission is passed downstream rather than before
+#### doOnComplete()
+  - fire off an action when onComplete() is called at the point in the Observable chain
+```
+           import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just("Alpha", "Beta", "Gamma", "Delta",
+            "Epsilon")
+                      .doOnComplete(() -> System.out.println("Source is done
+                        emitting!"))
+                      .map(String::length)
+                      .subscribe(i -> System.out.println("Received: " + i));
+                 }
+            }
+The output of the preceding code snippet is as follows:
+            Received: 5
+            Received: 4
+            Received: 5
+            Received: 5
+            Received: 7
+            Source is done emitting!
+```
+#### doOnError()
+  - peek at the error being emitted up the chain, and you can perform an action with it
+```
+ import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just(5, 2, 4, 0, 3, 2, 8)
+                      .doOnError(e -> System.out.println("Source failed!"))
+                      .map(i -> 10 / i)
+                      .doOnError(e -> System.out.println("Division failed!"))
+                      .subscribe(i -> System.out.println("RECEIVED: " + i),
+                      e -> System.out.println("RECEIVED ERROR: " + e)
+                      );
+              } }
+The output of the preceding code snippet is as follows:
+            RECEIVED: 2
+            RECEIVED: 5
+            RECEIVED: 2
+            Division failed!
+            RECEIVED ERROR: java.lang.ArithmeticException: / by zero
+```
+#### doOnEach()
+  - can specify all three actions for onNext(), onComplete(), and onError()
+#### doOnTerminate()
+  - fires for an onComplete() or onError() event
+#### doOnSubscribe() 
+  - fires a specific Consumer<Disposable> the moment subscription occurs at that point in the Observable chain
+  - It provides access to the Disposable in case you want to call dispose() in that action
+#### doOnDispose()
+  - perform a specific action when disposal is executed at that point in the Observable chain
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable.just("Alpha", "Beta", "Gamma", "Delta",
+            "Epsilon")
+                      .doOnSubscribe(d -> System.out.println("Subscribing!"))
+                      .doOnDispose(() -> System.out.println("Disposing!"))
+                      .subscribe(i -> System.out.println("RECEIVED: " + i));
+            } }
+The output of the preceding code snippet is as follows:
+            Subscribing!
+            RECEIVED: Alpha
+            RECEIVED: Beta
+            RECEIVED: Gamma
+            RECEIVED: Delta
+            RECEIVED: Epsilon
+            Disposing!
+```
 
 
