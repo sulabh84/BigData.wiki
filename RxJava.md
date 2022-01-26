@@ -263,6 +263,11 @@
 ![collect1](https://user-images.githubusercontent.com/31788288/151183374-eafa90e5-d757-460c-b272-1fd7f74277c6.png)
 
 ### Error-recovery operators 
+  - we want to intercept exceptions before they get to the Observer and attempt some form of recovery
+  - We cannot necessarily pretend that the error never happened and expect emissions to resume
+  - but we can attempt re-subscribing or switch to an alternate source Observable
+  - Example 1:
+![ErrorRecovery](https://user-images.githubusercontent.com/31788288/151192968-ab83d85c-7568-414e-b105-6ebaa4768d3e.png)
 
 ### Action operators
 
