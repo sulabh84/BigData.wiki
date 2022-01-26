@@ -243,6 +243,24 @@
   - .toList() by default uses ArrayList
   - .toList(CopyOnWriteArrayList::new) will produce CopyOnWriteArrayList
 ![toList](https://user-images.githubusercontent.com/31788288/151176941-f8f49dde-2f66-4bbc-982f-1b585115c31f.png)
+#### toSortedList()
+  - This will collect the emissions into a list that sorts the items naturally based on their Comparator implementation
+![toSortedList](https://user-images.githubusercontent.com/31788288/151178499-94031ab9-ecac-446b-8e2f-78669073c8f7.png)
+#### toMap() 
+  - will collect emissions into Map<K,T>, where K is the key type derived off a lambda Function<T,K> argument producing the key for each emission
+  - .toMap(s -> s.charAt(0)) only key is provided
+  - .toMap(s -> s.charAt(0), String::length) key and value both provided
+  - .toMap(s -> s.charAt(0), String::length, ConcurrentHashMap::new) key, value and 
+![toMap](https://user-images.githubusercontent.com/31788288/151178964-704cd1ef-6ed8-4084-a115-32657e64ba85.png)
+#### toMultiMap()
+![toMultiMap](https://user-images.githubusercontent.com/31788288/151181760-a5d706ea-fa53-4b59-8669-5cf54eadc73f.png)
+#### collect()
+  - there is no toSet() operator to collect emissions into a Set<T>, but you can quickly use collect() to effectively do this
+  - Use collect() instead of reduce() when you are putting emissions into a mutable object, and you need a new mutable object seed each time
+  - Example 1:
+![collect](https://user-images.githubusercontent.com/31788288/151182739-4a93b831-de58-49e7-b05f-e7d58530309f.png)
+  - Example 2:
+![collect1](https://user-images.githubusercontent.com/31788288/151183374-eafa90e5-d757-460c-b272-1fd7f74277c6.png)
 
 ### Error-recovery operators 
 ### Action operators
