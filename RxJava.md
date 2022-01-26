@@ -232,7 +232,11 @@
 ![all](https://user-images.githubusercontent.com/31788288/151175283-bcc48c28-f0ff-4fd7-8500-41826f754661.png)
 #### any()
   - check whether at least one emission meets a specific criterion and return a Single<Boolean>
+  - If you call any() on an empty Observable, it will emit false due to the principle of vacuous truth
 ![any](https://user-images.githubusercontent.com/31788288/151175796-6165c928-6c1e-4361-a6ea-3f9f9f3ea2fe.png)
+#### contains()
+  - The contains() operator will check whether a specific element (based on the hashCode()/equals() implementation) ever emits from an Observable
+![contains](https://user-images.githubusercontent.com/31788288/151176439-c7a8b53e-3235-45eb-9620-b2f2e0468cb1.png)
 
 ### Error-recovery operators 
 ### Action operators
