@@ -559,6 +559,8 @@ RECEIVED: Theta
             RECEIVED: Iota
             RECEIVED: Kappa
 ```
+#### flatMap()
+
 ### Concatenating 
 
 ### Ambiguous 
