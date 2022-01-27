@@ -716,9 +716,74 @@ The output is as follows:
          source1.zipWith(source2, (s,i) -> s + "-" + i)
 ```
 #### zipArray()
-#### combineLatest()
 #### Observable.zipIterable()
   - Boolean delayError argument to delay errors until all sources terminate
   - int bufferSize to hint an expected number of elements from each source for queue size optimization
 ### Combine latest 
+#### Observable.combineLatest()
+  - similar to zip(), but for every emission that fires from one of the sources, it will immediately couple up with the latest emission from every other source
+  - It will not queue up unpaired emissions for each source, but rather cache and pair the latest one
+  - helpful in combining UI inputs, as previous user inputs are frequently irrelevant and only the latest is of concern
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Long> source1 =
+                            Observable.interval(300, TimeUnit.MILLISECONDS);
+                    Observable<Long> source2 =
+                            Observable.interval(1, TimeUnit.SECONDS);
+                    Observable.combineLatest(source1, source2,
+                                (l1,l2) -> "SOURCE 1: " + l1 + " SOURCE 2: " + l2)
+                                .subscribe(System.out::println);
+                    sleep(3000);
+                    }
+                public static void sleep(long millis) {
+                        try {
+                        Thread.sleep(millis);
+                } catch (InterruptedException e) {
+                        e.printStackTrace();
+                }
+             } }
+The output is as follows:
+            SOURCE 1: 2  SOURCE 2: 0
+            SOURCE 1: 3  SOURCE 2: 0
+            SOURCE 1: 4  SOURCE 2: 0
+            SOURCE 1: 5  SOURCE 2: 0
+            SOURCE 1: 5  SOURCE 2: 1
+            SOURCE 1: 6  SOURCE 2: 1
+            SOURCE 1: 7  SOURCE 2: 1
+            SOURCE 1: 8  SOURCE 2: 1
+            SOURCE 1: 9  SOURCE 2: 1
+            SOURCE 1: 9  SOURCE 2: 2
+```
+#### withLatestFrom()
+  - It will map each T emission with the latest values from other Observables and combine them, but it will only take one emission from each of the other Observables
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Long> source1 =
+                            Observable.interval(300, TimeUnit.MILLISECONDS);
+                    Observable<Long> source2 =
+                            Observable.interval(1, TimeUnit.SECONDS);
+                    source2.withLatestFrom(source1,
+                                (l1,l2) -> "SOURCE 2: " + l1 + " SOURCE 1: " + l2
+                    ) .subscribe(System.out::println);
+                        sleep(3000);
+                    }
+                    public static void sleep(long millis) {
+                        try {
+                            Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    } }
+}
+The output is as follows:
+            SOURCE 2: 0  SOURCE 1: 2
+            SOURCE 2: 1  SOURCE 1: 5
+            SOURCE 2: 2  SOURCE 1: 9
+```
+
 ### Grouping
