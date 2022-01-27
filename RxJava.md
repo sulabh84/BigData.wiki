@@ -787,3 +787,44 @@ The output is as follows:
 ```
 
 ### Grouping
+#### groupBy()
+  - group emissions by a specified key into separate Observables
+  - return an Observable<GroupedObservable<K,T>>
+```
+            import io.reactivex.Observable;
+            import io.reactivex.observables.GroupedObservable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<String> source =
+                            Observable.just("Alpha", "Beta", "Gamma", "Delta",
+                                    "Epsilon");
+                    Observable<GroupedObservable<Integer,String>> byLengths =
+                                source.groupBy(s -> s.length());
+                   byLengths.flatMapSingle(grp -> grp.toList())
+                           .subscribe(System.out::println);
+} }
+The output is as follows:
+            [Beta]
+            [Alpha, Gamma, Delta]
+            [Epsilon]
+```
+```
+            import io.reactivex.Observable;
+            import io.reactivex.observables.GroupedObservable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<String> source =
+                            Observable.just("Alpha", "Beta", "Gamma", "Delta",
+                                  "Epsilon");
+                    Observable<GroupedObservable<Integer,String>> byLengths =
+                            source.groupBy(s -> s.length());
+                    byLengths.flatMapSingle(grp ->
+                        grp.reduce("",(x,y) -> x.equals("") ? y : x + ", " + y)
+                                    .map(s -> grp.getKey() + ": " + s)
+                    ).subscribe(System.out::println);
+            } }
+The output is as follows:
+            4: Beta
+            5: Alpha, Gamma, Delta
+            7: Epsilon
+```
