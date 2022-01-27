@@ -560,10 +560,165 @@ RECEIVED: Theta
             RECEIVED: Kappa
 ```
 #### flatMap()
-
-### Concatenating 
-
+  - performs a dynamic Observable.merge() by taking each emission and mapping it to an Observable. Then, it merges the emissions from the resulting Observables into a single stream
+  - map one emission to many emissions
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable<String> source =
+                      Observable.just("Alpha", "Beta", "Gamma", "Delta",
+                         "Epsilon");
+                    source.flatMap(s -> Observable.fromArray(s.split("")))
+                      .subscribe(System.out::println);
+            } }
+The output of the preceding code is as follows:
+            A
+            l
+            p
+            h
+            a
+            B
+            e
+            t
+            a
+            G
+            a
+            m
+            m
+            ...
+```
+### Concatenation
+  - it will fire elements of each provided Observable sequentially and in the order specified
+  - It will not move on to the next Observable until the current one calls onComplete()
+  - This makes it great to ensure that merged Observables fire their emissions in a guaranteed order
+  - it is often a poor choice for infinite Observables
+  - You should prefer concatenation when you want to guarantee that Observables fire their emissions in order. If you do not care about ordering, prefer merging instead.
+  - We can also use take() operators to make infinite Observables finite.
+#### concat()
+  - equivalent to Observable.merge()
+  - It will combine the emissions of multiple Observables, but will fire each one sequentially
+  - only move to the next after onComplete() is called
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                  public static void main(String[] args) {
+                    Observable<String> source1 =
+                      Observable.just("Alpha", "Beta", "Gamma", "Delta",
+                          "Epsilon");
+                    Observable<String> source2 =
+                      Observable.just("Zeta", "Eta", "Theta");
+                    Observable.concat(source1, source2)
+                      .subscribe(i -> System.out.println("RECEIVED: " + i));
+            } }
+The output of the preceding code is as follows:
+            RECEIVED: Alpha
+            RECEIVED: Beta
+            RECEIVED: Gamma
+            RECEIVED: Delta
+            RECEIVED: Epsilon
+            RECEIVED: Zeta
+            RECEIVED: Eta
+            RECEIVED: Theta
+```
+#### concatWith()
+```
+source1.concatWith(source2)
+         .subscribe(i -> System.out.println("RECEIVED: " + i));
+```
+#### Observable.concatArray()
+#### concatMap()
+  - it is like flatMap() but maintains order 
 ### Ambiguous 
+#### Observable.amb()
+  - accept an Iterable<Observable<T>> and emit the emissions of the first Observable that emits, while the others are disposed of
+  - This is helpful when you have multiple sources for the same data or events and you want the fastest one to win
+```
+import io.reactivex.Observable;
+            import java.util.Arrays;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    //emit every second
+                    Observable<String> source1 =
+                            Observable.interval(1, TimeUnit.SECONDS)
+                                    .take(2)
+                                    .map(l -> l + 1) // emit elapsed seconds
+                                    .map(l -> "Source1: " + l + " seconds");
+
+                    //emit every 300 milliseconds
+                    Observable<String> source2 = Observable.interval(300, TimeUnit.MILLISECONDS)
+                            .map(l -> (l + 1) * 300) // emit elapsed milliseconds
+                            .map(l -> "Source2: " + l + "milliseconds");
+
+        
+                    //emit Observable that emits first
+                    Observable.amb(Arrays.asList(source1, source2))
+                            .subscribe(i -> System.out.println("RECEIVED: " + i));
+                        //keep application alive for 5 seconds
+                        sleep(5000);
+                    }
+                    public static void sleep(long millis) {
+                        try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+} }
+
+The output is as follows:
+            RECEIVED: Source2: 300 milliseconds
+            RECEIVED: Source2: 600 milliseconds
+            RECEIVED: Source2: 900 milliseconds
+            RECEIVED: Source2: 1200 milliseconds
+            RECEIVED: Source2: 1500 milliseconds
+            RECEIVED: Source2: 1800 milliseconds
+            RECEIVED: Source2: 2100 milliseconds
+            ...
+
+```
+#### ambWith()
+```
+            //emit Observable that emits first
+            source1.ambWith(source2)
+               .subscribe(i -> System.out.println("RECEIVED: " + i));
+```
+#### Observable.ambArray()
 ### Zipping 
+#### Observable.zip
+  - allows you to take an emission from each Observable source and combine it into a single emission
+  - Each Observable can emit a different type, but you can combine these different emitted types into a single emission
+  - If one Observable calls onComplete() and the other still has emissions waiting to get paired, those emissions will simply drop, since they have nothing to couple with
+  - You can pass up to nine Observable instances
+  - Note that if one or more sources are producing emissions faster than another, zip() will queue up those rapid emissions as they wait on the slower source to provide emissions. This could cause undesirable performance issues as each source queues in memory
+  - 
+```
+
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<String> source1 =
+                            Observable.just("Alpha", "Beta", "Gamma", "Delta",
+            "Epsilon");
+                    Observable<Integer> source2 = Observable.range(1,6);
+                    Observable.zip(source1, source2, (s,i) -> s + "-" + i)
+                        .subscribe(System.out::println);
+             } }
+The output is as follows:
+            Alpha-1
+            Beta-2
+            Gamma-3
+            Delta-4
+            Epsilon-5
+```
+#### zipWith()
+```
+         source1.zipWith(source2, (s,i) -> s + "-" + i)
+```
+#### zipArray()
+#### combineLatest()
+#### Observable.zipIterable()
+  - Boolean delayError argument to delay errors until all sources terminate
+  - int bufferSize to hint an expected number of elements from each source for queue size optimization
 ### Combine latest 
 ### Grouping
