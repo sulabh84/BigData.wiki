@@ -828,3 +828,10 @@ The output is as follows:
             5: Alpha, Gamma, Delta
             7: Epsilon
 ```
+
+## Multicasting, Replaying, and Caching
+### Understanding multicasting
+ 
+### Automatic connection 
+### Replaying and caching 
+### Subjects
