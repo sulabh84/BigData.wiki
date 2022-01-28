@@ -877,6 +877,234 @@ The output is as follows:
             Observer Two: 3
 ```
 ![multicasting](https://user-images.githubusercontent.com/31788288/151607893-765b9d33-b316-4e7f-89ac-69199ed22216.png)
+##### When to multicast
+  - Multicasting is helpful in preventing redundant work being done by multiple Observers
+  - instead makes all Observers subscribe to a single stream, at least to the point where they have operations in common
+  - You may do this to increase performance, reducing memory and CPU usage
+  - simply because your business logic requires pushing the same emissions to all Observers
+  - Data-driven cold Observables should only be multicast when you are doing so for performance reasons and have multiple Observers receiving the same data simultaneously
+  - Remember that multicasting creates hot ConnectableObservables, and you have to be careful and time the connect() call so data is not missed by Observers
+  - It is not necessary to multicast when there is only a single Observer
 ### Automatic connection 
+  - here are convenient operators that automatically call connect() for you
+  - dynamically connect can backfire if you are not careful, as emissions can be missed by Observers
+#### ConnectableObservable.autoConnect()
+  - autoConnect() will return an Observable<T> that will automatically call connect() after a specified number of Observers are subscribed
+  - if you pass no argument for numberOfSubscribers, it will default to 1
+  - If you pass 0 to autoConnect() for the numberOfSubscribers argument, it will start firing immediately and not wait for any Observers
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.ThreadLocalRandom;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Integer> threeRandoms = Observable.range(1,3)
+                            .map(i -> randomInt())
+                            .publish()
+                            .autoConnect(2);
+                    //Observer 1 - print each random integer
+                    threeRandoms.subscribe(i -> System.out.println("Observer 1:" + i));
+
+                   //Observer 2 - sum the random integers, then print
+                    threeRandoms.reduce(0, (total,next) -> total + next)
+                    .subscribe(i -> System.out.println("Observer 2: " +  i)); 
+                }
+
+                public static int randomInt() {
+                    return ThreadLocalRandom.current().nextInt(100000);
+            } }
+The output is as follows:
+            Observer 1: 83428
+            Observer 1: 77336
+            Observer 1: 64970
+            Observer 2: 225734
+```
+#### refCount()
+  - The refCount() operator on ConnectableObservable is similar to autoConnect(1)
+  - But there is one important difference; when it has no Observers anymore, it will dispose of itself and start over when a new one comes in
+  - It does not persist the subscription to the source when it has no more Observers, and when another Observer follows, it will essentially "start over"
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                        Observable<Long> seconds =
+                        Observable.interval(1, TimeUnit.SECONDS)
+                            .publish()
+                            .refCount();
+                        //Observer 1
+                        seconds.take(5)
+                                .subscribe(l -> System.out.println("Observer 1: " +  l));
+                        sleep(3000);
+                        //Observer 2
+                        seconds.take(2)
+                                .subscribe(l -> System.out.println("Observer 2: " +l));
+                        sleep(3000);
+                        //there should be no more Observers at this point
+
+                        //Observer 3
+                        seconds.subscribe(l -> System.out.println("Observer 3: " +l));
+                       
+                        sleep(3000);
+                        }
+                 public static void sleep(long millis) {
+                        try {
+                            Thread.sleep(millis);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                 }
+              } }
+The output is as follows:
+            Observer 1: 0
+            Observer 1: 1
+            Observer 1: 2
+            Observer 1: 3
+            Observer 2: 3
+            Observer 1: 4
+            Observer 2: 4
+            Observer 3: 0
+            Observer 3: 1
+            Observer 3: 2
+```
+#### share()
+  - alias for publish().refCount() using the share() operator
+```
+                    Observable<Long> seconds =
+                    Observable.interval(1, TimeUnit.SECONDS).share();
+```
 ### Replaying and caching 
+#### Replaying
+  - powerful way to hold onto previous emissions within a certain scope and re-emit them when a new Observer comes in
+  - Just note that this can get expensive with memory, as replay() will keep caching all emissions it receives
+  - If the source is infinite or you only care about the last previous emissions, you might want to specify a bufferSize argument to limit only replaying a certain number of last emissions
+  - example : replay(2)
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                        Observable<Long> seconds =
+                                Observable.interval(1, TimeUnit.SECONDS)
+                                    .replay()
+                                    .autoConnect();
+                        //Observer 1
+                        seconds.subscribe(l -> System.out.println("Observer 1: " +  l));
+                        sleep(3000);
+                        //Observer 2
+                        seconds.subscribe(l -> System.out.println("Observer 2: " + l));
+                        sleep(3000);
+                }
+                public static void sleep(long millis) {
+                    try {
+                    Thread.sleep(millis);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+          } }
+The output is as follows:
+            Observer 1: 0
+            Observer 1: 1
+            Observer 1: 2
+            Observer 2: 0
+            Observer 2: 1
+            Observer 2: 2
+            Observer 1: 3
+            Observer 2: 3
+            Observer 1: 4
+            Observer 2: 4
+            Observer 1: 5
+            Observer 2: 5
+```
+  - time based buffer
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Long> seconds =
+                            Observable.interval(300, TimeUnit.MILLISECONDS)
+                           .map(l -> (l + 1) * 300) // map to elapsed  milliseconds
+                           .replay(1, TimeUnit.SECONDS)
+                           .autoConnect();
+                    //Observer 1
+                    seconds.subscribe(l -> System.out.println("Observer 1: " + l));
+                    sleep(2000);
+                    //Observer 2
+                    seconds.subscribe(l -> System.out.println("Observer 2: " + l));
+                    sleep(1000);
+                }
+                public static void sleep(long millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+              } }
+The output is as follows:
+            Observer 1: 300
+            Observer 1: 600
+            Observer 1: 900
+            Observer 1: 1200
+            Observer 1: 1500
+            Observer 1: 1800
+            Observer 2: 1500
+            Observer 2: 1800
+            Observer 1: 2100
+            Observer 2: 2100
+            Observer 1: 2400
+            Observer 2: 2400
+            Observer 1: 2700
+            Observer 2: 2700
+            Observer 1: 3000
+            Observer 2: 3000
+```
+  - count and time based both
+```
+ .replay(1, 1, TimeUnit.SECONDS)
+```
+#### Caching
+  - When you want to cache all emissions indefinitely for the long term and do not need to control the subscription behavior to the source with ConnectableObservable
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Integer> cachedRollingTotals =
+                            Observable.just(6, 2, 5, 7, 1, 4, 9, 8, 3)
+                                .scan(0, (total,next) -> total + next)
+                                .cache();
+                    cachedRollingTotals.subscribe(System.out::println);
+                }
+}
+```
+```
+                Observable<Integer> cachedRollingTotals =
+                    Observable.just(6, 2, 5, 7, 1, 4, 9, 8, 3)
+                        .scan(0, (total,next) -> total + next)
+                        .cacheWithInitialCapacity(9);
+```
 ### Subjects
+  - they are both an Observer and an Observable
+  - acting as a proxy mulitcasting device (kind of like an event bus)
+  - Erik Meijer, the creator of ReactiveX, described them as the "mutable variables of reactive programming"
+#### PublishSubject
+  - There are a couple implementations of Subject, which is an abstract type that implements both Observable and Observer
+  - This means that you can manually call onNext(), onComplete(), and onError() on a Subject
+  - Subjects act like magical devices that can bridge imperative programming with reactive programming
+```
+            import io.reactivex.subjects.PublishSubject;
+            import io.reactivex.subjects.Subject;
+            public class Launcher {
+                public static void main(String[] args) {
+                        Subject<String> subject = PublishSubject.create();
+                        subject.map(String::length)
+                                .subscribe(System.out::println);
+                        subject.onNext("Alpha");
+                        subject.onNext("Beta");
+                        subject.onNext("Gamma");
+                        subject.onComplete();
+            } }
+The output is as follows:
+            5 
+            4 
+            5
+```
+#### When to use Subjects
