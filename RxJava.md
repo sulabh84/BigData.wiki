@@ -831,7 +831,51 @@ The output is as follows:
 
 ## Multicasting, Replaying, and Caching
 ### Understanding multicasting
- 
+#### ConnectableObservable 
+  - Using ConnectableObservable will force emissions from the source to become hot, pushing a single stream of emissions to all Observers at the same time rather than giving a separate stream to each Observer
+  - This idea of stream consolidation is known as multicasting
+  - Problem:
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Integer> threeIntegers  = Observable.range(1,3);
+                    threeIntegers.subscribe(i -> System.out.println("Observer
+                                 One: " + i));
+                    threeIntegers.subscribe(i -> System.out.println("Observer
+                                 Two: " + i));
+} }
+The output is as follows:
+            Observer One: 1
+            Observer One: 2
+            Observer One: 3
+            Observer Two: 1
+            Observer Two: 2
+            Observer Two: 3
+```
+  - Solution:
+```
+            import io.reactivex.Observable;
+            import io.reactivex.observables.ConnectableObservable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    ConnectableObservable<Integer> threeIntegers =
+                            Observable.range(1, 3).publish();
+                    threeIntegers.subscribe(i -> System.out.println("Observer
+                             One: " + i));
+                    threeIntegers.subscribe(i -> System.out.println("Observer
+                             Two: " + i));
+                    threeIntegers.connect();
+                }
+}
+The output is as follows:
+            Observer One: 1
+            Observer Two: 1
+            Observer One: 2
+            Observer Two: 2
+            Observer One: 3
+            Observer Two: 3
+```
 ### Automatic connection 
 ### Replaying and caching 
 ### Subjects
