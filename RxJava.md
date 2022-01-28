@@ -876,6 +876,7 @@ The output is as follows:
             Observer One: 3
             Observer Two: 3
 ```
+![multicasting](https://user-images.githubusercontent.com/31788288/151607893-765b9d33-b316-4e7f-89ac-69199ed22216.png)
 ### Automatic connection 
 ### Replaying and caching 
 ### Subjects
