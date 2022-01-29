@@ -1354,3 +1354,100 @@ The output is as follows (yours may be different):
             6
             Epsilon
 ```
+  - Even operators and factories that combine multiple Observables, such as merge() and zip(), will safely combine emissions pushed by different threads
+  - Being able to split and combine Observables happening on different threads is powerful and eliminates the pain points of callbacks
+  - But having multiple threads can cause emissions to be produced faster than an Observer can consume them
+  - This can overwhelm the program and memory can run out as backlogged emissions are cached by certain operators
+```
+            import io.reactivex.Observable;
+            import io.reactivex.schedulers.Schedulers;
+            import java.util.concurrent.ThreadLocalRandom;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<String> source1 =
+                            Observable.just("Alpha", "Beta", "Gamma", "Delta","Epsilon")
+                            .subscribeOn(Schedulers.computation())
+                            .map(s -> intenseCalculation((s)));
+                    Observable<Integer> source2 =
+                            Observable.range(1,6)
+                            .subscribeOn(Schedulers.computation())
+                            .map(s -> intenseCalculation((s)));
+                    Observable.zip(source1, source2, (s,i) -> s + "-" + i)
+                            .subscribe(System.out::println);
+                    sleep(20000);
+                }
+                public static <T> T intenseCalculation(T value) {
+                    sleep(ThreadLocalRandom.current().nextInt(3000));
+                    return value;
+                }
+                public static void sleep(long millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                } }
+             }
+The output is as follows:
+            Alpha-1
+            Beta-2
+            Gamma-3
+            Delta-4
+            Epsilon-5
+```
+### Understanding Schedulers
+  - RxJava implements its own concurrency abstraction called Scheduler
+#### Computation (Schedulers.computation())
+  - you can get the global instance of by calling Schedulers.computation()
+  - This will maintain a fixed number of threads based on the processor count available to your Java session, making it appropriate for computational tasks
+  - When you are unsure, prefer the computation one by default
+#### IO (Schedulers.io())
+  - IO tasks such as reading and writing databases, web requests, and disk storage are less expensive on the CPU
+  - often have idle time waiting for the data to be sent or come back
+  - It will maintain as many threads as there are tasks and will dynamically grow, cache, and reduce the number of threads as needed
+#### New thread (Schedulers.newThread())
+  - return a Scheduler that does not pool threads at all
+  - It will create a new thread for each Observer and then destroy the thread when it is done
+  - This is different than Schedulers.io() because it does not attempt to persist and cache threads for reuse
+  - This may be helpful in cases where you want to create, use, and then destroy a thread immediately so it does not take up memory
+  - can run amok in complex applications (as can Schedulers.io()) 
+  - create a high volume of threads, which could crash your application
+```
+Observable.just("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
+              .subscribeOn(Schedulers.newThread());
+```
+#### Single (Schedulers.single())
+  - to run tasks sequentially on a single thread
+  - This is backed by a single-threaded implementation appropriate for event looping
+```
+        Observable.just("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
+             .subscribeOn(Schedulers.single());
+```
+#### Trampoline (Schedulers.trampoline())
+  -  It is just like default scheduling on the immediate thread, but it prevents cases of recursive scheduling where a task schedules a task while on the same thread
+  - Instead of causing a stack overflow error, it will allow the current task to finish and then execute that new scheduled task afterward
+#### ExecutorService (Schedulers.from(executor))
+  - You can build a Scheduler off a standard Java ExecutorService
+  - You may choose to do this in order to have more custom and fine-tuned control over your thread management policies
+```
+            import io.reactivex.Observable;
+            import io.reactivex.Scheduler;
+            import io.reactivex.schedulers.Schedulers;
+            import java.util.concurrent.ExecutorService;
+            import java.util.concurrent.Executors;
+            public class Launcher {
+                public static void main(String[] args) {
+                    int numberOfThreads = 20;
+                    ExecutorService executor =
+                            Executors.newFixedThreadPool(numberOfThreads);
+                    Scheduler scheduler = Schedulers.from(executor);
+                    Observable.just("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
+                            .subscribeOn(scheduler)
+                            .doFinally(executor::shutdown)
+                            .subscribe(System.out::println);
+} }
+```
+#### Starting and shutting down Schedulers
+  - You can dispose the computation(), io(), newThread(), single(), and trampoline() Schedulers at any time by calling their shutdown() method
+  - or all of them by calling Schedulers.shutdown()
+  - You can also call their start() method, or Schedulersers.start(), to reinitialize the Schedulers so they can accept tasks again
+
