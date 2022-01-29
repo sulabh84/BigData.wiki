@@ -1176,3 +1176,92 @@ import io.reactivex.subjects.PublishSubject;
 Output: nothing
  } }
 ```
+#### Serializing Subjects (SerializedSubject)
+  - the onSubscribe(), onNext(), onError(), and onComplete() calls are not threadsafe!
+  - a good practice to adopt is to call toSerialized() on Subject to yield a safely serialized Subject implementation (backed by the private SerializedSubject)
+```
+            Subject<String> subject =
+                    PublishSubject.<String>create().toSerialized();
+```
+#### BehaviorSubject
+  - it will replay the last emitted item to each new Observer downstream
+  - This is somewhat like putting replay(1).autoConnect() after a PublishSubject
+  - This is somewhat like putting replay(1).autoConnect() after a PublishSubject, but it consolidates these operations into a single optimized Subject implementation that subscribes eagerly to the source
+```
+            import io.reactivex.subjects.BehaviorSubject;
+            import io.reactivex.subjects.Subject;
+            public class Launcher {
+                public static void main(String[] args) {
+                        Subject<String> subject =
+                                BehaviorSubject.create();
+                        subject.subscribe(s -> System.out.println("Observer 1: " + s));
+                        subject.onNext("Alpha");
+                        subject.onNext("Beta");
+                        subject.onNext("Gamma");
+                        subject.subscribe(s -> System.out.println("Observer 2: " + s)); 
+                }
+            }
+The output is as follows:
+            Observer 1: Alpha
+            Observer 1: Beta
+            Observer 1: Gamma
+            Observer 2: Gamma
+```
+#### ReplaySubject
+  - similar to PublishSubject followed by a cache() operator
+  - It immediately captures emissions regardless of the presence of downstream Observers and optimizes the caching to occur inside the Subject itself
+```
+import io.reactivex.subjects.ReplaySubject;
+            import io.reactivex.subjects.Subject;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Subject<String> subject =
+                            ReplaySubject.create();
+                    subject.subscribe(s -> System.out.println("Observer 1: " +  s));
+                    subject.onNext("Alpha");
+                    subject.onNext("Beta");
+                    subject.onNext("Gamma");
+                    subject.onComplete();
+                    subject.subscribe(s -> System.out.println("Observer 2: " + s)); 
+                 }
+              }
+The output is as follows:
+            Observer 1: Alpha
+            Observer 1: Beta
+            Observer 1: Gamma
+            Observer 2: Alpha
+            Observer 2: Beta
+            Observer 2: Gamma
+
+```
+#### AsyncSubject
+  - it will only push the last value it receives, followed by an onComplete() event
+```
+            import io.reactivex.subjects.AsyncSubject;
+            import io.reactivex.subjects.Subject;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Subject<String> subject =
+                            AsyncSubject.create();
+                    subject.subscribe(s ->
+                            System.out.println("Observer 1: " + s),
+                            Throwable::printStackTrace,
+                            () -> System.out.println("Observer 1 done!") 
+                       );
+                    subject.onNext("Alpha");
+                    subject.onNext("Beta");
+                    subject.onNext("Gamma");
+                    subject.onComplete();
+                    subject.subscribe(s ->
+                              System.out.println("Observer 2: " + s),
+                              Throwable::printStackTrace,
+                              () -> System.out.println("Observer 2 done!")
+                      ); }
+               }
+The output is as follows:
+
+            Observer 1: Gamma
+            Observer 1 done!
+            Observer 2: Gamma
+            Observer 2 done!
+```
