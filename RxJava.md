@@ -1267,6 +1267,8 @@ The output is as follows:
 ```
 #### UnicastSubject
   - it will buffer all the emissions it receives until an Observer subscribes to it, and then it will release all these emissions to the Observer and clear its cache
+  - it will only work with one Observer and will throw an error for any subsequent ones
+  - The benefit of UnicastSubject is that it clears its buffer, and consequently frees the memory used for that buffer, once it gets an Observer
 ```
             import io.reactivex.Observable;
             import io.reactivex.subjects.ReplaySubject;
