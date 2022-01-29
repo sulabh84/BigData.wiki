@@ -1108,3 +1108,69 @@ The output is as follows:
             5
 ```
 #### When to use Subjects
+  - More likely, you will use Subjects to eagerly subscribe to an unknown number of multiple source Observables and consolidate their emissions as a single Observable
+  - Since Subjects are an Observer, you can pass them to a subscribe() method easily
+  - This can be helpful in modularized code bases where decoupling between Observables and Observers takes place and executing Observable.merge() is not that easy
+```
+            import io.reactivex.Observable;
+            import io.reactivex.subjects.PublishSubject;
+            import io.reactivex.subjects.Subject;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<String> source1 =
+                            Observable.interval(1, TimeUnit.SECONDS)
+                                .map(l -> (l + 1) + " seconds");
+                    Observable<String> source2 =
+                            Observable.interval(300, TimeUnit.MILLISECONDS)
+                                .map(l -> ((l + 1) * 300) + " milliseconds");
+                    Subject<String> subject = PublishSubject.create();
+                    subject.subscribe(System.out::println);
+                    source1.subscribe(subject);
+                    source2.subscribe(subject);
+                    sleep(3000);
+                }
+                public static void sleep(long millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                }
+ } }
+The output is as follows:
+            300 milliseconds
+            600 milliseconds
+            900 milliseconds
+            1 seconds
+            1200 milliseconds
+            1500 milliseconds
+            1800 milliseconds
+            2 seconds
+            2100 milliseconds
+            2400 milliseconds
+            2700 milliseconds
+            3 seconds
+            3000 milliseconds
+```
+  - I could use Observable.merge() to accomplish this
+  - you may not have your Observable sources prepared in advance to put in Observable.merge()
+  - Another note to make is that the first Observable to call onComplete() on Subject is going to cease other Observables from pushing their emissions, and downstream cancellation requests are ignored
+  - This means that you will most likely use Subjects for infinite, event-driven (that is, user action-driven) Observables
+#### When Subjects go wrong
+  - Since Subjects are hot, executing the onNext() calls before the Observers are set up would result in these emissions being missed with our Subject
+  - below example will print nothing
+```
+import io.reactivex.subjects.PublishSubject;
+            import io.reactivex.subjects.Subject;
+            public class Launcher {
+                public static void main(String[] args) {
+                      Subject<String> subject = PublishSubject.create();
+                      subject.onNext("Alpha");
+                      subject.onNext("Beta");
+                      subject.onNext("Gamma");
+                      subject.onComplete();
+                      subject.map(String::length)
+                              .subscribe(System.out::println);
+Output: nothing
+ } }
+```
