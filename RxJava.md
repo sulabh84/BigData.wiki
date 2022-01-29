@@ -1308,3 +1308,49 @@ The output is as follows:
             Observer 1: 3600 milliseconds
             Observer 1: 3900 milliseconds
 ```
+
+## Concurrency and Parallelization
+  - Joshua Bloch's famous book Effective Java is an excellent resource 
+  - Brian Goetz' Java Concurrency in Practice 
+### subscribeOn()
+  - suggests to the source to fire emissions on a specified Scheduler
+```
+            import io.reactivex.Observable;
+            import io.reactivex.schedulers.Schedulers;
+            import java.util.concurrent.ThreadLocalRandom;
+            public class Launcher {
+            public static void main(String[] args) {
+                    Observable.just("Alpha", "Beta", "Gamma", "Delta","Epsilon")
+                            .subscribeOn(Schedulers.computation())
+                            .map(s -> intenseCalculation((s)))
+                            .subscribe(System.out::println);
+                    Observable.range(1,6)
+                            .subscribeOn(Schedulers.computation())
+                            .map(s -> intenseCalculation((s)))
+                            .subscribe(System.out::println);
+                    sleep(20000);
+                }
+                public static <T> T intenseCalculation(T value) {
+                    sleep(ThreadLocalRandom.current().nextInt(3000));
+                    return value;
+                }
+                public static void sleep(long millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                } }
+             }
+The output is as follows (yours may be different):
+            1
+            2
+            Alpha
+            3
+            4
+            Beta
+            5
+            Gamma
+            Delta
+            6
+            Epsilon
+```
