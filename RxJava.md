@@ -1265,3 +1265,44 @@ The output is as follows:
             Observer 2: Gamma
             Observer 2 done!
 ```
+#### UnicastSubject
+  - it will buffer all the emissions it receives until an Observer subscribes to it, and then it will release all these emissions to the Observer and clear its cache
+```
+            import io.reactivex.Observable;
+            import io.reactivex.subjects.ReplaySubject;
+            import io.reactivex.subjects.Subject;
+            import io.reactivex.subjects.UnicastSubject;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Subject<String> subject =
+                            UnicastSubject.create();
+                    Observable.interval(300, TimeUnit.MILLISECONDS)
+                            .map(l -> ((l + 1) * 300) + " milliseconds")
+                            .subscribe(subject);
+                    sleep(2000);
+                    subject.subscribe(s -> System.out.println("Observer 1: " + s));
+                    sleep(2000);
+                    }
+                    public static void sleep(long millis) {
+                        try {
+                            Thread.sleep(millis);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                    } }
+}
+The output is as follows:
+            Observer 1: 300 milliseconds
+            Observer 1: 600 milliseconds
+            Observer 1: 900 milliseconds
+            Observer 1: 1200 milliseconds
+            Observer 1: 1500 milliseconds
+            Observer 1: 1800 milliseconds
+            Observer 1: 2100 milliseconds
+            Observer 1: 2400 milliseconds
+            Observer 1: 2700 milliseconds
+            Observer 1: 3000 milliseconds
+            Observer 1: 3300 milliseconds
+            Observer 1: 3600 milliseconds
+            Observer 1: 3900 milliseconds
+```
