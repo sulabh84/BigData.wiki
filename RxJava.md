@@ -1158,6 +1158,8 @@ The output is as follows:
   - This means that you will most likely use Subjects for infinite, event-driven (that is, user action-driven) Observables
 #### When Subjects go wrong
   - Since Subjects are hot, executing the onNext() calls before the Observers are set up would result in these emissions being missed with our Subject
+  - Subjects are not disposable either, as they have no public dispose() method and will not release their sources in the event that dispose() is called downstream
+  - It is much better to keep data-driven sources like this cold and to multicast using publish() or replay() if you want to make them hot
   - below example will print nothing
 ```
 import io.reactivex.subjects.PublishSubject;
