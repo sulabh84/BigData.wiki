@@ -1632,3 +1632,47 @@ The output is as follows (yours will be different):
             Received 2 19:28:13.374 on thread RxComputationThreadPool-2
             Received 10 19:28:14.335 on thread RxComputationThreadPool-2
 ```
+  -  Solution-2: without using Observable
+```
+            import io.reactivex.Observable;
+            import io.reactivex.schedulers.Schedulers;
+            import java.time.LocalTime;
+            import java.util.concurrent.ThreadLocalRandom;
+            import java.util.concurrent.atomic.AtomicInteger;
+            public class Launcher {
+                public static void main(String[] args) {
+                   int coreCount = Runtime.getRuntime().availableProcessors();
+                   AtomicInteger assigner = new AtomicInteger(0);
+                   Observable.range(1,10)
+                             .groupBy(i -> assigner.incrementAndGet() % coreCount)
+                             .flatMap(grp -> grp.observeOn(Schedulers.io())
+                                                .map(i2 -> intenseCalculation(i2))
+                             )
+                             .subscribe(i -> System.out.println("Received " + I + " "
+                                     + LocalTime.now() + " on thread "
+                                     + Thread.currentThread().getName()));
+                   sleep(20000);
+                }
+                public static <T> T intenseCalculation(T value) {
+                    sleep(ThreadLocalRandom.current().nextInt(3000));
+                    return value;
+                }
+                public static void sleep(long millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                } }
+            }
+Here is the output (yours will be different):
+            Received 8 20:27:03.291 on thread RxCachedThreadScheduler-8
+            Received 6 20:27:03.446 on thread RxCachedThreadScheduler-6
+            Received 5 20:27:03.495 on thread RxCachedThreadScheduler-5
+            Received 4 20:27:03.681 on thread RxCachedThreadScheduler-4
+            Received 7 20:27:03.989 on thread RxCachedThreadScheduler-7
+            Received 2 20:27:04.797 on thread RxCachedThreadScheduler-2
+            Received 1 20:27:05.172 on thread RxCachedThreadScheduler-1
+            Received 9 20:27:05.327 on thread RxCachedThreadScheduler-1
+            Received 10 20:27:05.913 on thread RxCachedThreadScheduler-2
+            Received 3 20:27:05.957 on thread RxCachedThreadScheduler-3
+```
