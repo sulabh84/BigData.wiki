@@ -1709,3 +1709,68 @@ The output is as follows:
             Received 2
             Disposing on thread RxCachedThreadScheduler-1
 ```
+## Switching, Throttling, Windowing, and Buffering
+## Flowables and Backpressure
+## Transformers and Custom Operators
+## Testing and Debugging
+  - Testing with RxJava at first glance may not seem straightforward because RxJava declares behaviors rather than states
+### blockingSubscribe()
+  - Problem: Test fail because Observable.interval() is running on a computation thread
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import java.util.concurrent.TimeUnit;
+             import java.util.concurrent.atomic.AtomicInteger;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testBlockingSubscribe() {
+                     AtomicInteger hitCount = new AtomicInteger();
+                     Observable<Long> source = Observable.interval(1, TimeUnit.SECONDS)
+                                                         .take(5);
+                     source.subscribe(i -> hitCount.incrementAndGet());
+                     assertTrue(hitCount.get() == 5);
+                 }
+             }
+```
+  - Solution:
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import java.util.concurrent.TimeUnit;
+             import java.util.concurrent.atomic.AtomicInteger;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testBlockingSubscribe() {
+                     AtomicInteger hitCount = new AtomicInteger();
+                     Observable<Long> source = Observable.interval(1, TimeUnit.SECONDS)
+                                                         .take(5);
+                     source.blockingSubscribe(i -> hitCount.incrementAndGet());
+                     assertTrue(hitCount.get() == 5);
+                 }
+             }
+```
+### Blocking operators
+  - These operators serve as an immediate proxy between the reactive world and the stateful one
+  - blocking and waiting for results to be emitted, but returned in a non-reactive way
+  - Even if the reactive operations are working on different threads, blocking operators will stop the declaring thread and make it wait for the results in a synchronized manner
+#### blockingFirst()
+  - stop the calling thread and make it wait for the first value to be emitted and returned
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testFirst() {
+                     Observable<String> source =
+                                  Observable.just("Alpha", "Beta", "Gamma", "Delta", "Zeta");
+                     String firstWithLengthFour = source.filter(s -> s.length() == 4)
+                                                        .blockingFirst();
+                     assertTrue(firstWithLengthFour.equals("Beta"));
+                 }
+             }
+```
+### TestObserver and TestSubscriber TestScheduler
+### RxJava debugging strategies
