@@ -1777,6 +1777,24 @@ The output is as follows:
 #### blockingSingle()
   - expects only a single item to be emitted, but throws an error if there are more
 #### blockingGet()
-  - 
+  - Maybe and Single do not have blockingFirst() since there can only be one element at most
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import java.util.Arrays;
+             import java.util.List;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testSingle() {
+                          Observable<String> source =
+                                  Observable.just("Alpha", "Beta", "Gamma", "Delta","Zeta");
+                          List<String> allWithLengthFour = source.filter(s -> s.length() == 4)
+                                                                 .toList()
+                                                                 .blockingGet();
+                         assertTrue(allWithLengthFour.equals(Arrays.asList("Beta","Zeta")));
+                 }
+             }
+```
 ### TestObserver and TestSubscriber TestScheduler
 ### RxJava debugging strategies
