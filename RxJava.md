@@ -1553,3 +1553,82 @@ Observable.just("Alpha", "Beta", "Gamma", "Delta", "Epsilon")
   - or all of them by calling Schedulers.shutdown()
   - You can also call their start() method, or Schedulersers.start(), to reinitialize the Schedulers so they can accept tasks again
 
+### Parallelization
+  - let's define it as processing multiple emissions at a time for a given Observable
+  - secret to achieving parallelization is in the flatMap() operator, which is, in fact, a powerful concurrency operator
+  - Problem : below will take roughly 17 seconds for serial processing
+```
+            import io.reactivex.Observable;
+            import java.time.LocalTime;
+            import java.util.concurrent.ThreadLocalRandom;
+            public class Launcher {
+                public static void main(String[] args) {
+                   Observable.range(1,10)
+                           .map(i -> intenseCalculation(i))
+                           .subscribe(i -> System.out.println("Received " + i + " " + LocalTime.now()));
+                }
+                public static <T> T intenseCalculation(T value) {
+                    sleep(ThreadLocalRandom.current().nextInt(3000));
+                    return value;
+                }
+
+                public static void sleep(long millis) {
+                    try {
+                    Thread.sleep(millis);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+             } }
+The output is as follows (yours will be different):
+            Received 1 19:11:41.812
+            Received 2 19:11:44.174
+            Received 3 19:11:45.588
+            Received 4 19:11:46.034
+            Received 5 19:11:47.059
+            Received 6 19:11:49.569
+            Received 7 19:11:51.259
+            Received 8 19:11:54.192
+            Received 9 19:11:56.196
+            Received 10 19:11:58.926
+```
+  - Solution: using flatMap, it will take only 3 seconds to complete
+```
+ import io.reactivex.Observable;
+            import io.reactivex.schedulers.Schedulers;
+            import java.time.LocalTime;
+            import java.util.concurrent.ThreadLocalRandom;
+            public class Launcher {
+                public static void main(String[] args) {
+                   Observable.range(1,10)
+                           .flatMap(i -> Observable.just(i)
+                                                   .subscribeOn(Schedulers.computation())
+                                                   .map(i2 -> intenseCalculation(i2))
+                           )
+                           .subscribe(i -> System.out.println("Received " + i +
+                                   + LocalTime.now() + " on thread "
+                                   + Thread.currentThread().getName()));
+                               sleep(20000);
+                           }
+                           public static <T> T intenseCalculation(T value) {
+                               sleep(ThreadLocalRandom.current().nextInt(3000));
+                               return value;
+                           }
+                           public static void sleep(long millis) {
+                               try {
+                                   Thread.sleep(millis);
+                               } catch (InterruptedException e) {
+                                   e.printStackTrace();
+                           } }
+           }
+The output is as follows (yours will be different):
+            Received 1 19:28:11.163 on thread RxComputationThreadPool-1
+            Received 7 19:28:11.381 on thread RxComputationThreadPool-7
+            Received 9 19:28:11.534 on thread RxComputationThreadPool-1
+            Received 6 19:28:11.603 on thread RxComputationThreadPool-6
+            Received 8 19:28:11.629 on thread RxComputationThreadPool-8
+            Received 3 19:28:12.214 on thread RxComputationThreadPool-3
+            Received 4 19:28:12.961 on thread RxComputationThreadPool-4
+            Received 5 19:28:13.274 on thread RxComputationThreadPool-5
+            Received 2 19:28:13.374 on thread RxComputationThreadPool-2
+            Received 10 19:28:14.335 on thread RxComputationThreadPool-2
+```
