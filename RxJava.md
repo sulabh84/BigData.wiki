@@ -1988,6 +1988,8 @@ import io.reactivex.Observable;
   - If we have a lot of unit tests that deal with time-driven sources, it can take a long time for testing to complete
   - It is a Scheduler implementation that allows us to fast-forward by a specific amount of elapsed time
   - we can do any assertions after each fast-forward to see what events have occurred
+  - it is not a thread-safe Scheduler and should not be used with actual concurrency
+  - A common pitfall is complicated flows that use many operators and Schedulers are not easily configurable to use TestScheduler. In this case, you can use RxJavaPlugins.setComputationScheduler() and similar methods that override the standard Schedulers and inject TestScheduler in its place
 ```
              import io.reactivex.Observable;
              import io.reactivex.observers.TestObserver;
