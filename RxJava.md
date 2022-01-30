@@ -2038,3 +2038,6 @@ import io.reactivex.Observable;
   - we will learn about an effective approach that you can take to debug reactive code
   - You can also research RxJava debugging libraries to get detailed logs without modifying your code
 #### doOnNext(), doOnError(), doOnComplete(), doOnSubscribe()
+
+## RxJava on Android
+## Using RxJava for Kotlin New
