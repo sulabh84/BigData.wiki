@@ -2033,3 +2033,8 @@ import io.reactivex.Observable;
              }
 ```
 ### RxJava debugging strategies
+  - There are efforts in creating effective debugging tools for RxJava, most notably the Frodo library for Android 
+  - We will not cover any debugging tools for RxJava as nothing has been standardized quite yet
+  - we will learn about an effective approach that you can take to debug reactive code
+  - You can also research RxJava debugging libraries to get detailed logs without modifying your code
+#### doOnNext(), doOnError(), doOnComplete(), doOnSubscribe()
