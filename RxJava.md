@@ -1403,6 +1403,7 @@ The output is as follows:
   - It will leave all operations upstream on the default or subscribeOn()-defined Scheduler, but will switch to a different Scheduler downstream
   - once you have that data, you may want to do intensive computations with it, and Scheduler.io() may no longer be appropriate. You will want to constrain these operations to a few threads that will fully utilize the CPU. Therefore, you use observeOn() to redirect data to Schedulers.computation()
   - You can actually use multiple observeOn() operators to switch Schedulers more than once
+  - when you have a flow of 10,000 emissions or more, you will definitely want to use a Flowable
 ```
             import io.reactivex.Observable;
             import io.reactivex.schedulers.Schedulers;
