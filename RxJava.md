@@ -1814,6 +1814,127 @@ The output is as follows:
                  }
              }
 ```
+#### blockingIterable()
+  - it will provide the emissions as they become available through iterable<T>
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testIterable() {
+                     Observable<String> source =
+                             Observable.just("Alpha", "Beta", "Gamma", "Delta", "Zeta");
+                     Iterable<String> allWithLengthFive = source.filter(s -> s.length() == 5)
+                                                                .blockingIterable();
+                         for (String s: allWithLengthFive) {
+                             assertTrue(s.length() == 5);
+                     } }
+             }
+```
+#### blockingForEach()
+  - This will block the declaring thread and wait for each emission to be processed before allowing the thread to continue
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testBlockingForEach() {
+                          Observable<String> source = Observable.just("Alpha", "Beta", "Gamma", "Delta", "Zeta");
+                          source.filter(s -> s.length() == 5)
+                                  .blockingForEach(s -> assertTrue(s.length() == 5)); }
+             }
+```
+#### blockingForEachWhile()
+#### blockingNext()
+  - The blockingNext() will return an iterable and block each iterator's next() request until the next value is provided
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import java.util.concurrent.TimeUnit;
 
+             public class RxTest {
+                 @Test
+                 public void testBlockingNext() {
+                     Observable<Long> source =
+                             Observable.interval(1, TimeUnit.MICROSECONDS)
+                             .take(1000);
+                     Iterable<Long> iterable = source.blockingNext();
+                     for (Long i: iterable) {
+                         System.out.println(i);
+                 } }
+             }
+The output is as follows:
+0 
+6 
+9 
+11 
+17 
+23 
+26
+```
+#### blockingLatest()
+  - does not wait for the next value, but requests the last emitted value
+  - Any values before that which were not captured are forgotten
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import java.util.concurrent.TimeUnit;
+             public class RxTest {
+                 @Test
+                 public void testBlockingLatest() {
+                     Observable<Long> source =
+                             Observable.interval(1, TimeUnit.MICROSECONDS)
+                             .take(1000);
+                     Iterable<Long> iterable = source.blockingLatest();
+                     for (Long i: iterable) {
+                         System.out.println(i);
+                     } }
+             }
+The output is as follows:
+            0
+            49
+            51
+            53
+            55
+            56
+            58
+            ...
+```
+#### blockingMostRecent()
+  - but it will re-consume the latest value repeatedly for every next() call from the iterator even if it was consumed already
+  - It also requires a defaultValue argument so it has something to return if no value is emitted yet
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import java.util.concurrent.TimeUnit;
+             public class RxTest {
+                 @Test
+                 public void testBlockingMostRecent() {
+                     Observable<Long> source =
+                             Observable.interval(10, TimeUnit.MILLISECONDS)
+                             .take(5);
+                     Iterable<Long> iterable = source.blockingMostRecent(-1L);
+                     for (Long i: iterable) {
+                         System.out.println(i);
+                     } 
+                 }
+             }
+The output is as follows:
+            -1
+            -1
+            -1
+            ...
+            0
+            0
+            0
+            ...
+            1
+            1
+            1
+            ...
+```
 ### TestObserver and TestSubscriber TestScheduler
+
 ### RxJava debugging strategies
