@@ -1757,6 +1757,8 @@ The output is as follows:
   - Even if the reactive operations are working on different threads, blocking operators will stop the declaring thread and make it wait for the results in a synchronized manner
 #### blockingFirst()
   - stop the calling thread and make it wait for the first value to be emitted and returned
+  - Note that the blockingFirst() operator will throw an error and fail the test if no emissions come through
+  - you can provide a default value as an overload to blockingFirst() so it always has a value to fall back on
 ```
              import io.reactivex.Observable;
              import org.junit.Test;
@@ -1772,5 +1774,9 @@ The output is as follows:
                  }
              }
 ```
+#### blockingSingle()
+  - expects only a single item to be emitted, but throws an error if there are more
+#### blockingGet()
+  - 
 ### TestObserver and TestSubscriber TestScheduler
 ### RxJava debugging strategies
