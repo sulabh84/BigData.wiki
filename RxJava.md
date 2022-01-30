@@ -1676,3 +1676,36 @@ Here is the output (yours will be different):
             Received 10 20:27:05.913 on thread RxCachedThreadScheduler-2
             Received 3 20:27:05.957 on thread RxCachedThreadScheduler-3
 ```
+### unsubscribeOn()
+  - When you dispose an Observable, sometimes, that can be an expensive operation depending on the nature of the source
+  - This can cause the thread that calls dispose() to become busy, as it will be doing all the work stopping an Observable subscription and disposing it
+```
+
+            import io.reactivex.Observable;
+            import io.reactivex.disposables.Disposable;
+            import io.reactivex.schedulers.Schedulers;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                   Disposable d = Observable.interval(1, TimeUnit.SECONDS)
+                           .doOnDispose(() -> System.out.println("Disposing on thread " 
+                                              + Thread.currentThread().getName()))
+                           .unsubscribeOn(Schedulers.io())
+                           .subscribe(i -> System.out.println("Received " + i)); 
+                   sleep(3000);
+                   d.dispose();
+                   sleep(3000);
+                }
+                public static void sleep(long millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+            } }
+The output is as follows:
+            Received 0
+            Received 1
+            Received 2
+            Disposing on thread RxCachedThreadScheduler-1
+```
