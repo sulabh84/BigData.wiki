@@ -1796,5 +1796,24 @@ The output is as follows:
                  }
              }
 ```
+#### blockingLast()
+  - This will block and return the last value to be emitted from an Observable or Flowable operation
+  - blockingLast() will throw an error if no emissions occur, but you can specify an overload for a default value
+```
+             import io.reactivex.Observable;
+             import org.junit.Test;
+             import static org.junit.Assert.assertTrue;
+             public class RxTest {
+                 @Test
+                 public void testLast() {
+                     Observable<String> source =
+                             Observable.just("Alpha", "Beta", "Gamma", "Delta","Zeta");
+                     String lastWithLengthFour = source.filter(s -> s.length() == 4)
+                             .blockingLast();
+                     assertTrue(lastWithLengthFour.equals("Zeta"));
+                 }
+             }
+```
+
 ### TestObserver and TestSubscriber TestScheduler
 ### RxJava debugging strategies
