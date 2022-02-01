@@ -203,6 +203,7 @@
 #### repeat()
   - will repeat subscription upstream after onComplete() a specified number of times
   - If you do not specify a number, it will repeat infinitely
+  - repeat() resubscribes when it receives onCompleted()
 ![repeat](https://user-images.githubusercontent.com/31788288/151047683-256e180e-47a5-4f56-a85f-47c838df83ba.png)
 #### repeatUntil()
   - accepts a Boolean Supplier lambda argument and will continue repeating until it yields true
@@ -344,6 +345,7 @@ The output of the preceding code snippet is as follows:
 #### retry()
   - It will re-subscribe to the preceding Observable and, hopefully, not have the error again
   - If you call retry() with no arguments, it will resubscribe an infinite number of times for each error
+  - retry() resubscribes when it receives onError()
 ```
  import io.reactivex.Observable;
             public class Launcher {
