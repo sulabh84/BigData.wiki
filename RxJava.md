@@ -1,4 +1,6 @@
-
+#BOOK:
+  - Thomas Nield
+  - Learning RxJava
 ## Observables and Subscribers
 ### The Observable
   - the Observable is a push-based, composable iterator. For a given Observable<T>, it pushes items (called emissions) of type T through a series of operators until it finally arrives at a final Observer, which consumes the items. 
@@ -1712,6 +1714,138 @@ The output is as follows:
             Disposing on thread RxCachedThreadScheduler-1
 ```
 ## Switching, Throttling, Windowing, and Buffering
+  - there are some operators that help cope with rapidly firing sources without using backpressure and are especially appropriate for situations where backpressure cannot be utilized
+### Buffering 
+#### buffer()
+  - gather emissions within a certain scope and emit each batch as a list or another collection type
+  - The scope can be defined by a fixed buffer sizing or a timing window that cuts off at intervals or even slices by the emissions of another Observable
+##### Fixed-size buffering
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+            public static void main(String[] args) {
+                 Observable.range(1,50)
+                           .buffer(8)
+            } }
+The output is as follows:
+            [1, 2, 3, 4, 5, 6, 7, 8]
+            [9, 10, 11, 12, 13, 14, 15, 16]
+            [17, 18, 19, 20, 21, 22, 23, 24]
+            [25, 26, 27, 28, 29, 30, 31, 32]
+            [33, 34, 35, 36, 37, 38, 39, 40]
+            [41, 42, 43, 44, 45, 46, 47, 48]
+            [49, 50]
+```
+  - bufferSupplier
+```
+            import io.reactivex.Observable;
+            import java.util.HashSet;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.range(1,50)
+                              .buffer(8, HashSet::new)
+                              .subscribe(System.out::println);
+            } }
+```
+  - skip
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.range(1,10)
+                              .buffer(2, 3)
+                              .subscribe(System.out::println);
+ } }
+The output is as follows:
+            [1, 2]
+            [4, 5]
+            [7, 8]
+            [10]
+```
+  - buffer items into a size of 3 but have skip of 1, you will get rolling buffers
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.range(1,10)
+                              .buffer(3, 1)
+                              .subscribe(System.out::println);
+            } }
+The output is as follows:
+            [1, 2, 3]
+            [2, 3, 4]
+            [3, 4, 5]
+            [4, 5, 6]
+            [5, 6, 7]
+            [6, 7, 8]
+            [7, 8, 9]
+            [8, 9, 10]
+            [9, 10]
+            [10]
+```
+##### Time-based buffering
+  - buffer() at fixed time intervals by providing a long and TimeUnit
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.interval(300, TimeUnit.MILLISECONDS)
+                              .map(i -> (i + 1) * 300) // map to elapsed time
+                              .buffer(1, TimeUnit.SECONDS)
+                              .subscribe(System.out::println);
+                    sleep(4000);
+                }
+                public static void sleep(int millis) {
+                    try {
+                        Thread.sleep(millis);
+                    }
+                    catch (InterruptedException e) {
+                        e.printStackTrace();
+                } }
+            }
+The output is as follows:
+            [300, 600, 900]
+            [1200, 1500, 1800]
+            [2100, 2400, 2700]
+            [3000, 3300, 3600, 3900]
+```
+  - timeskip
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.interval(300, TimeUnit.MILLISECONDS)
+                            .map(i -> (i + 1) * 300) // map to elapsed time
+                            .buffer(1, TimeUnit.SECONDS, 2)
+                            .subscribe(System.out::println);
+                    sleep(5000);
+                }
+                public static void sleep(int millis) {
+                    try {
+                     Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+               }
+            }
+The output is as follows:
+            [300, 600]
+            [900]
+            [1200, 1500]
+            [1800]
+            [2100, 2400]
+            [2700]
+            [3000, 3300]
+            [3600, 3900]
+            []
+            [4200, 4500]
+            [4800]
+```
+### Windowing 
+### Throttling 
+### Switching
 ## Flowables and Backpressure
 ## Transformers and Custom Operators
 ## Testing and Debugging
