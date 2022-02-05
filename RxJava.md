@@ -1811,6 +1811,8 @@ The output is as follows:
             [3000, 3300, 3600, 3900]
 ```
   - timeskip
+  - count argument to provide a maximum buffer size
+  - his will result in a buffer emission at each time interval or when count is reached, whichever happens first
 ```
             import io.reactivex.Observable;
             import java.util.concurrent.TimeUnit;
