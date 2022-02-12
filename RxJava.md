@@ -1907,6 +1907,67 @@ The output is as follows:
             41|42|43|44|45|46|47|48
             49|50
 ```
+  - skip
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.range(1,50)
+                              .window(2, 3)
+                              .flatMapSingle(obs -> obs.reduce("", (total,next) -> total
+                                   + (total.equals("") ? "" : "|") + next))
+                              .subscribe(System.out::println);
+               } 
+            }
+The output is as follows:
+            1|2
+            4|5
+            7|8
+            10|11
+            13|14
+            16|17
+            19|20
+            22|23
+            25|26
+            28|29
+            31|32
+            34|35
+            37|38
+            40|41
+            43|44
+            46|47
+            49|50
+```
+#### Time-based windowing
+```
+import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.interval(300, TimeUnit.MILLISECONDS)
+                         .map(i -> (i + 1) * 300) // map to elapsed time
+                         .window(1, TimeUnit.SECONDS)
+                         .flatMapSingle(obs -> obs.reduce("", (total, next) -> total
+                               + (total.equals("") ? "" : "|") + next))
+                         .subscribe(System.out::println);
+                    sleep(5000);
+                }
+                public static void sleep(int millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                   }
+                } 
+            }
+The output is as follows:
+            300|600|900
+            1200|1500|1800
+            2100|2400|2700
+            3000|3300|3600|3900
+            4200|4500|4800
+
+```
 ### Throttling 
 ### Switching
 ## Flowables and Backpressure
