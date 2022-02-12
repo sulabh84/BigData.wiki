@@ -1968,6 +1968,39 @@ The output is as follows:
             4200|4500|4800
 
 ```
+  - you can also specify count or timeshift arguments, just like its buffer() counterpart
+
+#### Boundary-based windowing
+```
+ import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<Long> cutOffs =
+                            Observable.interval(1, TimeUnit.SECONDS);
+                    Observable.interval(300, TimeUnit.MILLISECONDS)
+                        .map(i -> (i + 1) * 300) // map to elapsed time
+                        .window(cutOffs)
+                        .flatMapSingle(obs -> obs.reduce("", (total, next) -> total
+                            + (total.equals("") ? "" : "|") + next))
+                        .subscribe(System.out::println);
+                    sleep(5000);
+                    }
+                    public static void sleep(int millis) {
+                        try {
+                    Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                } 
+             }
+The output is as follows:
+            300|600|900
+            1200|1500|1800
+            2100|2400|2700
+            3000|3300|3600|3900
+            4200|4500|4800
+```
 ### Throttling 
 ### Switching
 ## Flowables and Backpressure
