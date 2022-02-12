@@ -1879,6 +1879,34 @@ The output is as follows:
             [4200, 4500, 4800]
 ```
 ### Windowing 
+  - The window() operators are almost identical to buffer(), except that they buffer into other Observables rather than collections
+  - This results in an Observable<Observable<T>> that emits Observables
+  - Each Observable emission will cache emissions for each scope and then flush them once subscribed
+  - much like the GroupedObservable from groupBy()
+  - convenient to work with if you want to use operators to transform each <b>batch</b>
+  - Just like buffer(), you can cut-off each batch using fixed sizing, a time interval, or a boundary from another Observable
+
+#### Fixed-size windowing
+```
+            import io.reactivex.Observable;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable.range(1,50)
+                              .window(8)
+                              .flatMapSingle(obs -> obs.reduce("", (total,next) -> total
+                                    + (total.equals("") ? "" : "|") + next))
+                              .subscribe(System.out::println);
+               }
+            }
+The output is as follows:
+            1|2|3|4|5|6|7|8
+            9|10|11|12|13|14|15|16
+            17|18|19|20|21|22|23|24
+            25|26|27|28|29|30|31|32
+            33|34|35|36|37|38|39|40
+            41|42|43|44|45|46|47|48
+            49|50
+```
 ### Throttling 
 ### Switching
 ## Flowables and Backpressure
