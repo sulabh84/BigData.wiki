@@ -2052,6 +2052,51 @@ The output is as follows:
             SOURCE 3: 2000
             SOURCE 3: 4000
 ```
+#### throttleLast() / sample()
+  - will only emit the last item at a fixed time interval
+  - use throttleLast on above example
+```
+           Observable.concat(source1, source2, source3)
+                     .throttleLast(1, TimeUnit.SECONDS)
+                     .subscribe(System.out::println);
+The output is as follows:
+            SOURCE 1: 900
+            SOURCE 2: 900
+            SOURCE 3: 2000
+```
+```
+           Observable.concat(source1, source2, source3)
+                     .throttleLast(2, TimeUnit.SECONDS)
+                     .subscribe(System.out::println);
+The output is as follows:
+            SOURCE 2: 900
+            SOURCE 3: 2000
+```
+```
+            Observable.concat(source1, source2, source3)
+                      .throttleLast(500, TimeUnit.MILLISECONDS)
+                      .subscribe(System.out::println);
+The output is as follows:
+            SOURCE 1: 400
+            SOURCE 1: 900
+            SOURCE 2: 300
+            SOURCE 2: 900
+            SOURCE 3: 2000
+```
+#### throttleFirst()
+  - will emit the first item that occurs at every fixed time interval
+```
+           Observable.concat(source1, source2, source3)
+                     .throttleFirst(1, TimeUnit.SECONDS)
+                     .subscribe(System.out::println);
+The output is as follows:
+            SOURCE 1: 100
+            SOURCE 2: 300
+            SOURCE 3: 2000
+            SOURCE 3: 4000
+```
+#### throttleWithTimeout() / debounce()
+
 ### Switching
 ## Flowables and Backpressure
 ## Transformers and Custom Operators
