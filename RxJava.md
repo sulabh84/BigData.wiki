@@ -2002,6 +2002,10 @@ The output is as follows:
             4200|4500|4800
 ```
 ### Throttling 
+  - omits emissions when they occur rapidly
+  - This is helpful when rapid emissions are assumed to be redundant or unwanted
+  - use the <b>throttleLast()</b>, <b>throttleFirst()</b>, and <b>throttleWithTimeout()</b> operators to only let the first or last element in a rapid sequence of emissions through
+  - 
 ### Switching
 ## Flowables and Backpressure
 ## Transformers and Custom Operators
