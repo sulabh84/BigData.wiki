@@ -2005,7 +2005,53 @@ The output is as follows:
   - omits emissions when they occur rapidly
   - This is helpful when rapid emissions are assumed to be redundant or unwanted
   - use the <b>throttleLast()</b>, <b>throttleFirst()</b>, and <b>throttleWithTimeout()</b> operators to only let the first or last element in a rapid sequence of emissions through
-  - 
+  - Problem: The first source rapidly pushes 10 emissions within a second, the second pushes three within a second, and the third pushes two within four seconds
+```
+            import io.reactivex.Observable;
+            import java.util.concurrent.TimeUnit;
+            public class Launcher {
+                public static void main(String[] args) {
+                    Observable<String> source1 = Observable.interval(100,TimeUnit.MILLISECONDS)
+                            .map(i -> (i + 1) * 100) // map to elapsed time
+                            .map(i -> "SOURCE 1: " + i)
+                            .take(10);
+                    Observable<String> source2 = Observable.interval(300,TimeUnit.MILLISECONDS)
+                            .map(i -> (i + 1) * 300) // map to elapsed time
+                            .map(i -> "SOURCE 2: " + i)
+                            .take(3);
+                    Observable<String> source3 = Observable.interval(2000,TimeUnit.MILLISECONDS)
+                            .map(i -> (i + 1) * 2000) // map to elapsed time
+                            .map(i -> "SOURCE 3: " + i)
+                            .take(2);
+                    Observable.concat(source1, source2, source3)
+                            .subscribe(System.out::println);
+                    sleep(6000);
+                }
+                public static void sleep(int millis) {
+                    try {
+                        Thread.sleep(millis);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+               } 
+            }
+The output is as follows:
+            SOURCE 1: 100
+            SOURCE 1: 200
+            SOURCE 1: 300
+            SOURCE 1: 400
+            SOURCE 1: 500
+            SOURCE 1: 600
+            SOURCE 1: 700
+            SOURCE 1: 800
+            SOURCE 1: 900
+            SOURCE 1: 1000
+            SOURCE 2: 300
+            SOURCE 2: 600
+            SOURCE 2: 900
+            SOURCE 3: 2000
+            SOURCE 3: 4000
+```
 ### Switching
 ## Flowables and Backpressure
 ## Transformers and Custom Operators
