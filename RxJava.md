@@ -1,4 +1,4 @@
-#BOOK:
+# BOOK:
   - Thomas Nield
   - Learning RxJava
 ## Observables and Subscribers
