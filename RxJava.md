@@ -2137,6 +2137,11 @@ The output is as follows:
             SOURCE 3: 4000
 ```
 ### Switching
+#### switchMap()
+  - feels like flatMap()
+  - will emit from the latest Observable derived from the latest emission and dispose of any previous Observables that were processing
+  - it allows you to cancel an emitting Observable and switch to a new one, preventing stale or redundant processing
+
 ## Flowables and Backpressure
 ## Transformers and Custom Operators
 ## Testing and Debugging
