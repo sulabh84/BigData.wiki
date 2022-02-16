@@ -2200,6 +2200,8 @@ The output is as follows (yours will be different):
   - Again, switchMap() is just like flatMap() except that it will cancel any previous Observables that were processing and only chase after the latest one. This can be helpful in many situations to prevent redundant or stale work and is especially effective in user interfaces where rapid user inputs create stale requests. You can use it to cancel database queries, web requests, and other expensive tasks and replace it with a new task.
   - For switchMap() to work effectively, the thread pushing emissions into switchMap() cannot be occupied doing the work inside switchMap(). This means that you may have to use observeOn() or subscribeOn() inside switchMap() to do work on a different thread. If the operations inside switchMap() are expensive to stop (for instance, a database query using RxJava-JDBC), you might want to use unsubscribeOn() as well to keep the triggering thread from becoming occupied with disposal.
   - A neat trick you can do to cancel work within switchMap() (without providing new work immediately) is to conditionally yield Observable.empty(). This can be helpful to cancel a long-running or infinite process. 
+##### Grouping keystrokes
+  - We will wrap up this chapter by integrating most of what we learned and achieve a complex task: grouping keystrokes that happen in rapid succession to form strings without any delay! It can be helpful in user interfaces to immediately "jump" to items in a list based on what is being typed or perform auto-completion in some way. This can be a challenging task, but as we will see, it is not that difficult with RxJava.
 
 ## Flowables and Backpressure
 ## Transformers and Custom Operators
