@@ -61,5 +61,10 @@ Scaler projects
   Get person to review your code
 
 Behavioural interview:
-   
+  project you are proud of
+    - what are the things you could have done better
+     - improvement
+     - no constraint on resources then what improvements could have been done
+     - have you mentored someone
+     - 
 ```
