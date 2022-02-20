@@ -50,4 +50,14 @@ Go to GitHub
     has api specs as well
   Advantage - you experiment any language you want to learn
   
+CRIO.do - cost 15k
+  give project to work on
+  will get mentor to review your code
+  value on code quality
+
+Scaler projects
+  build one project end-to-end 
+  will have frontend and backend dev teams
+  Get person to review your code
+  
 ```
