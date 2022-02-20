@@ -1,3 +1,4 @@
+```
 numbeo.com — calculate cost of living
 deedy - cv
 DSA course theory:
@@ -9,3 +10,4 @@ DSA excersice-
      interviewbit - not good for single company
      Leadcode premium - 
      
+```
