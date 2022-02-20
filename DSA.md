@@ -11,5 +11,9 @@ DSA:
      interviewbit - not good for single company
      Leadcode premium - 
 System Design-
+   design - parking lot, library system
+   experienced - design google map, 
+   
+   beginner - educative.io
    
 ```
