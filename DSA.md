@@ -29,5 +29,11 @@ System Design-
 Machine Coding:
     design swiggy
       really design and code
+         shortest distance
+    design log aggregator
+      no use of libraries
+      no framework like spring boot
+      no storage - everything in-memory
+      
     
 ```
