@@ -39,4 +39,8 @@ Given there own repository and code
      - seems like this api does this thing but this thing does not working fine
      - correct the code and setup and show it works
 
+Clean coding
+design pattern
+design scalable system
+
 ```
