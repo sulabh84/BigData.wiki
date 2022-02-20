@@ -13,7 +13,13 @@ DSA:
 System Design-
    design - parking lot, library system
    experienced - design google map, 
-   
-   beginner - educative.io
+   source:
+       beginner - educative.io
+       system design videos on YouTube
+          scaler
+          Gourav sen
+       book- 
+         Designing data intensive app - Martin keppman
+
    
 ```
