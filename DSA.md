@@ -18,8 +18,14 @@ System Design-
        system design videos on YouTube
           scaler
           Gourav sen
-       book- 
+       book- (Must)
          Designing data intensive app - Martin keppman
-
+       microservices.io/com
+     advanced:
+       highscalibility.com
+       Netflix oss
+       airbnb engineering blogs
+       über tech blogs
+       
    
 ```
