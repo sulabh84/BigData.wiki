@@ -75,4 +75,7 @@ teamblind - like glassdoor
 
 coal email is helpful
 
+Preparation:
+  https://www.interviewbit.com/
+
 ```
