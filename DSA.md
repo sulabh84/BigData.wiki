@@ -67,4 +67,5 @@ Behavioural interview:
      - no constraint on resources then what improvements could have been done
      - have you mentored someone
   try mock interviews
+    - prank
 ```
