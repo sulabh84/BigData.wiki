@@ -68,4 +68,8 @@ Behavioural interview:
      - have you mentored someone
   try mock interviews
     - prank
+
+linkedin is helpful
+teamblind - like glassdoor 
+
 ```
