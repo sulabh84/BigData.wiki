@@ -71,6 +71,8 @@ Behavioural interview:
 
 linkedin is helpful
 teamblind - like glassdoor 
-  -- you can find ppl and ask them to refer you
+  - you can find ppl and ask them to refer you
+
+coal email is helpful
 
 ```
