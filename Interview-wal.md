@@ -245,5 +245,47 @@ choices and the fundamentals of the tech used in the project
 we further want to scale the project.?
     • How deep he/she have gone to understand the technology choices they have made e.g. (Big Data
 Ecosystems, Kafka, NOSQL, MapReduce, Spark, Storm, Hadoop, ELK….)
+
+3. Software/Systems Design & Architecture
+LLD - Low-level design
+    • Clear modules to separate concerns.?
+    • Proper data flow and interaction.?
+    • Use of OOP design principles - Clear abstractions, Extensibility and ease of maintenance, Interfaces
+properly defined. The final code of the component should be syntactically correct and bug-free.?
+    • All edge-cases should be handled.?
+    • Clear exception handling (define these in contracts also)
+    • TFD (Test first design) - Is a plus /?Is code testable? Are test cased written??
+
+HLD – High Low Design
+    • Clarification of requirements - resolving ambiguity before starting solution ?Listing use cases - scalability,
+reliability, DR, latencies, sizing, focus areas.
+    • Optimal use of big data/Open-stack technologies - right tech + right schema/Data partition strategy
+?Examples: knows where to use ES and where to use Cassandra.
+    • Handling data skew/data volume / Data partition strategy changing - based on sizing Design extendible to
+out of scope requirements.
+    • Clear design diagram.
+    • System evolution from MVP to full-fledged.?
+    • Talk about trade-offs, challenges, error handling ( DR)
+
+Some Key Questions:
+    • How would you scale your solution for a 10X increase in traffic?
+    • Are there any single point of failures in your design?
+    • Open ended Software/System Design from Scratch – (Design an online Multiplayer Chess game, Design a
+fraud detection system, Design a Message Broker OR Twitter, Booking systems, Hotstar, Design the
+monitoring system for Order tracking at Walmart, Uber or something similar).
+    • Design Instagram (focussing on user relationship store with an emphasis on data skew in case of celebrities)
+    • Strong fundamental around Distributed System design, Fault tolerance, Failover design pattern, SOLID
+Principles, Modelling at transport and persistence layer.
+
+HM & Leadership Round
+Deliver Results - Tell me about a time where you overcame an obstacle and delivered results.
+Ownership - Give an example of when you took a risk and it failed.
+Going Beyond - Tell me about a time when you could have stopped working but persisted.
+Innovate - Tell me about a time when you proposed a new idea.
+Data Driven - Tell me about a time when you had to dive deep into the data and the results you achieved.
+Decision Making - Tell me about the most difficult decision you had to make at work.
+Cost Consciousness - Tell me about a time where you thought of a clever new way to reduce costs for your product
+Adding Value - Tell me a time when you worked on an innovative project. How do you find the time to acquire new
+knowledge, and continue innovating in your work?
 ```
      
