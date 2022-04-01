@@ -192,4 +192,15 @@ Comb: 1*8= 8 Rs
       8 = 20 = 20 Rs
 Ans: 2+3*2= 21 Rs
 ```
+
+## Prep
+```
+Rounds:
+  1: DS algo
+  2: java coding
+  3: system design
+  4: HM round
+  5: director round
+
+```
      
