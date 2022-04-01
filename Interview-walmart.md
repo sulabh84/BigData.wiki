@@ -1,4 +1,4 @@
-23-Feb-2019. -- Wal--mart 
+23-Feb-2019 
 --------------------------
 Written:
 1) Merge two sorted list in sorted order keep the same number once
