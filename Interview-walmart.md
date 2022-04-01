@@ -201,6 +201,49 @@ Rounds:
   3: system design
   4: HM round
   5: director round
+```
 
+### Interview prep guide
+```
+Interview Rounds Types
+1. Coding Round (DS/Algo), Java/Scala
+2. Project and Tech fundamentals Round
+3. Design & Architecture Round
+4. Design & Architecture Round
+5. Hiring Manager Round
+6. Leadership/Panel Round
+7. HR Round
+
+
+1. DS/Algorithms – Coding Round/Problem Solving
+What we want to judge in this round is whether the candidate has the right frame of mind to solve problems, while
+building up logically. It's not necessary that the candidate solves the question. His approach, clarity of thought is what
+is more important.
+    • Understanding space and Time complexities of the solution and seeing room for? improvements.
+    • Evolution of solution - starts with a workable naive solution and then optimizes it.
+    • Understanding of trade-offs.
+    • Understands proper use of data structures, able to combine two or more data structures to achieve complex
+functionality. It's a rejection if the candidate doesn't even present a working naive solution.
+    • Handling edge cases and bug free quality code.
+    • Able to write most optimal code/solution for given problem.
+    • Strong fundaments – Java, Concurrency, Multithreading, Spring-Boot, Collections…etc.
+    Sample questions:
+        a. Type Forward suggestions algorithm. Now after a basic dictionary based solution, the problem can be
+extended to include Marketing, Trends, Demographic etc signals to rank the suggestions.?
+        b. Write a program to find all pairs of an integer array whose sum is equal to a given number.
+        c. Write a program to find duplicate numbers in an array if it contains multiple duplicates.
+        d. Write a program to find the Kth smallest number in a Binary Search Tree.
+
+2. Project deep dive & Tech fundamentals
+    • Whether candidate has clear understanding and deep insight of the project end to end or he/she is just
+working on his/her module. We want to judge if the candidate has a broader view of the project , its tech
+choices and the fundamentals of the tech used in the project
+    • End to end understanding of the project?
+    • Why certain technology choices are made? what are its pros and cons.?
+    • Deep dive on the module he/she has worked (designed and implemented)
+    • Major production issues and how he/she took care of. Scale of the project and ask if what he needs to do if
+we further want to scale the project.?
+    • How deep he/she have gone to understand the technology choices they have made e.g. (Big Data
+Ecosystems, Kafka, NOSQL, MapReduce, Spark, Storm, Hadoop, ELK….)
 ```
      
