@@ -278,14 +278,14 @@ monitoring system for Order tracking at Walmart, Uber or something similar).
 Principles, Modelling at transport and persistence layer.
 
 HM & Leadership Round
-Deliver Results - Tell me about a time where you overcame an obstacle and delivered results.
-Ownership - Give an example of when you took a risk and it failed.
-Going Beyond - Tell me about a time when you could have stopped working but persisted.
-Innovate - Tell me about a time when you proposed a new idea.
-Data Driven - Tell me about a time when you had to dive deep into the data and the results you achieved.
-Decision Making - Tell me about the most difficult decision you had to make at work.
-Cost Consciousness - Tell me about a time where you thought of a clever new way to reduce costs for your product
-Adding Value - Tell me a time when you worked on an innovative project. How do you find the time to acquire new
+    Deliver Results - Tell me about a time where you overcame an obstacle and delivered results.
+    Ownership - Give an example of when you took a risk and it failed.
+    Going Beyond - Tell me about a time when you could have stopped working but persisted.
+    Innovate - Tell me about a time when you proposed a new idea.
+    Data Driven - Tell me about a time when you had to dive deep into the data and the results you achieved.
+    Decision Making - Tell me about the most difficult decision you had to make at work.
+    Cost Consciousness - Tell me about a time where you thought of a clever new way to reduce costs for your product
+    Adding Value - Tell me a time when you worked on an innovative project. How do you find the time to acquire new
 knowledge, and continue innovating in your work?
 ```
      
