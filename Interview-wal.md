@@ -206,13 +206,13 @@ Rounds:
 ### Interview prep guide
 ```
 Interview Rounds Types
-1. Coding Round (DS/Algo), Java/Scala
-2. Project and Tech fundamentals Round
-3. Design & Architecture Round
-4. Design & Architecture Round
-5. Hiring Manager Round
-6. Leadership/Panel Round
-7. HR Round
+    1. Coding Round (DS/Algo), Java/Scala
+    2. Project and Tech fundamentals Round
+    3. Design & Architecture Round
+    4. Design & Architecture Round
+    5. Hiring Manager Round
+    6. Leadership/Panel Round
+    7. HR Round
 
 
 1. DS/Algorithms – Coding Round/Problem Solving
