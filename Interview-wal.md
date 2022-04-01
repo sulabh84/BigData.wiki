@@ -288,4 +288,42 @@ HM & Leadership Round
     Adding Value - Tell me a time when you worked on an innovative project. How do you find the time to acquire new
 knowledge, and continue innovating in your work?
 ```
-     
+
+## Random Problems
+```
+[8:39 PM, 3/31/2022] +91 97754 04209: Implement ExecutorService in 2nd round
+[8:39 PM, 3/31/2022] +91 97754 04209: 1st round: currency exchange problem
+[8:39 PM, 3/31/2022] +91 97754 04209: Right view of BT
+Median of 2 sorted arrays
+[8:39 PM, 3/31/2022] +91 97754 04209: 2nd round design round
+Design recommendation engine
+[8:39 PM, 3/31/2022] +91 97754 04209: Find if the given subtree is part of a binary tree
+[8:39 PM, 3/31/2022] +91 97754 04209: Right view of a binary tree
+[8:39 PM, 3/31/2022] +91 97754 04209: Find the all sub-arrays Who’s sum is zero
+[8:39 PM, 3/31/2022] +91 97754 04209: Ok sure 
+System design for item price match with different categorization which is highly scalable
+[8:39 PM, 3/31/2022] +91 97754 04209: design Bookmyshow app
+[8:39 PM, 3/31/2022] +91 97754 04209: Design a marketplace application like Flipkart or Snapdeal
+Focus on creating reactive services
+[8:39 PM, 3/31/2022] +91 97754 04209: Hld
+[8:39 PM, 3/31/2022] +91 97754 04209: Process compute engine
+[8:39 PM, 3/31/2022] +91 97754 04209: Order management system
+[8:39 PM, 3/31/2022] +91 97754 04209: Design Notification service
+[8:39 PM, 3/31/2022] +91 97754 04209: Music shuffling
+[8:39 PM, 3/31/2022] +91 97754 04209: Remove repeating characters from string
+[8:39 PM, 3/31/2022] +91 97754 04209: How will u debug when there are 40 microservices
+[8:39 PM, 3/31/2022] +91 97754 04209: Today's round it was very general discussion. How will u improve Kafka performance, how will build high availability, resilient, fault tolerance system.
+[8:39 PM, 3/31/2022] +91 97754 04209: What complex problems you have solved
+[8:39 PM, 3/31/2022] +91 97754 04209: Design discussion about Facebook, some scaling problems and my project
+[8:39 PM, 3/31/2022] +91 97754 04209: They asked about user behaviour analysis on e-commerce site
+[8:39 PM, 3/31/2022] +91 97754 04209: Right view of a binary tree
+[8:39 PM, 3/31/2022] +91 97754 04209: Find if the given subtree is part of a binary tree
+[8:39 PM, 3/31/2022] +91 97754 04209: lengthOf largest substring with unique chars'
+[8:39 PM, 3/31/2022] +91 97754 04209: Find the all sub-arrays Who’s sum is zero
+
+[8:45 PM, 3/31/2022] +91 97754 04209: How will u improve Kafka performance, how will build high availability, resilient, fault tolerance system.
+[8:45 PM, 3/31/2022] +91 97754 04209: What complex problems you have solved
+[8:45 PM, 3/31/2022] +91 97754 04209: How will u debug when there are 40 microservices
+[8:45 PM, 3/31/2022] +91 97754 04209: General discussion - what r u looking for next role, current project architecture,  proposal for improving, how do u design systems
+
+```
