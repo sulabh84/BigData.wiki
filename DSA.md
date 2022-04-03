@@ -79,3 +79,12 @@ Preparation:
   https://www.interviewbit.com/
 
 ```
+
+DS and Alog courses:
+```
+https://www.udemy.com/course/data-structures-and-algorithms-deep-dive-using-java/?LSNPUBID=JVFxdTr9V80&ranEAID=JVFxdTr9V80&ranMID=39197&ranSiteID=JVFxdTr9V80-LCix0J3Q2w.cMVIE2jYQCg&utm_medium=udemyads&utm_source=aff-campaign
+
+https://www.udemy.com/course/from-0-to-1-data-structures/?LSNPUBID=JVFxdTr9V80&ranEAID=JVFxdTr9V80&ranMID=39197&ranSiteID=JVFxdTr9V80-FFj_4FgOxrlYVwyUr0HY6Q&utm_medium=udemyads&utm_source=aff-campaign
+
+https://www.educative.io/courses/grokking-the-coding-interview?affiliate_id=5073518643380224
+```
