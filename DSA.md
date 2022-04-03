@@ -88,3 +88,9 @@ https://www.udemy.com/course/from-0-to-1-data-structures/?LSNPUBID=JVFxdTr9V80&r
 
 https://www.educative.io/courses/grokking-the-coding-interview?affiliate_id=5073518643380224
 ```
+
+## DS and Alog techniques:
+```
+https://www.youtube.com/watch?v=U3RtWqodZ8U
+
+```
