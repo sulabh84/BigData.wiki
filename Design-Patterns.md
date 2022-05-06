@@ -37,7 +37,8 @@
     - Pitfalls:
       - Complex for new comers like "method chaning"
       - Possibility of partially initialized object, like user set only few fields and call build method.
-  - Simple Factory
+  #### Simple Factory
+  - 
     - Here we simply move the instantiation logic to a seperate class and most commonly to a static method of this class
     - Some do not consider Simple Factory as design pattern, as it simply encapsulate object instantiation. 
     - often confused with factory method pattern
@@ -85,8 +86,9 @@ class.
       - More complex to implement. More classes involved and need unit testing
       - you have to start with factory method design pattern from the beginning. its not easy to refactor existing code into factory method pattern.
       - Sometimes this pattern forces you to subclass just to create appropriate instance.
-      - 
-  - Prototype
+      -
+  #### Prototype
+  - 
     - We have a complex object that is costly to create. To create instances of such class, we use an existing instance as our prototype
     - Prototype will allows us to make copies of existing object & save us from having to recreate objects from scratch.
 ![](https://user-images.githubusercontent.com/31788288/140995804-9f0247be-42d2-45ff-b128-0104396e82c9.png)
