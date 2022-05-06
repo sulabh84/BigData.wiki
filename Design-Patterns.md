@@ -61,7 +61,7 @@ class.
 ![Diff Simple Factory and Factory Method](https://user-images.githubusercontent.com/31788288/139600642-721d03fd-d691-4e87-adda-4ad351357e7f.png)
     - Pitfalls:
       - criteria used by simple factory to decide which object to instantiate can get more convoluted/complex over time. if you find yourself in such situation then use factory method design pattern.
-  ### Factory Method
+  #### Factory Method
   - 
     - we want to move the object creation logic from our code to a separate class.
     - we use this pattern when we do not know in advance which class we may need to instantiate before hand and also to allow new classes to be added to system and handle their creation without effecting client code.
@@ -118,7 +118,7 @@ class.
       - Usability depends upon the number of properties in state that are immutable or can be shallow copied. An object where state is compromised of large number of mutable objects is complicated to clone.
       - In java the default clone operation will only perform the shallow copy so if you need a deep copy you have to implement it.
       - Subclasses may not be able to support clone and so the code becomes complicated as you have to code for situations where an implementation may not support clone
-  ### Abstract Factory
+  #### Abstract Factory
   - 
     - Abstract factory is used when we have two or more objects which work together forming a kit or a set and there can be multiple sets or kits that can be created by the client code
     - So we separate client code from concrete objects forming such a set and also from the code which creates these sets.
