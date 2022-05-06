@@ -7,6 +7,7 @@
     - deal with how classes and objects interact and communicate with each other
 ### Creational
   #### Builder
+  -
     - Instances are immutable, exp: String class
     - Problem: Class constructor require lot of information
     - What it solves: Objects that need other objects or "parts" to construct them
