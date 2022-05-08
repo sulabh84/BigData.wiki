@@ -470,13 +470,14 @@ Mapreduce concepts:
     - SQL Support
     - all done in memory
 ```
-Elasticsearch:
+### Elasticsearch:
 ```
   - distributed document search and analytics engine
   - can handle think like real-time search-as-you-type
   - when paired with kibana, great for interactive exploration
-
-Kinesis (AWS ecosystem):
+```
+### Kinesis (AWS ecosystem):
+```
   - Amazon Kinesis is basically the AWS version of kafka
   - Amazon has whole ecosystem of its own:
     - Elastic MapReduce (EMR)
@@ -487,28 +488,32 @@ Kinesis (AWS ecosystem):
     - ElastiCache 
     - AI / Machine Learning Service
   - EMR easy way to spin up a Hadoop cluster on demand
-
-Apache NiFi:
+```
+### Apache NiFi:
+```
   - Directed graphs of data routing
     - can connect to kafka, HDFS, Hive
   - web UI for designing complex system
   - Often seen in the context of IoT sensors and managing their data
 
-
-Apache Falcon:
+```
+### Apache Falcon:
+```
   - "data governance engine" that sits on the top of Oozie
   - like nifi, allows construction of data processing graphs
   - its really meant to organize the flow of your data within Hadoop
-
-Apache Slider:
+```
+### Apache Slider:
+```
   - Deployment tool for apps on a YARN cluster
   - Allows monitoring of your apps
   - Allows growing or shrinking your deployemnt as its running
   - Manages mixed configurations
   - Start / Stop application on your cluster
   - Incubating
-
-Real Problem [Exercise]:
+```
+### Real Problem [Exercise]:
+```
   - provide top 10 sellers last one hour
   Purchase server -> Flume -> Spark Streaming -> Cassandra -> Web App Server
 
