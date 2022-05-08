@@ -234,8 +234,9 @@ Mapreduce concepts:
     - used by Facebook to query large amount of data
     - it can connect to Cassandra, Hive, MongoDB, MySQL, Local Files
   - Apache Zeppelin
-
-Hadoop YARN:
+```
+### Hadoop YARN:
+```
   - yet another resource negotiator
   - HDFS (Storage Layer) -> YARN (Compute Layer) -> MapReduce/Spark/Tez (YARN Application)
   - you can specify different scheduling options for applications
@@ -245,15 +246,17 @@ Hadoop YARN:
       - Capacity may run jobs in parellel if there's enough spare capacity
       - Fair may cut into larger running job if you just want to squeeze in a small one
   - application can be written directly on yarn using frameworks like Apache Slider, Apache Twill
-
-TEZ:
+```
+### TEZ:
+```
   - makes Hive, Pig, MapReduce jobs faster
   - constructs DAG for more efficient processing of distributed jobs
     - Relies on a more holistic view of your job, eliminates unnecessary steps and dependencies
   - Optimizes physical data flow and resource usage
   - you can use TEZ with Hive/Pig
-
-MESOS:
+```
+### MESOS:
+```
   - Yes, Yet another resource negotiator
   - came out of twitter - its a system that manages resource across your data center(s)
   - not just for big data stuff - it can allocate resource for web servers, small scripts
@@ -267,8 +270,9 @@ MESOS:
       - you also decide your own scheduling algo
     - YARN is optimized for long, analytical jobs like you see in Hadoop
     - Mesos is build to handle that, as well as long/short lived processes
-
-Zookeeper:
+```
+### Zookeeper:
+```
   - It basically keep track of information that must be synchronized across your cluster
   - Works in Master/Worker concept like mongo db
   - Failure modes
@@ -286,8 +290,9 @@ Zookeeper:
     - A client can register for notifications on a znode 
   - Persistent and ephemeral znodes
   - Zookeeper quorums
-
-OOZIE: (Orchestrating your hadoop jobs)
+```
+### OOZIE: (Orchestrating your hadoop jobs)
+```
   - A system for running and scheduling Hadoop tasks
   - Workflows:
     - A multi-stage Hadoop job
@@ -295,8 +300,9 @@ OOZIE: (Orchestrating your hadoop jobs)
     - workflow is Directive Acyclic graph of actions
       - specified via xml
       - run actions parallel that dont depened on each other
-
-Zeppelin
+```
+### Zeppelin
+```
   - A Notebook interface to your Big Data
   - like iPhython notebook
     - Lets you interactively run scripts/code 
@@ -307,8 +313,9 @@ Zeppelin
     - Makes Spark feel more like a data science tool
   - Zeppelin has lot more interpreters like spark
   - Exp Notebook : http://media.sundog-soft.com/hadoop/MovieLens.json
-
-HUE (Hadoop User Experience)
+```
+### HUE (Hadoop User Experience)
+```
   - Hortonworks
     - Ambari used for mgmt and query / files UI
     - Zeppline used for notebook
@@ -321,8 +328,9 @@ HUE (Hadoop User Experience)
   - Buildin notebooks
   - it is open source
     - maintained by cloudera
-
-Administrative Technologies: (Not much used now)
+```
+### Administrative Technologies: (Not much used now)
+```
   - Ganglia
     - Distributed Monitoring System
     - supplanted by Ambari / Cloudera Manager / Grafana
@@ -331,8 +339,9 @@ Administrative Technologies: (Not much used now)
     - System for collecting and analyzing logs from your hadoop cluster
     - Supplanted by Flume and kafka
 
-
-Streaming Data:
+```
+### Streaming Data:
+```
   - publish/susbcribe messaging system
   - Streaming publish big data in real time to your cluster from diffrent sources
      - and it can be processed real time as it comes in
@@ -354,8 +363,9 @@ Streaming Data:
               - channel is notified to delete the message once sink processes it
     - Processing when it gets there
   - 
-
-Spark Streaming:
+```
+### Spark Streaming:
+```
   - Processing continuous streams of data in near realtime
   - Micro batching
   - Data Stream -> Receiver -> RDDs -> Transform and output to other system
@@ -393,8 +403,9 @@ Spark Streaming:
       - MLLib is moving toward DataSets as its primary API
     - exercise: spark streaming with Flume
       - Logs -> Source(Spooldir) -> Channel(memory) -> Sink(Avro) -> Spark Streaming -> Console
-
-Apache Storm:
+```
+### Apache Storm:
+```
   - Another framework for processing continuous stream of data on a cluster
     - can run on the top of YARN
   - Works on individual events, not micro-batches (like spark streaming does)
@@ -415,8 +426,9 @@ Apache Storm:
     - Core storm offers "tumbling window" in addition to "sliding window"
       - tumbling window - no overlapping of events
       - sliding window - overlapping of events
-
-Flink:
+```
+### Flink:
+```
   - Stream processing engine - most similar to Storm
   - Can run on standalone cluster or YARN or Mesos
   - Highly scalable (1000's of nodes)
@@ -426,35 +438,40 @@ Flink:
   - Flink can process data based on event times, not when data was received
     - This plus real-time streaming and exactly-once semantics is important for financial applications
 
-
-Impala:
+```
+### Impala:
+```
   - Cloudera alternative to Hive
   - Massively Parallel SQL Engine on Hadoop
   - Impala often faster than Hive, but Hive offers more versatility
-
-Accumulo:
+```
+### Accumulo:
+```
   - Another BigTable clone (like HBase)
   - better security, cell based access control
   - server side programming
   - consider it for NOSql needs if you have complex security requiremens
-
-Redis:  
+```
+### Redis:  
+```
   - a distributed in-memory data store (like memcache)
   - its more than a cache
   - good support for storing data structures
   - can persist data on disk
   - can be used as a data store and not just a cache
   - Popular caching layre for web apps
-
-Ignite:
+```
+### Ignite:
+```
   - in-memory data fabric
   - alternative to redis
   - closer to a database
     - ACID guarantees
     - SQL Support
     - all done in memory
-
+```
 Elasticsearch:
+```
   - distributed document search and analytics engine
   - can handle think like real-time search-as-you-type
   - when paired with kibana, great for interactive exploration
