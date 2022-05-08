@@ -38,8 +38,9 @@ command to access hadoop file system:
   copy file from local to hadoop:
   > hadoop fs -copyFromLocal u.data ml-100k/u.data
   > hadoop fs -ls ml-100k
-
-HDFS:
+```
+### HDFS:
+```
  name node
  data node
 
@@ -53,12 +54,15 @@ Mapreduce concepts:
   sort and groups the mapped data (shuffle and sort)
   Reducer processes each key's values
 
-
-PIG:
+```
+### PIG:
+```
   pig latin a scripting language to write sql like map-reduce jobs
   HDFS -> YARN -> MapReduce / TEZ -> PIG
   
-Spark:
+```
+### Spark:
+```
   Run 100X faster than Hadoop MapReduce on memory and 10X on disk
   DAG (Directed Acyclic graph) optimizes workflows
   Build around one main concept: the Resilient Distributed Dataset (RDD)
@@ -81,8 +85,9 @@ Spark:
     - spark 2.0, a DataFrame is really a DataSet of Row objects
     - spark 2.0, we have SparkSession rather SparkContext
       - SparkSession contain SparkContext
-
-Hive:
+```
+### Hive:
+```
   Translates SQL queries to MapReduce or Tez jobs on your cluster
   - Hive - MapReduce - Hadoop Yarn
          - Tez       - Hadoop Yarn
@@ -113,15 +118,17 @@ Hive:
     - It include Thrift service
     - Partitioning
       - you can store your data in partitioned subdirectories
-
-Sqoop: 
+```
+### Sqoop:
+``` 
   - import and export data from MySQL to Hadoop or vice versa
   - Sqoop can handle BIG data
     - actually kick off MapReduce jobs to handle importing and exporting of your data
   - sqoop import --connet jdbc:mysql://localhost/movielens --driver com.mysql.jdbc.Driver --table movies
   - incremental imports
-
-NoSQL:
+```
+### NoSQL:
+```
   - Random access to Planet-Size data
   - Denormalization
   - Caching layers
@@ -129,8 +136,9 @@ NoSQL:
   - Sharding
   - Materialized views
   - Removing Stored Procedures
-
-HBASE:
+```
+### HBASE:
+```
   - Non-relational, scalable database built on HDFS
   - Based on Google's BigTable
   - Does not have CLI to query but have CRUD Apis
@@ -145,8 +153,9 @@ HBASE:
     - Sparse data is A-OK - missing column in a row consume no storage
   - Pig can be integrated with HBase
     - can work at scale - HBase is transactional on rows
-
-Cassandra:
+```
+### Cassandra:
+```
   - No Master node
   - It uses Gossip protocol
   - A distributed database with no single point of failure
@@ -170,8 +179,9 @@ Cassandra:
     - Use Cases:
       - Use Spark for analytics on data stored in cassandra
       - Use Spark to transform data and store it into Cassandra for transactional use
-
-MongoDB:
+```
+### MongoDB:
+```
   - No Schema enforced
   - Replication Sets
     - Single-Master
@@ -186,8 +196,9 @@ MongoDB:
     - shard key should have high cardinality
     - Build-in aggregation capabilities, MapReduce, GridFS
     - SQL connector available - MongoDB is not designed for joins and normalized data really
-
-Database Consideration:
+```
+### Database Consideration:
+```
   - Integration Considerations
   - Scaling Requirements
   - Look for Transaction rate
@@ -201,8 +212,9 @@ Database Consideration:
       - consistency : Eventual is fine
       - Availabelity requirement: not mission critical
       - MySql already insatalled
-
-Query Engines:
+```
+### Query Engines:
+```
   - Apache Drill
     - SQL for NoSQL
     - SQL query engine for variety of non-relational database and data files
