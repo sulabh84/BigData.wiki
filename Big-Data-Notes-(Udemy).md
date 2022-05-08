@@ -20,8 +20,9 @@ Dasboard:
  http://localhost:1080 or http://127.0.0.1:8080
  user/pass : maria_dev
 
-
-HIVE (To run sql like query on data):
+```
+### HIVE (To run sql like query on data):
+```
   Go to Hive view
   Upload files downloaded from grouplens.org --> u.data / u.item
   Click on query tab
