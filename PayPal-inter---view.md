@@ -32,3 +32,34 @@ Third round:
 6th:
         Sharding concept for searching a value
 
+
+### 10-May-22
+```
+
+Q:
+
+T1 , <T2, T3>
+T2, <T4, T5>
+T4, <T5, T6>
+T6, <T7>
+
+T8, <T7, T9>
+
+Soln: T7, T6, T5, T4, T2, T1
+
+1: T1
+Stack : T1,T2,T3
+Queue: 
+2: T2
+Stack: T1,T2,T4,T5,T3
+Queue: 
+3: T4
+Stack: T1,T2,T4,T5,T6,T3,T5
+Queue: 
+4:T6
+Stack:  T1,T2,T4,T5,T6,T7,T5,T3
+Queue: 
+5: T8
+Stack:  T1,T2,T4,T5,T6,T7,T5,T3,T8,T7,T9
+Queue: 
+```
