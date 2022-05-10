@@ -35,8 +35,7 @@ Third round:
 
 ### 10-May-22
 ```
-
-Q:
+Q 1:
 
 T1 , <T2, T3>
 T2, <T4, T5>
@@ -62,4 +61,9 @@ Queue:
 5: T8
 Stack:  T1,T2,T4,T5,T6,T7,T5,T3,T8,T7,T9
 Queue: 
+
+Q2: Tiny Url with 5 character length
+  - more of read like 10 Mil 24 hours
+  - less create
+  - parallel generation of Tiny Url
 ```
