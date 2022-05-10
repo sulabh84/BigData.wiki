@@ -35,7 +35,7 @@ Third round:
 
 ### 10-May-22
 ```
-Q 1:
+Q1:
 
 T1 , <T2, T3>
 T2, <T4, T5>
