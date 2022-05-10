@@ -1,5 +1,5 @@
 PayPal interview:
-
+```
 First round :
 1st: Merge two sorted list
 2nd: Find any duplicate from character arrays
@@ -31,7 +31,7 @@ Third round:
         CAP theoram
 6th:
         Sharding concept for searching a value
-
+```
 
 ### 10-May-22
 ```
