@@ -155,6 +155,20 @@ class.
     - any state you add in your singleton becomes part of "global state" of your application
     - UML
 ![image](https://user-images.githubusercontent.com/31788288/168579622-6a4a2b6a-d112-41e5-9d7a-db24903345e8.png)
-
+    - Implement a Singleton
+      - Controlling instance creation
+        - Class constructor must not be accessible globally
+        - subclassing / inheritance must not be allowed
+      - keeping track of instance
+        - Class itself is a good place to track the instance
+      - giving access to the singleton instance
+        - A public static method is a good choice
+        - can expose instance as final public static but it wont work for all singleton implementations
+    - Two options for implementing a singleton
+      - Early initialization - eager singleton
+        - create singleton as soon as class is loaded
+      - Lazy initialization - Lazy singleton
+        - singleton is created when it is first required
+      - 
   - Object Pool
 
