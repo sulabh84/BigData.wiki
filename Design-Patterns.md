@@ -149,7 +149,8 @@ class.
       - Difficult to visualize the need at start of development and usually start out as a factory method
       - abstract factory design pattern is very specific to problem of "product families"
   #### Singleton  
-    - - A singleton class has only one instance, accessible globally through a single point (via method/field)
+    - 
+      - A singleton class has only one instance, accessible globally through a single point (via method/field)
       - Main problem this pattern solves is to ensure that only a single instance of this class exists
       - any state you add in your singleton becomes part of "global state" of your application
       - UML
