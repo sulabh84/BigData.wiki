@@ -143,6 +143,12 @@ class.
       - javax.xml.parsers.DocumentBuilderFactory is a good example of an abstract factory pattern
     - Compare Factory and Abstract Factory
 ![](https://user-images.githubusercontent.com/31788288/168553885-d8340608-f900-4f28-8aca-81ebd9c29d3a.png)
+    - Pitfalls
+      - a lot more complex to implement than factory method.
+      - adding a new product required changes to base factory as well as ALL implementations of factory
+      - Difficult to visualize the need at start of development and usually start out as a factory method
+      - abstract factory design pattern is very specific to problem of "product families"
+
   - Singleton  
   - Object Pool
 
