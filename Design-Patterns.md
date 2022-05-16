@@ -171,5 +171,16 @@ class.
         - singleton is created when it is first required
 ![image](https://user-images.githubusercontent.com/31788288/168649298-c92cd331-fe3a-41a4-8abd-e078a7332c1e.png)
 ![image](https://user-images.githubusercontent.com/31788288/168649961-f7dd9ce3-78d0-42c1-953f-cb89c115fe65.png)
+    - Implementation considerations
+      - Early/Eager initialization is simplest & preferred way, always try to use it first
+      - the classic singleton pattern implementation uses double check locking and volatile field
+      - the lazy initialization holder idiom provides best of both worlds, you dont deal with synchronization issues directly and is easy to implement
+      - you can also implement singletons using enums, however due to pre-conceptions about what an enum is, it may be hard sell during code review especially if singleton has mutable fields
+      - if the simple solution works then use it
+    - Design considerations
+      - Singleton creation does not need any parameters, if you find yourself in the need of support of constructor arguments, you need a simple factory or factory method pattern instead
+      - Make sure that your singletons are not carrying a lot of mutable global state
+    - Example of singleton pattern
+      - java.lang.Runtime is a singleton class
   - Object Pool
 
