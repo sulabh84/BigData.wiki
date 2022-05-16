@@ -182,5 +182,9 @@ class.
       - Make sure that your singletons are not carrying a lot of mutable global state
     - Example of singleton pattern
       - java.lang.Runtime is a singleton class
+![image](https://user-images.githubusercontent.com/31788288/168654181-e200d9aa-be83-4b11-9c00-58951876c604.png)
+    - Pitfalls
+      - Singleton pattern can deceive you about true dependencies, since they are globally accessible its easy to miss dependencies
+      - 
   - Object Pool
 
