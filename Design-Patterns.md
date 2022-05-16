@@ -169,6 +169,7 @@ class.
         - create singleton as soon as class is loaded
       - Lazy initialization - Lazy singleton
         - singleton is created when it is first required
-      - 
+![image](https://user-images.githubusercontent.com/31788288/168649298-c92cd331-fe3a-41a4-8abd-e078a7332c1e.png)
+![image](https://user-images.githubusercontent.com/31788288/168649961-f7dd9ce3-78d0-42c1-953f-cb89c115fe65.png)
   - Object Pool
 
