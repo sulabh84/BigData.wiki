@@ -131,7 +131,18 @@ class.
         - Provide concrete implementation of factory for each set of products
       - Abstract factory makes use of factory method pattern. you can think of abstract factory as an object with multiple factory methods
 ![](https://user-images.githubusercontent.com/31788288/141658335-2111db3f-c815-4438-b3b6-b498bfe21f1a.png)
-    - 
+    - Implement Considerations
+      - Factories can be implemented as singleton, we typically ever need only one instance of it anyway
+      - Adding new product type  require changes to the base factory as well as all implementation of factory
+      - we provide client code with concrete factory so that it can create objects
+    - Design Considerations
+      - When you want to constrain object creations so that they all work together then abstract factory is good design pattern
+      - abstract factory uses factory method pattern
+      - if objects are expensive to create then you can transparently switch factory implementation to use prototype design pattern to create objects
+    - Example of Abstract Factory
+      - javax.xml.parsers.DocumentBuilderFactory is a good example of an abstract factory pattern
+    - Compare Factory and Abstract Factory
+![](https://user-images.githubusercontent.com/31788288/168553885-d8340608-f900-4f28-8aca-81ebd9c29d3a.png)
   - Singleton  
   - Object Pool
 
