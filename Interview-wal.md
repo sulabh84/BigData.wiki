@@ -192,6 +192,14 @@ Comb: 1*8= 8 Rs
       8 = 20 = 20 Rs
 Ans: 2+3*2= 21 Rs
 ```
+9-June-2022
+```
+Q1: We have array of integer where all values are added twice execpt one
+    find out the integer coming only ones?
+Q2: we have array of integer, find out count smaller then each integer in the array?
+    arr= 8, 4, 5, 3, 1, 2, 1
+    outArr= 6, 4, 4, 3, 0, 2, 0  
+```
 
 ## Prep
 ```
