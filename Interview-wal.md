@@ -193,6 +193,7 @@ Comb: 1*8= 8 Rs
 Ans: 2+3*2= 21 Rs
 ```
 9-June-2022
+-------------------
 ```
 Q1: We have array of integer where all values are added twice execpt one
     find out the integer coming only ones?
