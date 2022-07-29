@@ -1,2 +1,4 @@
-- Write Ahead Log
-RAFT algorithm
+```
+Write Ahead Log
+   RAFT algorithm
+```
